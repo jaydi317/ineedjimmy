@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kitchen to Bowl: the kitchen plan that shows its math (mock-up B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --tint:#F1F4F2;
+  --ink:#17211C;
+  --ink-2:#47534D;
+  --rule:#C9D2CD;
+  --grid:#E3E9E5;
+  --red:#C0392B;
+  --red-soft:#EBC0BA;
+  --green:#1E7F4E;
+  --cta:#F5B700;
+  --cta-hover:#FFC933;
+  --display:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Figtree", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--ink)}
+p{margin:0 0 16px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;color:var(--ink)}
+h2{font-size:28px;line-height:36px;letter-spacing:-0.3px;max-width:22ch}
+h3{font-size:22px;line-height:30px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.read{max-width:62ch}
+.muted{color:var(--ink-2)}
+.small{font-size:16px;line-height:24px}
+.tiny{font-size:14px;line-height:20px}
+section{padding:64px 0}
+.tint{background:var(--tint)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* placeholder chips */
+.ph{display:inline;border:1.5px dashed #8A6A00;background:#FFF6D1;color:#4A3900;border-radius:4px;padding:1px 6px;font-weight:700;font-size:.92em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ph.on-dark{border-color:#F5D56B;background:transparent;color:#FFE9A3}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 24px;background:var(--cta);color:var(--ink);border:2px solid var(--ink);border-radius:6px;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s, transform .1s}
+.btn:hover{background:var(--cta-hover)}
+.btn:active{transform:translateY(1px)}
+.btn-row{margin-top:24px}
+.btn-row .note{margin-top:12px}
+@media (max-width:640px){.btn{width:100%}}
+
+/* top bar */
+.topbar{background:var(--ink);color:#fff;font-size:15px;line-height:22px;padding:9px 0;text-align:center}
+.topbar strong{font-weight:700}
+
+/* hero */
+.hero{padding:24px 0 64px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1fr;grid-template-areas:"eyebrow" "h1" "fix" "fig" "sub" "cta";gap:0}
+.eyebrow{grid-area:eyebrow;font-size:16px;line-height:24px;color:var(--ink-2);margin-bottom:8px}
+.hero h1{grid-area:h1;font-size:30px;line-height:35px;letter-spacing:-0.6px}
+.hero h1 .h1-b{display:block;font-size:21px;line-height:28px;font-weight:600;margin-top:8px;letter-spacing:-0.2px;color:var(--ink-2)}
+.hero .sub{grid-area:sub;margin:16px 0 0;max-width:52ch;font-size:17px;line-height:26px}
+.hero .cta{margin-top:16px}
+@media (max-width:899px){.fig1 .caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.fig1 .legend{margin-bottom:0;font-size:15px}.fig1 .specimen{padding:12px}}
+.hero .cta{grid-area:cta}
+.fig1{grid-area:fig;margin:16px 0 0}
+
+/* specimen card (Fig. 1) */
+.specimen{border:1.5px solid var(--ink);border-radius:4px;background:
+  linear-gradient(var(--grid) 1px, transparent 1px) 0 0/16px 16px,
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/16px 16px, #fff;padding:14px}
+.fig-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;line-height:20px;color:var(--ink-2);margin-bottom:10px}
+.fig-head b{color:var(--ink);font-family:var(--display);white-space:nowrap}
+.fig-head span{text-align:right}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;background:#fff;padding:6px;border:1px solid var(--rule)}
+.dot{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--rule);background:transparent;transition:background-color .12s ease, border-color .12s ease}
+.dot.r{background:var(--red);border-color:var(--red)}
+.dot.g{background:var(--green);border-color:var(--green);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 6px;font-size:16px;line-height:22px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.key{width:14px;height:14px;border-radius:50%;flex:none}
+.key.r{background:var(--red)}
+.key.g{background:var(--green);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.key.s{border-radius:2px;background:var(--red-soft)}
+.key.sg{border-radius:2px;background:var(--green)}
+.caption{font-size:16px;line-height:24px;margin:0}
+
+/* trust strip */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.t-person{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px;line-height:19px}
+.t-photo{flex:none;width:56px;height:56px;border-radius:50%;border:2px dashed #8B968F;background:#DDE3DF;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:11px;font-weight:700;color:var(--ink-2);padding:4px}
+.t-name{min-width:0}
+.t-name .ph{font-size:13px}
+@media (max-width:359px){.trust{grid-template-columns:1fr}}
+@media (max-width:640px){.box .trust{grid-template-columns:1fr}}
+.fix-line{grid-area:fix;font-family:var(--display);font-weight:700;font-size:21px;line-height:28px;margin:10px 0 0;padding-left:12px;border-left:4px solid var(--green)}
+.src{display:block;font-family:var(--body);font-weight:400;font-size:14px;line-height:20px;color:var(--ink-2);margin-top:6px}
+.ph-food{aspect-ratio:3/2;max-width:560px;margin-top:20px}
+
+/* bill */
+.bill-grid{display:grid;gap:32px}
+.quotes{list-style:none;padding:0;margin:20px 0 24px;border-top:2px solid var(--ink)}
+.quotes li{font-family:var(--display);font-weight:600;font-size:20px;line-height:28px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.quote-label{font-size:16px;line-height:24px;color:var(--ink-2);margin:20px 0 0}
+.photo{position:relative;margin:0}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.photo .lab{position:absolute;left:8px;bottom:8px;background:rgba(23,33,28,.82);color:#fff;font-size:12px;line-height:16px;padding:3px 7px;border-radius:3px}
+.bigline{font-family:var(--display);font-weight:700;font-size:24px;line-height:32px;max-width:30ch;margin:0}
+
+/* fig 2 */
+.fig2{margin-top:28px}
+.fig2 canvas{width:100%;display:block;background:#fff;border:1px solid var(--rule)}
+.recap{display:flex;gap:12px;align-items:flex-start;border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:24px 0 0}
+
+/* plan */
+.plan{border-top:2px solid var(--ink);margin-top:28px}
+.plan-row{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.plan-row h3{font-size:24px;line-height:32px}
+.plan-row p{margin:0}
+
+/* calculator */
+.calc{margin-top:20px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+.calc-head{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:14px;line-height:20px;color:var(--ink-2)}
+.calc-head b{font-family:var(--display);color:var(--ink)}
+.calc-body{display:grid;gap:24px;padding:20px 16px}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:17px;margin-bottom:4px}
+.field-label output{font-family:var(--display);font-size:22px}
+input[type=range]{width:100%;height:48px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--ink);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--cta);border:2px solid var(--ink);margin-top:-12px}
+input[type=range]::-moz-range-track{height:6px;background:var(--ink);border-radius:3px}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--cta);border:2px solid var(--ink)}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);margin-top:-4px}
+fieldset{border:0;padding:0;margin:0}
+legend.field-label{padding:0;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;cursor:pointer;border-left:1.5px solid var(--ink);font-size:17px}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg input:checked + span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.seg label:has(input:checked){background:var(--ink);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.readout{border-top:2px solid var(--ink);padding-top:16px}
+.readout .num{font-family:var(--display);font-weight:700;font-size:56px;line-height:60px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.readout .unit{font-size:18px;font-weight:700}
+.math{font-size:16px;line-height:24px;color:var(--ink-2);margin:8px 0 0;font-variant-numeric:tabular-nums}
+.calc-foot{padding:12px 16px;border-top:1px solid var(--rule);background:var(--tint);font-size:16px;line-height:24px;font-weight:700}
+
+/* nutrient panel */
+.trust-grid{display:grid;gap:32px;align-items:start}
+.panel{border:2px solid var(--ink);background:#fff;padding:10px 14px 14px;max-width:460px}
+.panel .p-title{font-family:var(--display);font-weight:700;font-size:40px;line-height:44px;letter-spacing:-1px;margin:0}
+.panel .p-sub{font-size:17px;line-height:24px;margin:2px 0 8px}
+.rule-xl{height:12px;background:var(--ink);margin:0}
+.rule-m{height:5px;background:var(--ink);margin:0}
+.prow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--ink);font-size:16px;line-height:23px}
+.prow:last-of-type{border-bottom:0}
+.prow dt{font-weight:700}
+.prow dd{margin:0}
+.p-head{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding:6px 0 4px;border-bottom:1px solid var(--ink)}
+.p-foot{font-size:14px;line-height:20px;margin:10px 0 0}
+.panel dl{margin:0}
+
+/* stack */
+.slip{border-top:2px solid var(--ink);margin-top:24px;max-width:760px}
+.line{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:25px}
+.line .what{flex:1 1 auto;min-width:0}
+.line .val{flex:none;font-variant-numeric:tabular-nums;font-weight:700}
+.line.book{padding:18px 0}
+.line.book .what b{font-family:var(--display);font-size:22px;line-height:30px;display:block}
+.slip .group{font-weight:700;padding:16px 0 4px;border-bottom:1px solid var(--rule)}
+.totals{border-top:2px solid var(--ink);margin-top:-1px}
+.totals .line{font-size:18px}
+.totals .found .val{font-family:var(--display);font-size:40px;line-height:44px}
+.totals .found .what{font-weight:700}
+.anchor{font-family:var(--display);font-weight:700;font-size:22px;line-height:30px;margin:20px 0 0}
+
+/* mike */
+.mike-grid{display:grid;gap:32px;align-items:start}
+.ph-photo{aspect-ratio:4/5;width:100%;background:#DDE3DF;border:2px dashed #8B968F;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;max-width:420px}
+.ph-photo span{font-weight:700;color:var(--ink-2)}
+
+/* for / not for */
+.fit{display:grid;gap:24px;margin-top:24px}
+.fit div{border-top:2px solid var(--ink);padding-top:12px}
+.fit h3{margin-bottom:8px}
+.fit ul{margin:0;padding-left:20px}
+.fit li{margin-bottom:6px}
+
+.fit-photo{margin-top:32px;aspect-ratio:4/3}
+.fit-photo img{object-position:72% 50%}
+@media (min-width:900px){.fit-photo{aspect-ratio:5/2;margin-top:48px}}
+/* guarantee */
+.guar{display:grid;gap:32px;align-items:center}
+.seal{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:24px;background:#fff;border-radius:2px}
+.seal h2{max-width:none}
+
+/* faq */
+.faq{max-width:760px;border-top:2px solid var(--ink);margin-top:24px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 40px 14px 0;font-weight:700;font-size:19px;line-height:27px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-family:var(--display);font-size:26px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 18px}
+
+/* final + order */
+.final{background:var(--ink);color:#fff}
+.final h2{color:#fff;max-width:24ch}
+.final p{color:#DDE5E0}
+.order{display:grid;gap:32px;align-items:start}
+.box{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:20px;max-width:520px}
+.box h3{font-size:22px}
+.price-line{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.price-line .now{font-family:var(--display);font-weight:700;font-size:48px;line-height:52px}
+.bump{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--ink);background:#FFF6D1;border-radius:4px;padding:14px;margin:16px 0;cursor:pointer;font-size:17px;line-height:25px}
+.bump input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;border-top:1px solid var(--rule);padding-top:12px;margin-bottom:16px}
+.box .btn{width:100%}
+.final .box p{color:var(--ink)}
+.final .box p.muted{color:var(--ink-2)}
+.box .btn{font-size:18px;padding:14px 16px}
+@media (max-width:640px){.seal{padding:20px}.seal .btn{font-size:18px;padding:14px 12px}.ph-photo{aspect-ratio:4/3}}
+
+footer{padding:48px 0 120px;font-size:15px;line-height:23px;color:var(--ink-2)}
+footer details summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center;text-decoration:underline}
+footer ul{padding-left:20px}
+footer a{word-break:break-all}
+
+/* sticky phone bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:2px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .2s ease}
+.sticky.show{transform:none}
+.sticky .s-price{font-size:15px;line-height:20px}
+.sticky .s-price b{font-family:var(--display);font-size:22px;display:block}
+.sticky .btn{width:auto;min-height:48px;font-size:18px;padding:10px 20px}
+@media (prefers-reduced-motion:reduce){.sticky{transition:none}.dot{transition:none}}
+
+/* desktop */
+@media (min-width:900px){
+  body{font-size:19px}
+  .wrap{padding:0 32px}
+  section{padding:96px 0}
+  h2{font-size:36px;line-height:44px;letter-spacing:-0.6px}
+  .hero{padding:64px 0 96px}
+  .hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);column-gap:64px;grid-template-areas:"eyebrow fig" "h1 fig" "fix fig" "sub fig" "cta fig";align-items:start}
+  .fix-line{font-size:28px;line-height:36px;margin-top:20px}
+  .hero h1{font-size:50px;line-height:56px;letter-spacing:-1.2px}
+  .hero h1 .h1-b{font-size:30px;line-height:38px;margin-top:16px}
+  .hero .sub{font-size:20px;line-height:31px;margin-top:24px}
+  .fig1{margin-top:0;grid-row:1 / span 5}
+  .specimen{padding:24px}
+  .fig1 .dots{gap:8px;padding:14px}
+  .hero .cta{margin-top:24px}
+  .bill-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+  .plan-row{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
+  .calc-body{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;padding:24px}
+  .readout{border-top:0;border-left:2px solid var(--ink);padding:0 0 0 32px}
+  .readout .num{font-size:72px;line-height:76px}
+  .trust-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px}
+  .mike-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+  .fit{grid-template-columns:1fr 1fr;gap:48px}
+  .guar{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
+  .order{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+  .sticky{display:none}
+  .bigline{font-size:28px;line-height:36px}
+  footer{padding-bottom:64px}
+}
+@media (min-width:641px) and (max-width:899px){
+  .bill-grid{grid-template-columns:1fr 1fr;align-items:center}
+  .fit{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">Founding Kitchen: the first 100 copies are <strong>$19</strong>. <span class="ph on-dark">[COUNTER: __ of 100 left]</span></div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <p class="eyebrow">For dog owners paying for fresh food delivery</p>
+    <h1>190 of 200 published dog food recipes were missing a nutrient.</h1>
+    <p class="fix-line">Guessing is the problem, not cooking. This plan shows its math.</p>
+
+    <figure class="fig1" aria-labelledby="fig1cap">
+      <div class="specimen">
+        <div class="fig-head"><b>Fig. 1</b><span>UC Davis: 200 published homemade recipes</span></div>
+        <div class="dots" id="dots" role="img" aria-label="200 dots. 190 are red, short on at least one essential nutrient. 10 are green."></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="key r"></i>190 short on an essential nutrient</span>
+          <span><i class="key g"></i>10 the rest</span>
+        </div>
+        <figcaption class="caption muted" id="fig1cap">UC Davis checked 200 published homemade dog food recipes. 190 were short on at least one essential nutrient.</figcaption>
+      </div>
+    </figure>
+
+    <p class="sub">Recipes sent for a nutrient-by-nutrient check before your copy ships, daily portions in grams for every dog from 5 to 120 lb, and one simple batch day. No subscription. No guessing.</p>
+    <div class="cta btn-row" id="hero-cta">
+      <a class="btn" href="#reserve">Reserve my founding copy: $19</a>
+      <div class="trust" aria-label="Who is behind this book">
+        <div class="t-person"><span class="t-photo" aria-hidden="true">[PHOTO: Mike]</span><span class="t-name"><b>Mike Follis</b>, author and dog owner</span></div>
+        <div class="t-person"><span class="t-photo" aria-hidden="true">[PHOTO: reviewer]</span><span class="t-name"><span class="ph">[REVIEWER NAME, DVM, DACVIM (Nutrition)]</span>, recipe review</span></div>
+      </div>
+      <p class="note small muted">Get the Start Here guide and cost calculator today. The full book ships <span class="ph">[DATE]</span> after the review. If it slips, refund anytime. 60-day "Vet Says Yes" guarantee.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section aria-labelledby="bill-h">
+  <div class="wrap bill-grid">
+    <div>
+      <h2 id="bill-h">You switched to fresh food because you love your dog. Then the bill showed up.</h2>
+      <p class="quote-label">From fresh-delivery customer reviews:</p>
+      <ul class="quotes">
+        <li>"I had an order go through for $200 and that was going to be my grocery money for Thanksgiving."<span class="src">Trustpilot review of a fresh-delivery brand, Nov 20, 2026</span></li>
+        <li>"At the price we are paying, [brand] should not have reduced the size of their packages by 1/3."<span class="src">Trustpilot review, Nov 21, 2026</span></li>
+        <li>"for the cost of feeding 2 dogs (over $500 per month)"<span class="src">Trustpilot review, Jun 2026</span></li>
+      </ul>
+      <p class="bigline">You don't need a box truck to feed your dog fresh food. You need a plan you can trust.</p>
+      <div class="btn-row"><a class="btn" href="#reserve">Reserve my founding copy: $19</a><p class="note small muted">Get the Start Here guide and cost calculator today. The full book ships <span class="ph">[DATE]</span> after the review. If it slips, refund anytime.</p></div>
+    </div>
+    <figure class="photo" style="aspect-ratio:4/5">
+      <img src="../assets/pomeranian.jpg" alt="A woman on a blue couch hand-feeding a small white Pomeranian" style="object-position:62% 50%">
+      <figcaption class="lab">stand-in photo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="tint" aria-labelledby="fail-h">
+  <div class="wrap">
+    <h2 id="fail-h">Why most homemade recipes fail</h2>
+    <div class="recap read">
+      <p style="margin:0">Fig. 1, above: of 200 published homemade recipes, 190 were short on at least one essential nutrient.</p>
+    </div>
+    <figure class="fig2" aria-labelledby="fig2cap">
+      <div class="specimen">
+        <div class="fig-head"><b>Fig. 2</b><span>1,726 real home-cooked diets, one square each</span></div>
+        <canvas id="diets" role="img" aria-label="1,726 small squares. About 6 percent are green, potentially complete. The rest are pale red."></canvas>
+        <div class="legend" aria-hidden="true">
+          <span><i class="key sg"></i>about 6% potentially complete</span>
+          <span><i class="key s"></i>the rest</span>
+        </div>
+        <figcaption class="caption muted" id="fig2cap">A Texas A&amp;M review of 1,726 real home-cooked diets found only about 6% were potentially complete.</figcaption>
+      </div>
+    </figure>
+    <p class="bigline" style="margin-top:32px">That's why people quit, or never start. Not because cooking is hard. Because guessing is scary.</p>
+  </div>
+</section>
+
+<section aria-labelledby="plan-h">
+  <div class="wrap">
+    <h2 id="plan-h">Three things the cheap PDFs skip and the big books bury</h2>
+    <div class="plan">
+      <div class="plan-row">
+        <h3>The Balance Step</h3>
+        <p>One measured add-in per batch. No eggshell guessing, no chemistry set. <a href="#checked">See how it's checked</a>.</p>
+      </div>
+      <div class="plan-row">
+        <h3>Your dog's number</h3>
+        <div>
+          <p>Grams per day for every 5 lb from 5 to 120 lb, so you never wonder "how much?"</p>
+
+          <div class="calc" id="calc">
+            <div class="calc-head"><b>Fig. 3</b><span>Try it: your dog's daily calories</span></div>
+            <div class="calc-body">
+              <div>
+                <label class="field-label" for="wt"><span>Your dog's weight</span><output id="wtOut" for="wt">40 lb</output></label>
+                <input type="range" id="wt" min="5" max="120" step="5" value="40" aria-describedby="wtScale">
+                <div class="scale" id="wtScale"><span>5 lb</span><span>120 lb</span></div>
+                <fieldset style="margin-top:20px">
+                  <legend class="field-label">How active?</legend>
+                  <div class="seg">
+                    <label><input type="radio" name="act" value="1.4"><span>Calm</span></label>
+                    <label><input type="radio" name="act" value="1.6" checked><span>Normal</span></label>
+                    <label><input type="radio" name="act" value="2.0"><span>Active</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="readout" aria-live="polite">
+                <div class="muted small">About</div>
+                <div><span class="num" id="kcal">985</span> <span class="unit">calories a day</span></div>
+                <p class="math" id="math"></p>
+              </div>
+            </div>
+            <div class="calc-foot">Estimate. The book gives grams per recipe. Your vet knows your dog best.</div>
+          </div>
+        </div>
+      </div>
+      <div class="plan-row">
+        <h3>One batch day (about 90 minutes <span class="ph">[CONFIRM]</span>)</h3>
+        <div>
+          <p>A minute-by-minute timeline that fills the freezer for up to two weeks <span class="ph">[CONFIRM]</span>.</p>
+          <div class="ph-photo ph-food"><span class="ph">[PHOTO: finished bowl of Mike's food]</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row"><a class="btn" href="#reserve">Reserve my founding copy: $19</a><p class="note small muted">Get the Start Here guide and cost calculator today. The full book ships <span class="ph">[DATE]</span> after the review. If it slips, refund anytime.</p></div>
+  </div>
+</section>
+
+<section class="tint" id="checked" aria-labelledby="trust-h">
+  <div class="wrap trust-grid">
+    <div class="read">
+      <h2 id="trust-h">How we checked these recipes</h2>
+      <p style="margin-top:20px">Mike is a dog owner, not a veterinarian, so he didn't check these recipes himself.</p>
+      <p>Every core recipe is being analyzed by <span class="ph">[REVIEWER NAME, DVM, DACVIM (Nutrition)]</span> against the AAFCO nutrient profiles for healthy adult dogs.</p>
+      <p>Your copy ships after that review is done, with the full nutrient panel for every recipe printed inside.</p>
+      <p class="muted">Change an ingredient or skip the Balance Step and the result can change.</p>
+    </div>
+
+    <div class="panel" aria-label="Balance Step panel">
+      <p class="p-title">Balance Step</p>
+      <p class="p-sub">Per batch: one measured add-in. No eggshell guessing, no chemistry set.</p>
+      <div class="rule-xl"></div>
+      <div class="p-head"><span>How each core recipe is checked</span></div>
+      <dl>
+        <div class="prow"><dt>Checked by</dt><dd><span class="ph">[REVIEWER NAME, DVM, DACVIM (Nutrition)]</span></dd></div>
+        <div class="prow"><dt>Checked against</dt><dd>AAFCO nutrient profiles for healthy adult dogs</dd></div>
+        <div class="prow"><dt>Status</dt><dd>Being analyzed now</dd></div>
+        <div class="prow"><dt>Your copy ships</dt><dd>After the review is done, <span class="ph">[DATE]</span></dd></div>
+        <div class="prow"><dt>Printed inside</dt><dd>The full nutrient panel for every recipe</dd></div>
+      </dl>
+      <div class="rule-m"></div>
+      <div class="prow" style="border-bottom:0"><dt>Sample panel</dt><dd><span class="ph">[NUTRIENT PANEL: one recipe, from the review]</span></dd></div>
+      <div class="rule-m"></div>
+      <p class="p-foot">* Change an ingredient or skip the Balance Step and the result can change.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="stack-h">
+  <div class="wrap">
+    <h2 id="stack-h">What's inside</h2>
+    <div class="slip">
+      <div class="line book"><span class="what"><b>The Kitchen to Bowl book</b>13 short chapters. Start Here: your first bowl this week.</span><span class="val">$47</span></div>
+      <div class="group">Plus 9 tools in the same download (no broken bonus links)</div>
+      <div class="line"><span class="what">"My Dog's Number" portion calculator</span><span class="val">$27</span></div>
+      <div class="line"><span class="what">"Cancel the Box" cost calculator</span><span class="val">$17</span></div>
+      <div class="line"><span class="what">90-Minute Batch Day playbook <span class="ph">[CONFIRM]</span></span><span class="val">$19</span></div>
+      <div class="line"><span class="what">Grab-and-go shopping lists</span><span class="val">$12</span></div>
+      <div class="line"><span class="what">Balance Step fridge card</span><span class="val">$9</span></div>
+      <div class="line"><span class="what">Vet visit kit: recipe summary, nutrient panel and 5 questions</span><span class="val">$27</span></div>
+      <div class="line"><span class="what">Switch and stool tracker</span><span class="val">$12</span></div>
+      <div class="line"><span class="what">Freezer chart and labels</span><span class="val">$9</span></div>
+      <div class="line"><span class="what">Skip-night backup list</span><span class="val">$9</span></div>
+      <div class="totals">
+        <div class="line"><span class="what">Total value</span><span class="val">$188</span></div>
+        <div class="line found"><span class="what">Founding price (first 100)</span><span class="val">$19</span></div>
+        <div class="line"><span class="what">Regular price after that</span><span class="val">$27</span></div>
+      </div>
+      <p class="anchor">Less than one week of your delivery box.</p>
+    </div>
+    <div class="btn-row"><a class="btn" href="#reserve">Reserve my founding copy: $19</a><p class="note small muted">Get the Start Here guide and cost calculator today. The full book ships <span class="ph">[DATE]</span> after the review. If it slips, refund anytime.</p></div>
+  </div>
+</section>
+
+<section class="tint" aria-labelledby="mike-h">
+  <div class="wrap mike-grid">
+    <div class="ph-photo"><span class="ph">[PHOTO: Mike and his dog in his kitchen]</span></div>
+    <div class="read">
+      <h2 id="mike-h">Meet Mike</h2>
+      <p style="margin-top:20px"><span class="ph">[MIKE'S STORY, 3 sentences, in his words: why he started cooking for his dog]</span></p>
+      <p class="bigline">I'm not a vet. That's exactly why every recipe goes to one.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="fit-h">
+  <div class="wrap">
+    <h2 id="fit-h">Who it's for, and who it's not for</h2>
+    <div class="fit">
+      <div>
+        <h3>For</h3>
+        <ul>
+          <li>Healthy adult dogs</li>
+          <li>Owners who want fresh food without the monthly bill</li>
+          <li>People who'd cook once every two weeks</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not for</h3>
+        <ul>
+          <li>Puppies, pregnant or nursing dogs</li>
+          <li>Dogs with kidney disease, pancreatitis or other medical conditions</li>
+        </ul>
+        <p class="small muted" style="margin-top:8px">Talk to your vet first.</p>
+      </div>
+    </div>
+    <figure class="photo fit-photo">
+      <img src="../assets/corgi.jpg" alt="A happy corgi lying on the grass, holding up a paw to its owner">
+      <figcaption class="lab">stand-in photo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="tint" aria-labelledby="guar-h">
+  <div class="wrap guar">
+    <div class="seal">
+      <h2 id="guar-h">The Vet Says Yes Guarantee</h2>
+      <p style="margin-top:16px">Take it to your vet. If your vet says the recipes aren't right for your dog, or you just don't like it, email us within 60 days for a full refund.</p>
+      <p style="margin:0"><b>Keep the tools.</b></p>
+      <div class="btn-row"><a class="btn" href="#reserve">Reserve my founding copy: $19</a><p class="note small muted">Get the Start Here guide and cost calculator today. The full book ships <span class="ph">[DATE]</span> after the review. If it slips, refund anytime.</p></div>
+    </div>
+    <figure class="photo" style="aspect-ratio:4/5;max-width:440px">
+      <img src="../assets/woman-dog-field.jpg" alt="A smiling woman hugging her dog in a sunny grass field" style="object-position:70% 60%">
+      <figcaption class="lab">stand-in photo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details><summary>Is this really cheaper than delivery?</summary><p>Usually, for medium and large dogs. The cost calculator shows your number. The book also shows when homemade is NOT cheaper.</p></details>
+      <details><summary>How long does it take?</summary><p>One batch day of about 90 minutes every 1 to 2 weeks. <span class="ph">[CONFIRM: Mike times a real batch]</span></p></details>
+      <details><summary>Do I need special supplements?</summary><p>One measured add-in, named in the book, bought once. No subscription.</p></details>
+      <details><summary>When do I get it?</summary><p>Founding copies ship <span class="ph">[DATE]</span>, right after the nutritionist review. You'll get the Start Here guide and the cost calculator today. If it slips, refund anytime.</p></details>
+      <details><summary>What does the Balance Step add-in cost, and where do I buy it?</summary><p><span class="ph">[CONFIRM: add-in name, cost per batch, where to buy]</span></p></details>
+      <details><summary>Is it printed or a PDF?</summary><p><span class="ph">[CONFIRM: format]</span></p></details>
+      <details><summary>What if my dog is picky?</summary><p>There's a chapter for picky and senior dogs.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="reserve" aria-labelledby="final-h">
+  <div class="wrap order">
+    <div>
+      <h2 id="final-h">Your next delivery box ships in a few days. Reserve your founding copy before it does.</h2>
+      <p style="margin-top:20px">Founding price for the first 100 copies only. 60-day Vet Says Yes guarantee.</p>
+    </div>
+    <div class="box">
+      <h3>Kitchen to Bowl: founding copy</h3>
+      <p class="small muted" style="margin:4px 0 0">The book plus all 9 tools</p>
+      <p class="small" style="margin:8px 0 0">Total value: $188. Founding price: $19 (first 100). Regular price after that: $27.</p>
+      <div class="price-line"><span class="now">$19</span><span class="muted">founding price</span></div>
+      <label class="bump" for="bump">
+        <input type="checkbox" id="bump">
+        <span><b>Add the Batch Day Printables Pack for $12:</b> labels, fridge sheets and a 12-week rotation calendar.</span>
+      </label>
+      <div class="total"><span>Total today</span><span id="total">$19</span></div>
+      <a class="btn" id="buy" href="#reserve">Reserve my founding copy: $19</a>
+      <p class="small" style="margin:12px 0 0">Checkout: <span class="ph">[CHECKOUT LINK: Stripe/GoHighLevel]</span></p>
+      <p class="small muted" style="margin:8px 0 0">Get the Start Here guide and cost calculator today. The full book ships <span class="ph">[DATE]</span> after the review. If it slips, refund anytime. 60-day "Vet Says Yes" guarantee.</p>
+      <div class="trust" aria-label="Who is behind this book">
+        <div class="t-person"><span class="t-photo" aria-hidden="true">[PHOTO: Mike]</span><span class="t-name"><b>Mike Follis</b>, author and dog owner</span></div>
+        <div class="t-person"><span class="t-photo" aria-hidden="true">[PHOTO: reviewer]</span><span class="t-name"><span class="ph">[REVIEWER NAME, DVM, DACVIM (Nutrition)]</span>, recipe review</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><div class="read">
+    <p>Kitchen to Bowl is general information for healthy adult dogs. It is not veterinary advice and does not diagnose, treat or prevent any disease. Talk to your veterinarian before changing your dog's diet, especially for puppies, pregnant dogs or dogs with health conditions. Stop feeding and call your vet if your dog shows vomiting, diarrhea that lasts, weight loss or low energy.</p>
+    <details>
+      <summary>Where these numbers come from</summary>
+      <ul>
+        <li>UC Davis, 200 recipes: <a href="https://www.ucdavis.edu/news/homemade-dog-food-recipes-can-be-risky-business-study-finds" rel="noopener">ucdavis.edu/news/homemade-dog-food-recipes-can-be-risky-business-study-finds</a></li>
+        <li>Texas A&amp;M, 1,726 diets (Nov 2025): <span class="ph">[SOURCE LINK]</span></li>
+        <li>Calorie estimate: resting energy 70 x (kg)^0.75, times 1.4 calm, 1.6 normal or 2.0 active.</li>
+      </ul>
+    </details>
+  </div></div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="s-price"><b>$19</b>founding copy</div>
+  <a class="btn" href="#reserve" tabindex="-1">Reserve</a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Fig. 1: 200 dots, 10 green scattered */
+  var greens = {7:1,26:1,49:1,63:1,88:1,104:1,131:1,147:1,172:1,193:1};
+  var wrap = document.getElementById('dots'), dots = [];
+  for (var i=0;i<200;i++){ var d=document.createElement('i'); d.className='dot'; wrap.appendChild(d); dots.push(d); }
+  function paint(i){ dots[i].classList.add(greens[i] ? 'g' : 'r'); }
+  if (reduce){ for (var j=0;j<200;j++) paint(j); }
+  else {
+    var k=0;
+    setTimeout(function step(){
+      for (var n=0;n<3 && k<200;n++,k++) paint(k);
+      if (k<200) setTimeout(step, 14);
+    }, 350);
+  }
+
+  /* Fig. 2: 1,726 diets, about 6% green */
+  var cv = document.getElementById('diets');
+  function drawDiets(){
+    var w = cv.clientWidth, cell = w < 500 ? 7 : 10, gap = 1.5;
+    var cols = Math.floor(w / cell), rows = Math.ceil(1726 / cols), h = rows * cell;
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+    var c = cv.getContext('2d'); c.scale(dpr,dpr);
+    var lit = Math.round(1726 * 0.06);
+    for (var i=0;i<1726;i++){
+      var x = (i % cols) * cell, y = Math.floor(i / cols) * cell;
+      c.fillStyle = i < lit ? '#1E7F4E' : '#EBC0BA';
+      c.fillRect(x + gap/2, y + gap/2, cell - gap, cell - gap);
+    }
+  }
+  drawDiets();
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(drawDiets, 120); });
+
+  /* Fig. 3: calorie estimate */
+  var wt = document.getElementById('wt'), out = document.getElementById('wtOut'),
+      kcal = document.getElementById('kcal'), math = document.getElementById('math');
+  var names = {'1.4':'calm','1.6':'normal','2.0':'active'};
+  function calc(){
+    var lb = +wt.value, kg = lb * 0.4536;
+    var act = document.querySelector('input[name=act]:checked').value;
+    var rer = 70 * Math.pow(kg, 0.75), total = rer * parseFloat(act);
+    out.textContent = lb + ' lb';
+    kcal.textContent = Math.round(total).toLocaleString('en-US');
+    math.textContent = 'The math: ' + lb + ' lb is ' + kg.toFixed(1) + ' kg. Resting energy = 70 x ' + kg.toFixed(1) + '^0.75 = ' + Math.round(rer) + '. Times ' + act + ' for a ' + names[act] + ' dog = ' + Math.round(total) + ' calories.';
+  }
+  wt.addEventListener('input', calc);
+  document.querySelectorAll('input[name=act]').forEach(function(r){ r.addEventListener('change', calc); });
+  calc();
+
+  /* order bump total */
+  var bump = document.getElementById('bump'), total = document.getElementById('total'), buy = document.getElementById('buy');
+  bump.addEventListener('change', function(){
+    var t = bump.checked ? 31 : 19;
+    total.textContent = '$' + t;
+    buy.textContent = 'Reserve my founding copy: $' + t;
+  });
+
+  /* sticky bar: after hero button leaves view, hide over the order box */
+  var sticky = document.getElementById('sticky');
+  if ('IntersectionObserver' in window){
+    var heroGone = false, orderIn = false;
+    function upd(){ sticky.classList.toggle('show', heroGone && !orderIn); }
+    new IntersectionObserver(function(e){ heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(document.getElementById('hero-cta'));
+    new IntersectionObserver(function(e){ orderIn = e[0].isIntersecting; upd(); }, {threshold:0.15}).observe(document.getElementById('reserve'));
+  }
+})();
+</script>
+</body>
+</html>

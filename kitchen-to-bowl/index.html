@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kitchen to Bowl · Pick a Look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F3F6F2;--card:#fff;--ink:#17211C;--muted:#55635A;--line:#D5DDD5;--green:#2F6B45;--chip:#FFF4C2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Figtree,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 64px max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;color:inherit;text-decoration:none;min-height:48px}
+a.card:hover,a.card:focus-visible{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(47,107,69,.18)}
+a.card b{font-size:1.25rem}
+.pick{display:inline-block;align-self:flex-start;background:var(--chip);border:1px dashed #C9A400;border-radius:4px;padding:1px 8px;font-size:.8rem;font-weight:600}
+.go{color:var(--green);font-weight:600}
+.note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted">Kitchen to Bowl · private preview for Mike · Nov 26, 2026</p>
+  <h1>Three sales page mock-ups. Same words, three ways to sell.</h1>
+  <p>Open each on your phone first. Yellow dashed boxes are placeholders for things only you can supply (your photo, your batch-day times, real prices, the reviewer's name). Photos are stand-ins from your PDF.</p>
+  <div class="grid">
+    <a class="card" href="c/"><span class="pick">Our pick to lead</span><b>C · Sunday Batch Day</b><span class="muted">Short product page. Price and button up top, the batch-day timeline and a freezer drawer.</span><span class="go">Open C</span></a>
+    <a class="card" href="a/"><b>A · The Receipt</b><span class="muted">Long-form letter. The delivery bill next to one grocery receipt.</span><span class="go">Open A</span></a>
+    <a class="card" href="b/"><b>B · The Proof Lab</b><span class="muted">Data first. The 190-of-200 chart and a "your dog's number" calculator.</span><span class="go">Open B</span></a>
+  </div>
+  <p class="note">Mock-ups only: nothing here is for sale yet, and the buttons don't take money. Marketing research, not veterinary advice.</p>
+</div>
+</body>
+</html>
