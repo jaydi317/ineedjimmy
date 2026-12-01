@@ -68,6 +68,14 @@ textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:1
 .bar .count b{color:var(--orange);font-size:20px}
 .send{border:0;border-radius:999px;background:var(--orange);color:var(--navy);font:800 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:14px 22px;cursor:pointer;min-height:52px}
 .send:disabled{opacity:.6}
+.nxg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(min-width:760px){.nxg{grid-template-columns:repeat(3,1fr)}}
+.nx{display:block;text-align:left;padding:0;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.nx img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--deep)}
+.nx .nt{display:flex;gap:8px;align-items:flex-start;padding:10px;font:700 15px/1.25 Inter}
+.nx .box{flex:0 0 20px;height:20px;border-radius:5px;border:3px solid var(--orange);margin-top:1px}
+.nx.on{border-color:var(--orange)}
+.nx.on .box{background:var(--orange)}
 .earlier{display:block;background:#fff;border:1px dashed #B9C6E3;border-radius:14px;padding:14px 16px;color:var(--navy);font-weight:700;text-decoration:none;margin-top:14px}
 footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
 .done{display:none;background:#E9F7EE;border:2px solid #2E8B57;color:#1B5E3A;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
@@ -144,6 +152,11 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
 </section>
 
 <section>
+  <h2>Which videos should we do next?<small>Optional. These are your other videos. Tap any you want upgraded the same way (new style or cleaned up). Pick as many as you like.</small></h2>
+  <div class="nxg"><button class="nx" type="button" data-n="disc"><img src="media/next/disc.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Disc herniation</span></button><button class="nx" type="button" data-n="shoulder"><img src="media/next/shoulder.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Shoulder pain</span></button><button class="nx" type="button" data-n="tmj"><img src="media/next/tmj.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>TMJ headaches</span></button><button class="nx" type="button" data-n="hip"><img src="media/next/hip.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Hip pain routine</span></button><button class="nx" type="button" data-n="morning-back"><img src="media/next/morning-back.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Morning low back routine</span></button><button class="nx" type="button" data-n="desk"><img src="media/next/desk.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Desk routine</span></button><button class="nx" type="button" data-n="calf"><img src="media/next/calf.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Calf stretches</span></button><button class="nx" type="button" data-n="foam-roller"><img src="media/next/foam-roller.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Foam roller how-to</span></button><button class="nx" type="button" data-n="bunions"><img src="media/next/bunions.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Bunions</span></button><button class="nx" type="button" data-n="thoracic"><img src="media/next/thoracic.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Shoulder mobility (upper back)</span></button><button class="nx" type="button" data-n="kids-insoles"><img src="media/next/kids-insoles.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Kids' shoes and insoles</span></button><button class="nx" type="button" data-n="fall-sports"><img src="media/next/fall-sports.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Sports season check-in</span></button><button class="nx" type="button" data-n="shoulder-ity"><img src="media/next/shoulder-ity.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Shoulder exercises (I, T, Y)</span></button><button class="nx" type="button" data-n="hip-9090"><img src="media/next/hip-9090.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>90/90 hip exercise</span></button><button class="nx" type="button" data-n="neck"><img src="media/next/neck.jpg" alt="" loading="lazy"><span class="nt"><span class="box"></span>Neck strengthening</span></button></div>
+</section>
+
+<section>
   <h2>Anything to change?<small>Optional. Type it, or tap Talk and just say it.</small></h2>
   <div class="note">
     <textarea id="noteText" placeholder="Example: Love A. Can you make one for neck pain next?"></textarea>
@@ -175,6 +188,10 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
  document.addEventListener('play', function(e){ [].forEach.call(document.querySelectorAll('video'), function(v){ if (v !== e.target) v.pause(); }); }, true);
  paint();
 
+ var nx=[].slice.call(document.querySelectorAll('.nx')); state.next=state.next||{};
+ function paintNx(){ nx.forEach(function(b){ var on=!!state.next[b.dataset.n]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
+ nx.forEach(function(b){ b.addEventListener('click',function(){ state.next[b.dataset.n]=!state.next[b.dataset.n]; save(); paintNx(); }); }); paintNx();
+
  function send(payload){
   payload.token=CONFIG.token; payload.client=CONFIG.client; payload.test=TEST; payload.session=state.session; payload.name=CONFIG.name; payload.sentAt=new Date().toISOString();
   var body = JSON.stringify(payload);
@@ -204,6 +221,7 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
  document.getElementById('send').addEventListener('click', function(){
   var b=this; b.disabled=true; b.textContent='Sending…';
   var answers = cards.map(function(c){ return {qid:c.dataset.id, question:title(c), text: state.picks[c.dataset.id] ? 'YES, I want this one' : 'not picked', clips:0}; });
+  answers.push({qid:'next', question:'Which videos should we do next?', text: nx.filter(function(b){return state.next[b.dataset.n];}).map(function(b){return b.textContent.trim();}).join(', ') || 'none picked', clips:0});
   answers.push({qid:'note', question:'Anything to change?', text:(state.note||'').trim(), clips:state.voice||0});
   var chain = Promise.resolve();
   answers.forEach(function(a){ chain = chain.then(function(){ return send({kind:'text', qid:a.qid, question:a.question, text:a.text}); }); });
