@@ -4,290 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Office Allies | A whole team for less than a hire (Mockup C)</title>
-<meta name="description" content="Admin, bookkeeping and follow-up for solo owners and small teams. AI that works fast, people who check the work.">
-<meta property="og:title" content="Office Allies homepage mockup">
+<title>Office Allies | Not just an assistant (Mockup C, v2)</title>
+<meta name="description" content="Admin, books, marketing and operations from one Noblesville team, for owners who need help but can't afford a full-time hire. Since 2014.">
+<meta property="og:title" content="Office Allies homepage mockup C">
 <meta property="og:image" content="og.jpg">
 <link rel="icon" href="../assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f2fb; --card:#fdfcff; --ink:#1d1640; --ink-2:#4c4766; --purple:#4d3995; --purple-deep:#33246e; --lav:#a69dcb; --lav-2:#e6e1f4;
-  --orange:#f28d27; --orange-press:#d9761a; --line:#dfd9ee; --green:#1f7a4d;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:100px;
-  --t-sm:15px; --t-body:18px; --t-lg:20px; --t-h3:20px; --t-h2:clamp(30px,4.6vw,44px); --t-h1:clamp(42px,7vw,76px);
+  --bg:#fcfbfe; --lav:#f1eef9; --lav-2:#e6e1f4; --ink:#221a3d; --ink-2:#4b4566; --purple:#4d3995; --deep:#2e2163;
+  --orange:#f28d27; --orange-hover:#f59a3c; --orange-press:#d9761a; --line:#dcd6ea; --on-deep:#f6f4fa; --on-deep-2:#d9d3ee;
+  --tag-bg:#fff3c4; --tag-ink:#5c4300; --tag-line:#b38a00; --shadow:rgba(34,26,61,.14); --bar:rgba(252,251,254,.97); --sel:#d9d3ee;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --t-sm:15px; --t-body:18px; --t-lg:21px; --t-h3:21px; --t-h2:clamp(30px,5vw,44px); --t-h1:clamp(38px,5.6vw,62px);
   --font:Montserrat,system-ui,sans-serif;
-  --c1:#fdfcff;
-  --c2:#fff3c4;
-  --c3:#5c4300;
-  --c4:#b38a00;
-  --c5:#f59a3c;
-  --c6:rgba(51,36,110,.14);
-  --c7:#e2dcf3;
-  --c8:rgba(51,36,110,.12);
-  --c9:rgba(255,255,255,.97);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{overflow-x:clip}
-h1,h2{text-wrap:balance}
-.btn:active{transform:translateY(1px);box-shadow:none}
-a:active{opacity:.85}
-body{font-family:var(--font);font-size:var(--t-body);line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:76px}
-img{max-width:100%;display:block}
-a{color:var(--purple)}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scrollbar-color:var(--purple) var(--lav)}
+body{font-family:var(--font);font-size:var(--t-body);line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:76px;overflow-x:clip;caret-color:var(--purple)}
+::selection{background:var(--sel);color:var(--ink)}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+img{max-width:100%;height:auto;display:block}
+.fine a[href^="tel"]{white-space:nowrap}
+a{color:var(--purple);text-underline-offset:4px;text-decoration-thickness:1px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+.on-deep a:focus-visible{outline-color:var(--orange)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.mock{background:var(--ink);color:var(--c1);font-size:14px;text-align:center;padding:6px 12px}
-.confirm{display:inline-block;background:var(--c2);color:var(--c3);border:1px dashed var(--c4);font-size:14px;font-weight:600;line-height:1.3;padding:2px 6px;border-radius:4px;vertical-align:middle}
-header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:var(--s4);padding-bottom:var(--s4)}
+.mock{background:var(--deep);color:var(--on-deep);font-size:14px;text-align:center;padding:6px 12px}
+.confirm{display:inline-block;background:var(--tag-bg);color:var(--tag-ink);border:1px dashed var(--tag-line);font-size:14px;font-weight:700;line-height:1.3;padding:4px 8px;border-radius:4px;vertical-align:middle}
+header{padding:var(--s4) 0;background:var(--lav)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
 header img{height:44px;width:auto}
-header nav{display:flex;gap:var(--s5);font-size:var(--t-sm);font-weight:600}
-header nav a{color:var(--ink);text-decoration:none;padding:12px 0}
-header nav .hide-s{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;min-height:56px;padding:0 28px;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 2px 0 var(--orange-press);transition:background .15s}
-.btn:hover{background:var(--c5)}
-/* hero */
-.hero{padding:var(--s5) 0 var(--s8)}
+header nav{display:flex;align-items:center;gap:var(--s5);font-weight:700;font-size:var(--t-sm)}
+header nav a{text-decoration:none;color:var(--ink);padding:12px 0;white-space:nowrap}
+header nav a:hover{color:var(--purple);text-decoration:underline}
+.wide{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;min-height:56px;padding:0 28px;border-radius:12px;background:var(--orange);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 2px 6px var(--shadow);transition:background .15s,transform .15s}
+.btn:hover{background:var(--orange-hover)}
+.btn:active{transform:translateY(1px);background:var(--orange-press)}
+header nav a.btn-sm{min-height:48px;padding:0 20px;font-size:16px;line-height:1;color:var(--ink)}
+/* hero: words left, the team right */
+.hero{background:var(--lav);padding:var(--s5) 0 var(--s8)}
 .hero .wrap{display:grid;gap:var(--s7)}
-.for{font-size:var(--t-sm);font-weight:600;color:var(--ink-2);margin-bottom:var(--s4)}
-h1{font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1.04;letter-spacing:-.03em;color:var(--purple-deep);max-width:14ch}
-.sub{font-size:var(--t-lg);color:var(--ink-2);max-width:38ch;margin:var(--s5) 0 var(--s6);line-height:1.5}
-.sub b{color:var(--ink)}
+h1{font-size:var(--t-h1);line-height:1.06;font-weight:800;letter-spacing:-.025em;color:var(--deep);max-width:17ch}
+.sub{font-size:var(--t-lg);line-height:1.5;color:var(--ink-2);margin:var(--s5) 0 var(--s6);max-width:38ch}
+.sub q{font-weight:700;color:var(--ink)}
 .fine{font-size:var(--t-sm);color:var(--ink-2);margin-top:var(--s4)}
-.fine a{color:var(--ink);font-weight:600}
-/* call card */
-.callcard{background:var(--card);border-radius:24px;padding:var(--s5);box-shadow:0 24px 50px var(--c6);max-width:440px;width:100%;justify-self:center;border:1px solid var(--line)}
-.callcard .demo{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--ink-2)}
-.callcard .demo span.live{color:var(--green)}
-.callcard .demo span.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
-.callcard h2{font-size:26px;line-height:1.2;margin:var(--s4) 0 var(--s2);color:var(--ink);max-width:none}
-.callcard p{font-size:16px;color:var(--ink-2)}
-.dial{display:flex;align-items:center;gap:10px;margin:var(--s4) 0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;text-decoration:none;color:var(--purple-deep);min-height:64px}
-.dial svg{flex:none}
-.dial b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.dial:hover{color:var(--purple)}
-.try{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
-.try li{padding-left:22px;position:relative}
-.try li:before{content:"\201C";position:absolute;left:2px;top:-2px;font-weight:800;color:var(--purple);font-size:20px}
-.handoff{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2)}
-.handoff img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.fine a{color:var(--ink);font-weight:700}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s3);align-content:center}
+.crew figure{display:grid;gap:var(--s2)}
+.crew img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px var(--shadow)}
+.crew figcaption{font-size:var(--t-sm);line-height:1.35}
+.crew figcaption b{display:block;color:var(--ink)}
+.crew figcaption span{color:var(--ink-2)}
+.crew .lead-person{grid-column:span 2;grid-row:span 2}
+.crew .lead-person img{border-radius:18px}
+.crew .lead-person figcaption{font-size:16px}
+.crew-note{grid-column:1/-1;font-size:var(--t-sm);color:var(--ink-2)}
 /* sections */
 section{padding:var(--s8) 0}
-h2{font-size:var(--t-h2);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--purple-deep);max-width:20ch}
+h2{font-size:var(--t-h2);line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--deep);max-width:22ch}
 h3{font-size:var(--t-h3);line-height:1.3;font-weight:700}
 .lead{font-size:var(--t-lg);color:var(--ink-2);max-width:56ch;margin-top:var(--s4)}
-.white{background:var(--c1)}
-/* split: AI vs people */
-.split{display:grid;gap:var(--s5);margin-top:var(--s6)}
-.split > div{border-radius:20px;padding:var(--s5)}
-.split .ai{background:var(--lav-2)}
-.split .people{background:var(--purple-deep);color:var(--c1)}
-.split .people h3{color:var(--c1)}
-.split ul{list-style:none;margin-top:var(--s3);display:grid;gap:10px;font-size:16px}
-.split .ai ul{color:var(--ink-2)}
-.split .people ul{color:var(--c7)}
-.split li{padding-left:22px;position:relative}
-.split li:before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.6}
-.label{font-size:15px;font-weight:800;margin-bottom:var(--s2);opacity:.85}
-/* day */
-.day{list-style:none;margin-top:var(--s6);border-left:3px solid var(--lav);padding-left:var(--s5);display:grid;gap:var(--s5)}
-.day li{position:relative}
-.day li:before{content:"";position:absolute;left:calc(-1 * var(--s5) - 9px);top:6px;width:15px;height:15px;border-radius:50%;background:var(--c1);border:3px solid var(--purple)}
-.day time{font-weight:800;color:var(--purple);font-size:var(--t-sm);font-variant-numeric:tabular-nums}
-.day p{color:var(--ink-2)}
-.day li.you:before{background:var(--orange);border-color:var(--orange)}
-.day li.you h3{color:var(--purple-deep)}
+/* menu of skills */
+.menu{display:grid;margin-top:var(--s6);border-top:2px solid var(--ink)}
+.item{display:grid;gap:var(--s1);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.item h3{color:var(--deep)}
+.item .hook{font-weight:700;color:var(--ink)}
+.item p{color:var(--ink-2)}
+/* ways clients use us */
+.uses{display:grid;gap:var(--s5);margin-top:var(--s6)}
+.use{background:var(--lav);border-radius:16px;padding:var(--s5)}
+.use h3{color:var(--deep);margin-bottom:var(--s2)}
+.use p{color:var(--ink-2)}
+.said{margin-top:var(--s6);font-size:var(--t-lg);color:var(--ink);font-weight:700;max-width:60ch}
+.said span{display:block;font-weight:400;font-size:var(--t-sm);color:var(--ink-2);margin-top:var(--s2)}
 /* bucket */
-.bucket{display:grid;gap:var(--s6);align-items:center}
-.facts{list-style:none;display:grid;gap:var(--s4)}
-.facts li{border-top:2px solid var(--purple);padding:var(--s3) 0 0}
+.bucket{background:var(--lav)}
+.bucket .wrap{display:grid;gap:var(--s6)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{padding:var(--s4) 0;border-bottom:1px solid var(--line)}
 .facts b{display:block}
-.facts span{color:var(--ink-2);font-size:16px}
-/* team */
-.team{display:flex;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s6)}
-.team figure{width:calc(50% - 8px);max-width:200px}
-.team img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%;max-width:150px;border:4px solid var(--c1);box-shadow:0 6px 16px var(--c8)}
-.team figcaption{margin-top:var(--s2);font-size:15px;line-height:1.4}
-.team figcaption span{display:block;color:var(--ink-2);font-size:15px}
-/* quotes */
+.facts span{color:var(--ink-2)}
+/* proof */
 .quotes{display:grid;gap:var(--s5);margin-top:var(--s6)}
-.quote{background:var(--c1);border-radius:20px;padding:var(--s5);border:1px solid var(--line)}
-.quote p{font-size:17px}
-.quote .who{margin-top:var(--s3);font-weight:700;font-size:var(--t-sm)}
-.quote .who span{font-weight:500;color:var(--ink-2)}
+.quote{border-top:2px solid var(--deep);padding-top:var(--s4)}
+.who{font-size:var(--t-sm);font-weight:700;margin-top:var(--s3)}
+.who span{font-weight:400;color:var(--ink-2)}
 /* faq */
-details{border-bottom:1px solid var(--line);padding:var(--s4) 0}
-summary{font-weight:700;font-size:19px;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.faq .wrap{display:grid;gap:var(--s6)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:56px;padding:var(--s3) 0;font-weight:700;font-size:var(--t-body)}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:26px;color:var(--purple);font-weight:600}
+summary:after{content:"+";font-size:26px;font-weight:400;color:var(--purple);line-height:1}
 details[open] summary:after{content:"\2212"}
-details p{color:var(--ink-2);margin-top:var(--s2);max-width:62ch}
-.faq{margin-top:var(--s5);max-width:820px}
-.close{background:var(--purple-deep);color:var(--c1)}
-.close h2{color:var(--c1)}
-.close .lead{color:var(--c7)}
-.close .btn{margin-top:var(--s6)}
-.close .fine,.close .fine a{color:var(--c7)}
+summary:hover{color:var(--purple)}
+details p{color:var(--ink-2);padding:0 0 var(--s4);max-width:60ch}
+.on-deep{background:var(--deep);color:var(--on-deep)}
+.on-deep h2{color:var(--on-deep)}
+.close p.lead{color:var(--on-deep-2)}
+.close .fine,.close .fine a{color:var(--on-deep-2)}
+.close .small-step a{color:var(--on-deep)}
+.small-step{margin-top:var(--s4);font-size:var(--t-sm)}
 footer{padding:var(--s6) 0 var(--s7);font-size:var(--t-sm);color:var(--ink-2)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--c9);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:9}
+footer .wrap{display:grid;gap:var(--s3)}
+footer img{height:40px;width:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:9}
 .bar .btn{flex:1;min-height:52px;font-size:17px;padding:0 12px}
-.bar .alt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;border:2px solid var(--purple);border-radius:999px;color:var(--purple-deep);text-decoration:none;font-weight:700;font-size:15px}
-@media (max-width:519px){main .btn{width:100%;padding:12px 16px;font-size:17px}}
-@media (min-width:720px){
-  .facts{grid-template-columns:1fr 1fr;column-gap:var(--s5)}
-  .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .quotes{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .team figure{width:150px}
-}
-@media (min-width:960px){
+.bar .call{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+@media (max-width:519px){main .btn{width:100%;padding:12px 16px;font-size:17px}.crew figcaption{font-size:14px}}
+@media (min-width:700px){.quotes,.uses{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
   body{padding-bottom:0}
   .bar{display:none}
-  header nav .hide-s{display:inline}
+  .wide{display:inline-flex!important}
   .hero{padding:var(--s6) 0 var(--s9)}
-  .hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
-  .bucket{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:var(--s8)}
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}
+  .bucket .wrap,.faq .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:var(--s8)}
   section{padding:var(--s9) 0}
 }
+.bar .btn{white-space:nowrap}
+@media (max-width:359px){.bar .btn{font-size:15px;padding:0 8px}.bar .call{padding:0 12px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="mock">Mockup C for Office Allies by 2 Guys and a Genie. Not live. Yellow tags = facts to confirm with Lisa.</div>
+<div class="mock">Mockup C for Office Allies by 2 Guys and a Genie. Not live. Yellow tags are facts to confirm with Lisa.</div>
+
 <header>
   <div class="wrap">
-    <a href="https://officealliesllc.com/" aria-label="Office Allies home"><img src="../assets/logo.png" alt="Office Allies" width="111" height="44"></a>
+    <a href="https://officealliesllc.com/"><img src="../assets/logo.png" alt="Office Allies home" width="111" height="44"></a>
     <nav aria-label="Main">
-      <a class="hide-s" href="#how">How it works</a>
-      <a class="hide-s" href="#faq">Questions</a>
+      <a class="wide" href="#skills">What we do</a>
+      <a class="wide" href="#questions">Questions</a>
       <a href="tel:+13176069030">(317) 606-9030</a>
+      <a class="wide btn btn-sm" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a call</a>
     </nav>
   </div>
 </header>
 
 <main>
-<section class="hero" style="padding-top:var(--s5)">
+<section class="hero">
   <div class="wrap">
     <div>
-      <p class="for">For solo owners and small teams who need help but can’t afford a full-time hire</p>
-      <h1>Need an assistant but can’t afford one? Get a whole team.</h1>
-      <p class="sub">Inbox, calendar, invoices, books and follow-up. <b>AI does the fast parts. Our US-based team does the rest and checks every step.</b> <span class="confirm">[CONFIRM: OK to say?]</span></p>
-      <a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a 30-minute call with Lisa</a>
-      <p class="fine">Or call the office: <a href="tel:+13176069030">(317) 606-9030</a>. Noblesville, Indiana. Since 2014.</p>
+      <h1>It’s not just an assistant. It’s your admin, your books and your marketing.</h1>
+      <p class="sub">Owners tell Lisa, <q>I need an assistant, but I can’t afford one.</q> Most don’t need one full-time person. They need a few hours of the right skills, from one team in Noblesville.</p>
+      <a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a call with Lisa</a>
+      <p class="fine">About 30 minutes. Month-to-month. Since 2014. Or call <a href="tel:+13176069030">(317) 606-9030</a>.</p>
     </div>
-    <aside class="callcard" aria-label="Demo: call our AI front desk">
-      <p class="demo"><span>Demo line</span><span class="live">Try it now</span></p>
-      <h2>Call Allie, our AI front desk</h2>
-      <p>Hear what AI help sounds like before you hire anyone. Allie is an AI demo, not a person.</p>
-      <a class="dial" href="tel:+13177401758">
-        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-        <b>(317) 740-1758</b>
-      </a>
-      <ul class="try">
-        <li>What does Office Allies do?</li>
-        <li>Can you help with my QuickBooks?</li>
-        <li>I’d like to book a call with Lisa.</li>
-      </ul>
-      <p style="margin-top:12px"><span class="confirm">[CONFIRM: what Allie can do on the live line]</span></p>
-      <div class="handoff"><img src="../assets/lisa.jpg" alt="" width="44" height="44"><span>Real questions go to Lisa and the team.</span></div>
-    </aside>
+    <div class="crew" aria-label="The Office Allies team">
+      <figure class="lead-person"><img src="../assets/lisa.jpg" alt="Lisa Bowers" width="550" height="550" fetchpriority="high"><figcaption><b>Lisa Bowers</b><span>Founder</span></figcaption></figure>
+      <figure><img src="../assets/kathleen.jpg" alt="Kathleen Coverdale" width="300" height="300"><figcaption><b>Kathleen</b><span>Executive admin</span></figcaption></figure>
+      <figure><img src="../assets/macy.jpg" alt="Macy Bussberg" width="300" height="300"><figcaption><b>Macy</b><span>Admin and social</span></figcaption></figure>
+      <figure><img src="../assets/leah.jpg" alt="Leah Taylor" width="300" height="300"><figcaption><b>Leah</b><span>Marketing</span></figcaption></figure>
+      <figure><img src="../assets/jacob.jpg" alt="Jacob Brown" width="300" height="300"><figcaption><b>Jacob</b><span>Website care</span></figcaption></figure>
+            <p class="crew-note">US-based and college-educated. <span class="confirm">[CONFIRM: team list is current]</span></p>
+    </div>
   </div>
 </section>
 
-<section class="white" id="how">
+<section id="skills">
   <div class="wrap">
-    <h2>Fast like AI. Careful like people.</h2>
-    <p class="lead">You don’t have to pick between a cheap bot and a costly hire. You get both, working as one team.</p>
-    <div class="split">
-      <div class="ai">
-        <h3>AI handles the first pass, in minutes</h3>
-        <ul><li>Sorts your inbox and drafts replies</li><li>Answers the phone and books calls</li><li>Pulls receipts and matches transactions</li><li>Writes first drafts of posts and newsletters</li></ul>
-        <p style="margin-top:12px"><span class="confirm">[CONFIRM: which of these Office Allies runs today]</span></p>
-      </div>
-      <div class="people">
-        <h3>Our team handles the judgment, every time</h3>
-        <ul><li>Reviews invoices and numbers before they go out</li><li>Talks to your customers like you would</li><li>Keeps QuickBooks or Xero reconciled</li><li>Writes down how your work gets done, so it lasts</li></ul>
-      </div>
+    <h2>Pick the skills. We build the team around you.</h2>
+    <p class="lead">Instead of hiring an assistant, a web person and a bookkeeper, you get one team with all of those skills, for the hours you need.</p>
+    <div class="menu">
+      <div class="item"><h3>Inbox and calendar</h3><p class="hook">Do you dream of a zero inbox?</p><p>Email sorted, appointments booked, travel and events planned.</p></div>
+      <div class="item"><h3>Bookkeeping</h3><p class="hook">Is your CPA telling you you’re a hot mess?</p><p>QuickBooks or Xero caught up, reconciled and kept that way.</p></div>
+      <div class="item"><h3>Invoices and follow-up</h3><p class="hook">Who still owes you money?</p><p>Invoices sent, late ones chased, your CRM kept current.</p></div>
+      <div class="item"><h3>Marketing</h3><p class="hook">Does your social media page look like you’re dead?</p><p>Newsletters, posts, email campaigns, graphics and website fixes.</p></div>
+      <div class="item"><h3>Projects and SOPs</h3><p class="hook">Does it all live in your head?</p><p>Projects kept moving and every step written down.</p></div>
+      <div class="item"><h3>Operations</h3><p class="hook">Need a right hand, not a helper?</p><p>For some owners we run operations as a part-time COO. <span class="confirm">[CONFIRM: OK to offer this on the site?]</span></p></div>
     </div>
+    <p style="margin-top:var(--s6)"><a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a call with Lisa</a></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>A sample day with Office Allies</h2>
-    <p class="lead">What a normal day can look like once your back office runs without you.</p>
-    <ol class="day">
-      <li><time>8:00 am</time><h3>Your inbox is already sorted</h3><p>Urgent items flagged. Everything else handled or filed.</p></li>
-      <li><time>10:30 am</time><h3>Invoices go out</h3><p>Sent, logged, and late ones followed up.</p></li>
-      <li><time>1:00 pm</time><h3>Leads get a call back</h3><p>Your CRM is up to date, so nobody slips through.</p></li>
-      <li><time>3:30 pm</time><h3>The books are reconciled</h3><p>You know where your money is.</p></li>
-      <li class="you"><time>5:00 pm</time><h3>You go home. On time.</h3><p>No 6 pm Friday catch-up. Your evening is yours.</p></li>
-    </ol>
-    <p style="margin-top:var(--s6)"><a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a 30-minute call with Lisa</a></p>
+    <h2>How owners use us today</h2>
+    <p class="lead">Some start with a few hours of inbox help. Some hand us a whole department.</p>
+    <div class="uses">
+      <div class="use"><h3>Their part-time COO</h3><p>For two clients we run everything in their operations.</p></div>
+      <div class="use"><h3>Their marketing department</h3><p>Newsletters, social posts and campaigns, done every month.</p></div>
+      <div class="use"><h3>Their bookkeeper</h3><p>All the bookkeeping and finance, so the owner always knows the numbers.</p></div>
+    </div>
+    <p class="fine"><span class="confirm">[CONFIRM: OK to share these from our Dec 1 call]</span></p>
+    <p class="said">“Office Allies frequently completed tasks in a quarter of the time it would have taken me to get the same thing done.”<span>Nick Smith, client</span></p>
   </div>
 </section>
 
-<section class="white">
-  <div class="wrap bucket">
+<section class="bucket">
+  <div class="wrap">
     <div>
       <h2>Pay for the hours you use. Keep the rest.</h2>
-      <p class="lead">Think of your hours like a bucket. We fill it, we track your time by skill, and you see it all on one monthly report. <span class="confirm">[CONFIRM: rates and minimum before go-live]</span></p>
+      <p class="lead">Your hours work like a bucket. Once a month you see what we did and what’s left.</p>
+      <p style="margin-top:var(--s6)"><a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a call with Lisa</a></p>
     </div>
-    <ul class="facts">
-      <li><b>Hours roll over</b><span>Unused time carries to next month.</span></li>
-      <li><b>Month-to-month</b><span>A simple agreement with every rate written out.</span></li>
-      <li><b>Never stuck</b><span>If someone is sick or away, a trained backup steps in.</span></li>
-      <li><b>Locked down</b><span>Multi-factor login. Access shut off in one click if needed.</span></li>
-    </ul>
+    <div class="facts">
+      <div><b>Unused hours carry over</b><span>You never lose time you paid for.</span></div>
+      <div><b>Month-to-month</b><span>A simple agreement with every rate written out.</span></div>
+      <div><b>Never stuck</b><span>Each Associate can train a backup who steps in when they are sick or away.</span></div>
+      <div><b>Locked down</b><span>Multi-factor login. Access shut off with a single click if needed.</span></div>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Meet the people behind the phone</h2>
-    <p class="lead">US-based, college-educated, and used to working with small businesses. We proudly hire military family members.</p>
-    <div class="team">
-      <figure><img src="../assets/lisa.jpg" alt="Lisa Bowers" loading="lazy" width="150" height="150"><figcaption><b>Lisa Bowers</b><span>Founder</span></figcaption></figure>
-      <figure><img src="../assets/kathleen.jpg" alt="Kathleen Coverdale" loading="lazy" width="150" height="150"><figcaption><b>Kathleen Coverdale</b><span>Executive Admin</span></figcaption></figure>
-      <figure><img src="../assets/macy.jpg" alt="Macy Bussberg" loading="lazy" width="150" height="150"><figcaption><b>Macy Bussberg</b><span>Admin and Social Media</span></figcaption></figure>
-      <figure><img src="../assets/leah.jpg" alt="Leah Taylor" loading="lazy" width="150" height="150"><figcaption><b>Leah Taylor</b><span>Marketing and Social</span></figcaption></figure>
-      <figure><img src="../assets/jacob.jpg" alt="Jacob Brown" loading="lazy" width="150" height="150"><figcaption><b>Jacob Brown</b><span>Website Care</span></figcaption></figure>
-    </div>
+    <h2>What clients say</h2>
     <div class="quotes">
-      <div class="quote"><p>“I highly recommend hiring Lisa to help you clear away all the administrative chaos of your company. I’m very pleased with my website! She’s a fantastic person to work with.”</p><p class="who">Deanna R.<span>, LeverageUp Owner</span></p></div>
-      <div class="quote"><p>“It was a joy to work with Lisa. Lisa taught me social media is more than creating a post. … The videos have landed me several workshop engagements along with a TV channel running my videos.”</p><p class="who">Linda Diakite Karressy<span>, Nonprofit CPA</span></p></div>
-      <div class="quote"><p>“Office Allies frequently completed tasks in a quarter of the time it would have taken me to get the same thing done.”</p><p class="who">Nick Smith<span>, Enterprise Account Manager</span></p></div>
+      <div class="quote"><p>“I highly recommend hiring Lisa to help you clear away all the administrative chaos of your company. I’m very pleased with my website!”</p><p class="who">Deanna R.<span>, owner, LeverageUp</span></p></div>
+      <div class="quote"><p>“It was a joy to work with Lisa. Lisa taught me social media is more than creating a post.”</p><p class="who">Linda Diakite Karressy<span>, Nonprofit CPA</span></p></div>
+      <div class="quote"><p>“…helpful in teaching me the ‘ins and outs’ of QB online, and keeping my books reconciled.”</p><p class="who">Mark M.<span>, Handyman and Construction Services</span></p></div>
     </div>
-    <p style="margin-top:var(--s6)"><a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a 30-minute call with Lisa</a></p>
   </div>
 </section>
 
-<section class="white" id="faq">
+<section class="faq" id="questions">
   <div class="wrap">
-    <h2>Questions owners ask</h2>
-    <div class="faq">
-      <details open><summary>How do I get started?</summary><p>Book a 30-minute call. We learn your business and goals. Then you get a month-to-month agreement, we hold an onboarding meeting, and we start work that same day.</p></details>
-      <details><summary>Will I have more than one person?</summary><p>Maybe. Instead of hiring an assistant, a web person and a bookkeeper, you get a team with all of those skills.</p></details>
-      <details><summary>Is my information safe?</summary><p>We use multi-factor login and business-grade security. Passwords go only to the people on your account, and access can be shut off with one click.</p></details>
-      <details><summary>Does AI do my work?</summary><p>AI speeds up the first pass. A person on our team does the real work and checks it. <span class="confirm">[CONFIRM: Lisa’s wording]</span></p></details>
+    <div>
+      <h2>Questions owners ask before the first call</h2>
+      <p class="lead">Anything else, ask Lisa directly.</p>
+    </div>
+    <div>
+      <details><summary>How do I get started?</summary><p>Book a call of about 30 minutes. We learn your business and goals. Then you get a month-to-month agreement, we hold an onboarding meeting, and we start work that same day.</p></details>
+      <details><summary>How many hours should I start with?</summary><p>That’s what the first call is for. Lisa will look at your list and suggest a starting bucket. <span class="confirm">[CONFIRM: typical starting hours]</span></p></details>
+      <details><summary>What if I don’t use all my hours?</summary><p>They carry over to next month. When the bucket runs low, we send an invoice to refill it.</p></details>
+      <details><summary>Will I work with more than one person?</summary><p>You get the skills you need, from one person or several. Rather than hiring an assistant, a web developer and a bookkeeper, you get a team that has all three.</p></details>
+      <details><summary>Is my information safe?</summary><p>We use multi-factor login and business-grade security. Passwords go only to the people on your account, and access can be shut off with a single click.</p></details>
+      <details><summary>Do you use AI?</summary><p>Yes, where it helps. Lisa runs much of her own day with an AI chief of staff. Your work is done by our US team. <span class="confirm">[CONFIRM: Lisa’s wording]</span></p></details>
     </div>
   </div>
 </section>
 
-<section class="close">
+<section class="close on-deep">
   <div class="wrap">
     <h2>One call. Your back office, handled.</h2>
-    <p class="lead">Talk with Lisa for 30 minutes. Bring your to-do list. Leave with a plan.</p>
-    <a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a 30-minute call with Lisa</a>
-    <p class="fine">Office: <a href="tel:+13176069030">(317) 606-9030</a><br><a href="mailto:admin@officealliesllc.com">admin@officealliesllc.com</a></p>
+    <p class="lead">Talk with Lisa for about 30 minutes. Bring your to-do list. Leave with a plan.</p>
+    <p style="margin-top:var(--s6)"><a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a call with Lisa</a></p>
+    <p class="fine">Or call <a href="tel:+13176069030">(317) 606-9030</a>, or email <a href="mailto:admin@officealliesllc.com">admin@officealliesllc.com</a>.</p>
+    <p class="small-step">Not ready to talk? <a href="https://officealliesllc.com/resources/free-downloads/">Try the free Time Audit exercise</a>.</p>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><p>Office Allies LLC, Noblesville, Indiana.<br>Executive, admin, operations and bookkeeping support since 2014.</p></div></footer>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/logo.png" alt="Office Allies" width="101" height="40" loading="lazy">
+    <p>Office Allies LLC, Noblesville, Indiana. Admin, operations, marketing and bookkeeping support since 2014.</p>
+  </div>
+</footer>
+
 <div class="bar">
   <a class="btn" href="https://outlook.office.com/bookwithme/user/c2921ee2ed79489b933fefd4ecf7a06b@officealliesllc.com/meetingtype/RpImRZTz4kaoXmV5JajZtg2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a call with Lisa</a>
-  <a class="alt" href="tel:+13176069030">Call office</a>
+  <a class="call" href="tel:+13176069030">Call office</a>
 </div>
 </body>
 </html>
