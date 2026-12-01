@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your New Videos · Excell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06205C;--deep:#031640;--orange:#EF8903;--ink:#16203A;--muted:#4A5675;--line:#E3E7F0;--bg:#F4F6FA;--card:#fff;--soft:#D6DDF0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:110px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:26px 0 34px}
+.kicker{font:700 13px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+h1{font:800 clamp(46px,12vw,82px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin:12px 0 0}
+h1 em{color:var(--orange)}
+header p{color:var(--soft);max-width:660px;margin:16px 0 0;font-size:18px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.steps b{color:var(--orange)}
+section{padding:30px 0 6px}
+h2{font:800 clamp(34px,8vw,48px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--navy);margin:0}
+h2 small{display:block;font:600 16px/1.4 Inter;text-transform:none;color:var(--muted);margin-top:8px;letter-spacing:0}
+.grid{display:grid;gap:22px;margin-top:20px}
+@media(min-width:900px){.grid.three{grid-template-columns:1fr 1fr}.grid.three .card.tall{grid-row:span 2}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(6,32,92,.07);display:flex;flex-direction:column}
+.card .top{padding:18px 18px 10px}
+.tag{display:inline-block;font:800 13px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:8px;padding:7px 9px}
+.tag.o{background:var(--orange);color:var(--navy)}
+h3{font:800 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--navy);margin:12px 0 0}
+.what{margin:8px 0 0;color:var(--muted);font-size:17px}
+video{display:block;width:100%;height:auto;background:#000}
+.v169{aspect-ratio:16/9}
+.v916{aspect-ratio:9/16;max-height:78vh;width:auto;margin:0 auto}
+.vbox{background:var(--deep)}
+.meta{padding:14px 18px 6px;font-size:16px;color:var(--ink)}
+.meta div{margin:4px 0}.meta b{color:var(--navy)}
+.pick{margin:12px 18px 18px;display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 36px);min-height:58px;border:3px solid var(--orange);border-radius:999px;background:#fff;color:var(--navy);font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.pick .box{width:24px;height:24px;border-radius:6px;border:3px solid var(--orange);display:inline-grid;place-items:center}
+.pick.on{background:var(--orange)}
+.pick.on .box{background:var(--navy);border-color:var(--navy)}
+.pick.on .box::after{content:"";width:10px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+details{margin:6px 18px 0;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details ol{margin:10px 0 4px;padding-left:22px}
+details li{margin:6px 0}
+.ba{display:grid;gap:0}
+@media(min-width:760px){.ba{grid-template-columns:1fr 1fr}}
+.ba figure{margin:0;position:relative;background:var(--deep)}
+.ba figcaption{position:absolute;left:10px;top:10px;z-index:2;font:800 14px/1 Inter;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border-radius:8px;background:rgba(3,22,64,.85);color:#fff;pointer-events:none}
+.ba figure.after figcaption{background:var(--orange);color:var(--navy)}
+.changed{margin:0;padding:0 18px 0 38px;font-size:16px;color:var(--ink)}
+.changed li{margin:4px 0}
+.note{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:12px;padding:12px;font:400 17px/1.4 Inter;color:var(--ink)}
+.talk{margin-top:12px;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 22px;background:var(--navy);color:#fff;font:700 17px/1 Inter;cursor:pointer}
+.talk .dot{width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.talk.rec{background:#B3261E}.talk.rec .dot{background:#fff;animation:p 1s infinite}
+@keyframes p{50%{opacity:.3}}
+.st{font-size:15px;color:var(--muted);margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2);z-index:10}
+.bar .in{max-width:1020px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .count{font-weight:700;font-size:16px}
+.bar .count b{color:var(--orange);font-size:20px}
+.send{border:0;border-radius:999px;background:var(--orange);color:var(--navy);font:800 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:14px 22px;cursor:pointer;min-height:52px}
+.send:disabled{opacity:.6}
+.earlier{display:block;background:#fff;border:1px dashed #B9C6E3;border-radius:14px;padding:14px 16px;color:var(--navy);font-weight:700;text-decoration:none;margin-top:14px}
+footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
+.done{display:none;background:#E9F7EE;border:2px solid #2E8B57;color:#1B5E3A;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Excell Sports Chiropractic · made for Dr. McCray</div>
+  <h1>Your videos.<br><em>Just pick.</em></h1>
+  <p>You said you want videos that "just kind of go" without you filming or editing. So I took things you've already said on camera and turned them into new videos, in the style you picked (animated, your real voice). I also cleaned up two of your old videos.</p>
+  <div class="steps"><span><b>1</b> Watch with sound on</span><span><b>2</b> Tap the orange button on any you like</span><span><b>3</b> Hit Send</span></div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>New: decompression + hyperbaric<small>Three ways to do the same video. Pick one, two or all three.</small></h2>
+  <div class="grid three">
+    <div class="card" data-id="pilot-a">
+      <div class="top"><span class="tag o">A · Recommended</span><h3>In your own words</h3>
+        <p class="what">Built only from things you already said in your old videos. Your voice the whole way, then the decompression unit and the hyperbaric chamber explained on screen.</p></div>
+      <div class="vbox"><video class="v169" controls playsinline preload="none" poster="media/pilot-a.jpg" src="media/pilot-a.mp4"></video></div>
+      <div class="meta"><div><b>Best for:</b> the decompression page on your new website</div><div><b>Length:</b> 33 seconds · wide</div><div><b>What it takes from you:</b> nothing</div></div>
+      <button class="pick" type="button"><span class="box"></span>I want this one</button>
+    </div>
+    <div class="card tall" data-id="pilot-b">
+      <div class="top"><span class="tag">B</span><h3>For phones + social</h3>
+        <p class="what">Same idea, made tall for Facebook and Instagram. It opens on your line "How did this happen?" and the everyday moments you mention.</p></div>
+      <div class="vbox"><video class="v916" controls playsinline preload="none" poster="media/pilot-b.jpg" src="media/pilot-b.mp4"></video></div>
+      <div class="meta"><div><b>Best for:</b> Facebook, Instagram, your patient app</div><div><b>Length:</b> 31 seconds · tall</div><div><b>What it takes from you:</b> nothing</div></div>
+      <button class="pick" type="button"><span class="box"></span>I want this one</button>
+    </div>
+    <div class="card" data-id="pilot-c">
+      <div class="top"><span class="tag">C</span><h3>The full story (your voice later)</h3>
+        <p class="what">Covers both machines in plain words. The voice is a <b>temporary stand-in</b>. If you like it, you read 6 short lines into your phone (about 30 seconds) and your voice goes in.</p></div>
+      <div class="vbox"><video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c.mp4"></video></div>
+      <details><summary>See the 6 lines you'd read</summary><ol>
+        <li>Back or neck pain? Patients ask me about two machines here: decompression, and hyperbaric.</li>
+        <li>Our decompression unit is vertical. You stand upright, and gravity does the work.</li>
+        <li>It's for some neck and low-back disc problems, and only after an exam.</li>
+        <li>Our hyperbaric chamber is soft-sided. It's an add-on for recovery and wellness.</li>
+        <li>At your first visit, I'll listen to you, examine you, and tell you what I find before we do anything.</li>
+        <li>Book online any time.</li></ol>
+        Change any word you like. These are your words to approve.</details>
+      <div class="meta"><div><b>Best for:</b> both service pages, and anywhere you want both machines explained</div><div><b>What it takes from you:</b> about 30 seconds of talking into your phone</div></div>
+      <button class="pick" type="button"><span class="box"></span>I want this one</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Your old videos, cleaned up<small>Same you, same words. Tap Before, then After.</small></h2>
+  <div class="grid">
+    <div class="card" data-id="backpain-after">
+      <div class="top"><span class="tag">Before / after</span><h3>5 tips: back pain at home</h3></div>
+      <div class="ba">
+        <figure><figcaption>Before</figcaption><video class="v169" controls playsinline preload="none" poster="media/backpain-before.jpg" src="media/backpain-before.mp4"></video></figure>
+        <figure class="after"><figcaption>After</figcaption><video class="v169" controls playsinline preload="none" poster="media/backpain-after.jpg" src="media/backpain-after.mp4"></video></figure>
+      </div>
+      <div class="meta"><b>What changed:</b></div>
+      <ul class="changed"><li>Your voice is clearer (the music under it is pulled way down)</li><li>Captions, so people can follow it with the sound off</li><li>A quick, clean open instead of the old 7-second light show</li><li>Brighter color, and a new ending: Book online or call</li></ul>
+      <button class="pick" type="button"><span class="box"></span>Use the new one</button>
+    </div>
+    <div class="card" data-id="exam-after">
+      <div class="top"><span class="tag">Before / after</span><h3>Why your first visit starts with an exam</h3></div>
+      <div class="ba">
+        <figure><figcaption>Before</figcaption><video class="v169" controls playsinline preload="none" poster="media/exam-before.jpg" src="media/exam-before.mp4"></video></figure>
+        <figure class="after"><figcaption>After</figcaption><video class="v169" controls playsinline preload="none" poster="media/exam-after.jpg" src="media/exam-after.mp4"></video></figure>
+      </div>
+      <div class="meta"><b>What changed:</b></div>
+      <ul class="changed"><li>Clearer voice and captions</li><li>The old Twitter and Instagram badges are gone</li><li>New clean open and an ending with Book online or call</li><li>Fits right on your First Visit page</li></ul>
+      <button class="pick" type="button"><span class="box"></span>Use the new one</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Anything to change?<small>Optional. Type it, or tap Talk and just say it.</small></h2>
+  <div class="note">
+    <textarea id="noteText" placeholder="Example: Love A. Can you make one for neck pain next?"></textarea>
+    <button class="talk" id="talk" type="button"><span class="dot"></span><span id="talkLbl">Talk</span></button>
+    <div class="st" id="talkSt"></div>
+  </div>
+  <a class="earlier" href="../redesign/video-styles/">See the 3 style samples from November (you picked B) →</a>
+  <div class="done" id="done">Sent to Jimmy. Thank you, Doc. He'll take it from here.</div>
+</section>
+<footer>Private page for Dr. Marcus McCray, made by Jimmy Davis (iNeedJimmy.com). Nothing here is posted anywhere until you say so. General education, not medical advice.</footer>
+</main>
+
+<div class="bar"><div class="in"><div class="count"><b id="n">0</b> picked</div><button class="send" id="send" type="button">Send my picks to Jimmy</button></div></div>
+
+<script>
+(function(){
+ var CONFIG = {endpoint:"https://script.google.com/macros/s/AKfycbwYj5kldzlphutJq6INLFr_y96R-tJcb7WHJXLpFk5ddCxasH0RDviJoW7CZliy5CtXfw/exec",
+   token:"ineedjimmy-voice-v2", client:"excell-video-picks", name:"Dr. Marcus McCray (Video picks)"};
+ var qs = new URLSearchParams(location.search), TEST = qs.get('test') === '1', LS = 'excell-video-picks-v1';
+ var state = {}; try { state = JSON.parse(localStorage.getItem(LS) || '{}'); } catch(e) {}
+ state.picks = state.picks || {}; state.session = state.session || ((TEST?'T':'S') + Date.now().toString(36) + Math.random().toString(36).slice(2,7));
+ function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e) {} }
+ var cards = [].slice.call(document.querySelectorAll('.card[data-id]'));
+ function title(c){ return c.querySelector('h3').textContent; }
+ function paint(){ var n=0; cards.forEach(function(c){ var on=!!state.picks[c.dataset.id]; c.querySelector('.pick').classList.toggle('on',on); c.querySelector('.pick').setAttribute('aria-pressed',on); if(on)n++; }); document.getElementById('n').textContent=n; }
+ cards.forEach(function(c){ c.querySelector('.pick').addEventListener('click', function(){ state.picks[c.dataset.id] = !state.picks[c.dataset.id]; save(); paint(); }); });
+ var nt = document.getElementById('noteText'); nt.value = state.note || ''; nt.addEventListener('input', function(){ state.note = nt.value; save(); });
+ // only one video plays at a time
+ document.addEventListener('play', function(e){ [].forEach.call(document.querySelectorAll('video'), function(v){ if (v !== e.target) v.pause(); }); }, true);
+ paint();
+
+ function send(payload){
+  payload.token=CONFIG.token; payload.client=CONFIG.client; payload.test=TEST; payload.session=state.session; payload.name=CONFIG.name; payload.sentAt=new Date().toISOString();
+  var body = JSON.stringify(payload);
+  return fetch(CONFIG.endpoint,{method:'POST',body:body,redirect:'follow'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json().catch(function(){return {};}); },
+   function(){ return fetch(CONFIG.endpoint,{method:'POST',body:body,mode:'no-cors'}).then(function(){return {};}); });
+ }
+
+ // voice note
+ var rec=null, chunks=[], t0=0, btn=document.getElementById('talk'), lbl=document.getElementById('talkLbl'), st=document.getElementById('talkSt'), clip=0;
+ btn.addEventListener('click', function(){
+  if (rec && rec.state === 'recording') { rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { st.textContent='Talking isn’t supported on this browser. Typing works great.'; return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   chunks=[]; rec=new MediaRecorder(stream); t0=Date.now();
+   rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+   rec.onstop=function(){ stream.getTracks().forEach(function(t){t.stop();}); btn.classList.remove('rec'); lbl.textContent='Talk again';
+    var secs=Math.round((Date.now()-t0)/1000), blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'}); clip++;
+    st.textContent='Saving your note ('+secs+'s)…';
+    var fr=new FileReader(); fr.onload=function(){ var b64=String(fr.result).split(',')[1];
+     send({kind:'audio', qid:'note', question:'Anything to change? (voice)', clip:clip, seconds:secs, mime:blob.type, audio:b64}).then(function(){ st.textContent='Voice note saved ✓ ('+secs+'s). Jimmy will hear it.'; state.voice=(state.voice||0)+1; save(); })
+      .catch(function(){ st.textContent='Didn’t save. Check your connection and tap Talk again.'; }); };
+    fr.readAsDataURL(blob); };
+   rec.start(); btn.classList.add('rec'); lbl.textContent='Stop'; st.textContent='Listening… tap Stop when you’re done.';
+  }).catch(function(){ st.textContent='I couldn’t use the microphone. You can type instead.'; });
+ });
+
+ document.getElementById('send').addEventListener('click', function(){
+  var b=this; b.disabled=true; b.textContent='Sending…';
+  var answers = cards.map(function(c){ return {qid:c.dataset.id, question:title(c), text: state.picks[c.dataset.id] ? 'YES, I want this one' : 'not picked', clips:0}; });
+  answers.push({qid:'note', question:'Anything to change?', text:(state.note||'').trim(), clips:state.voice||0});
+  var chain = Promise.resolve();
+  answers.forEach(function(a){ chain = chain.then(function(){ return send({kind:'text', qid:a.qid, question:a.question, text:a.text}); }); });
+  chain.then(function(){ return send({kind:'final', answers:answers}); }).then(function(){
+   b.textContent='Sent ✓'; document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  }).catch(function(){ b.disabled=false; b.textContent='Try again'; });
+ });
+})();
+</script>
+</body>
+</html>
