@@ -76,6 +76,16 @@ textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:1
 .nx .box{flex:0 0 20px;height:20px;border-radius:5px;border:3px solid var(--orange);margin-top:1px}
 .nx.on{border-color:var(--orange)}
 .nx.on .box{background:var(--orange)}
+.mus{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:760px){.mus{grid-template-columns:1fr 1fr}}
+.mo{background:#fff;border:3px solid var(--line);border-radius:16px;overflow:hidden}
+.mo.on{border-color:var(--orange)}
+.mo .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+.mo .mh b{font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--navy)}
+.mo .mh span{font-size:14px;color:var(--muted)}
+.mo .tagx{font:800 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:#fff;border-radius:6px;padding:5px 7px;white-space:nowrap}
+.mpick{margin:10px 14px 14px;width:calc(100% - 28px);min-height:50px;border:3px solid var(--orange);border-radius:999px;background:#fff;color:var(--navy);font:800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.mo.on .mpick{background:var(--orange)}
 .earlier{display:block;background:#fff;border:1px dashed #B9C6E3;border-radius:14px;padding:14px 16px;color:var(--navy);font-weight:700;text-decoration:none;margin-top:14px}
 footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
 .done{display:none;background:#E9F7EE;border:2px solid #2E8B57;color:#1B5E3A;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
@@ -96,21 +106,21 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
     <div class="card" data-id="pilot-a">
       <div class="top"><span class="tag o">A · Recommended</span><h3>In your own words</h3>
         <p class="what">Built only from things you already said in your old videos. Your voice the whole way, then the decompression unit and the hyperbaric chamber explained on screen.</p></div>
-      <div class="vbox"><video class="v169" controls playsinline preload="none" poster="media/pilot-a.jpg" src="media/pilot-a.mp4"></video></div>
+      <div class="vbox"><video class="v169" controls playsinline preload="none" poster="media/pilot-a.jpg" src="media/pilot-a-m2.mp4"></video></div>
       <div class="meta"><div><b>Best for:</b> the decompression page on your new website</div><div><b>Length:</b> 33 seconds · wide</div><div><b>What it takes from you:</b> nothing</div></div>
       <button class="pick" type="button"><span class="box"></span>I want this one</button>
     </div>
     <div class="card tall" data-id="pilot-b">
       <div class="top"><span class="tag">B</span><h3>For phones + social</h3>
         <p class="what">Same idea, made tall for Facebook and Instagram. It opens on your line "How did this happen?" and the everyday moments you mention.</p></div>
-      <div class="vbox"><video class="v916" controls playsinline preload="none" poster="media/pilot-b.jpg" src="media/pilot-b.mp4"></video></div>
+      <div class="vbox"><video class="v916" controls playsinline preload="none" poster="media/pilot-b.jpg" src="media/pilot-b-m2.mp4"></video></div>
       <div class="meta"><div><b>Best for:</b> Facebook, Instagram, your patient app</div><div><b>Length:</b> 31 seconds · tall</div><div><b>What it takes from you:</b> nothing</div></div>
       <button class="pick" type="button"><span class="box"></span>I want this one</button>
     </div>
     <div class="card" data-id="pilot-c">
       <div class="top"><span class="tag">C</span><h3>The full story (your voice later)</h3>
         <p class="what">Covers both machines in plain words. The voice is a <b>temporary stand-in</b>. If you like it, you read 6 short lines into your phone (about 30 seconds) and your voice goes in.</p></div>
-      <div class="vbox"><video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c.mp4"></video></div>
+      <div class="vbox"><video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c-m2.mp4"></video></div>
       <details><summary>See the 6 lines you'd read</summary><ol>
         <li>Back or neck pain? Patients ask me about two machines here: decompression, and hyperbaric.</li>
         <li>Our decompression unit is vertical. You stand upright, and gravity does the work.</li>
@@ -126,26 +136,35 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
 </section>
 
 <section>
+  <h2>Pick the music<small>Same video (C), four ways. Which feels most like you? We'll use it on all of them.</small></h2>
+  <div class="mus"><div class="mo" data-m="ambient"><div class="mh"><div><b>Soft ambient</b><br><span>What's on all the videos now</span></div><span class="tagx">On now</span></div>
+<video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c-m2.mp4"></video><button class="mpick" type="button">This music</button></div><div class="mo" data-m="piano"><div class="mh"><div><b>Warm piano</b><br><span>Gentle piano under your voice</span></div></div>
+<video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c-piano.mp4"></video><button class="mpick" type="button">This music</button></div><div class="mo" data-m="pulse"><div class="mh"><div><b>Soft pulse</b><br><span>A light modern beat</span></div></div>
+<video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c-pulse.mp4"></video><button class="mpick" type="button">This music</button></div><div class="mo" data-m="none"><div class="mh"><div><b>No music</b><br><span>Just your voice</span></div></div>
+<video class="v169" controls playsinline preload="none" poster="media/pilot-c.jpg" src="media/pilot-c-nomusic.mp4"></video><button class="mpick" type="button">This music</button></div></div>
+</section>
+
+<section>
   <h2>Your old videos, cleaned up<small>Same you, same words. Tap Before, then After.</small></h2>
   <div class="grid">
     <div class="card" data-id="backpain-after">
       <div class="top"><span class="tag">Before / after</span><h3>5 tips: back pain at home</h3></div>
       <div class="ba">
         <figure><figcaption>Before</figcaption><video class="v169" controls playsinline preload="none" poster="media/backpain-before.jpg" src="media/backpain-before.mp4"></video></figure>
-        <figure class="after"><figcaption>After</figcaption><video class="v169" controls playsinline preload="none" poster="media/backpain-after.jpg" src="media/backpain-after.mp4"></video></figure>
+        <figure class="after"><figcaption>After</figcaption><video class="v169" controls playsinline preload="none" poster="media/backpain-after.jpg" src="media/backpain-after-m2.mp4"></video></figure>
       </div>
       <div class="meta"><b>What changed:</b></div>
-      <ul class="changed"><li>Your voice is clearer (the music under it is pulled way down)</li><li>Captions, so people can follow it with the sound off</li><li>A quick, clean open instead of the old 7-second light show</li><li>Brighter color, and a new ending: Book online or call</li></ul>
+      <ul class="changed"><li>Your voice is clearer: the old background music is gone, with a soft, calm bed underneath instead</li><li>Captions, so people can follow it with the sound off</li><li>A quick, clean open instead of the old 7-second light show</li><li>Brighter color, and a new ending: Book online or call</li></ul>
       <button class="pick" type="button"><span class="box"></span>Use the new one</button>
     </div>
     <div class="card" data-id="exam-after">
       <div class="top"><span class="tag">Before / after</span><h3>Why your first visit starts with an exam</h3></div>
       <div class="ba">
         <figure><figcaption>Before</figcaption><video class="v169" controls playsinline preload="none" poster="media/exam-before.jpg" src="media/exam-before.mp4"></video></figure>
-        <figure class="after"><figcaption>After</figcaption><video class="v169" controls playsinline preload="none" poster="media/exam-after.jpg" src="media/exam-after.mp4"></video></figure>
+        <figure class="after"><figcaption>After</figcaption><video class="v169" controls playsinline preload="none" poster="media/exam-after.jpg" src="media/exam-after-m2.mp4"></video></figure>
       </div>
       <div class="meta"><b>What changed:</b></div>
-      <ul class="changed"><li>Clearer voice and captions</li><li>The old Twitter and Instagram badges are gone</li><li>New clean open and an ending with Book online or call</li><li>Fits right on your First Visit page</li></ul>
+      <ul class="changed"><li>Clearer voice, the old music swapped for a soft, calm bed, and captions</li><li>The old Twitter and Instagram badges are gone</li><li>New clean open and an ending with Book online or call</li><li>Fits right on your First Visit page</li></ul>
       <button class="pick" type="button"><span class="box"></span>Use the new one</button>
     </div>
   </div>
@@ -188,6 +207,10 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
  document.addEventListener('play', function(e){ [].forEach.call(document.querySelectorAll('video'), function(v){ if (v !== e.target) v.pause(); }); }, true);
  paint();
 
+ var mos=[].slice.call(document.querySelectorAll('.mo'));
+ function paintM(){ mos.forEach(function(m){ m.classList.toggle('on', state.music===m.dataset.m); }); }
+ mos.forEach(function(m){ m.querySelector('.mpick').addEventListener('click',function(){ state.music = (state.music===m.dataset.m) ? '' : m.dataset.m; save(); paintM(); }); }); paintM();
+
  var nx=[].slice.call(document.querySelectorAll('.nx')); state.next=state.next||{};
  function paintNx(){ nx.forEach(function(b){ var on=!!state.next[b.dataset.n]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
  nx.forEach(function(b){ b.addEventListener('click',function(){ state.next[b.dataset.n]=!state.next[b.dataset.n]; save(); paintNx(); }); }); paintNx();
@@ -221,6 +244,7 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 20px}
  document.getElementById('send').addEventListener('click', function(){
   var b=this; b.disabled=true; b.textContent='Sending…';
   var answers = cards.map(function(c){ return {qid:c.dataset.id, question:title(c), text: state.picks[c.dataset.id] ? 'YES, I want this one' : 'not picked', clips:0}; });
+  answers.push({qid:'music', question:'Pick the music', text: state.music ? (document.querySelector('.mo[data-m="'+state.music+'"] b').textContent) : 'no preference', clips:0});
   answers.push({qid:'next', question:'Which videos should we do next?', text: nx.filter(function(b){return state.next[b.dataset.n];}).map(function(b){return b.textContent.trim();}).join(', ') || 'none picked', clips:0});
   answers.push({qid:'note', question:'Anything to change?', text:(state.note||'').trim(), clips:state.voice||0});
   var chain = Promise.resolve();
