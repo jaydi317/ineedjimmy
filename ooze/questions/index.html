@@ -192,8 +192,8 @@ const QUESTIONS = [{"section": "start", "title": "Empieza aquí: las 5 más impo
    persist(); updateProgress();
    if (v === lastSent.trim()) return;
    if (!ENDPOINT) { tst.className='typed-st st ok'; tst.textContent='Guardado en este teléfono'; return; }
-   tst.className='typed-st st wait'; tst.textContent='Saving…';
-   send({kind:'text', qid:it.id, question:it.q, text:v}).then(function(){ lastSent=v; tst.className='typed-st st ok'; tst.textContent='Saved ✓'; })
+   tst.className='typed-st st wait'; tst.textContent='Guardando…';
+   send({kind:'text', qid:it.id, question:it.q, text:v}).then(function(){ lastSent=v; tst.className='typed-st st ok'; tst.textContent='Guardado ✓'; })
     .catch(function(){ tst.className='typed-st st err'; tst.textContent='Todavía no se mandó. Se vuelve a intentar cuando toques "Mandar todo".'; });
   }
   field.addEventListener('input', function(){ state.answers[it.id]=Object.assign(state.answers[it.id]||{}, {text: field.value}); persist(); clearTimeout(saveTimer); saveTimer=setTimeout(saveTyped, 2500); });
@@ -298,11 +298,11 @@ const QUESTIONS = [{"section": "start", "title": "Empieza aquí: las 5 más impo
   var b = this, st = document.getElementById('sendSt');
   document.querySelectorAll('textarea, input.short').forEach(function(f){ f.blur(); });
   if (!ENDPOINT) { st.style.color='#FFD08A'; st.textContent='Este enlace todavía no guarda en línea. Tus respuestas escritas están guardadas en este teléfono.'; return; }
-  b.disabled = true; st.style.color='#DCE3F2'; st.textContent='Sending…';
+  b.disabled = true; st.style.color='#DCE3F2'; st.textContent='Enviando…';
   var answers = all.map(function(it){ var a=state.answers[it.id]||{}; return {qid:it.id, question:it.q, text:(a.text||'').trim(), clips:(a.clips||[]).length}; });
   send({kind:'final', answers: answers}).then(function(){
    st.style.color='#9BE3BE'; st.textContent='Enviado ✓ ¡Gracias, '+CONFIG.firstName+'! Jimmy ya tiene todo.'; b.textContent='Enviado ✓';
-  }).catch(function(){ b.disabled=false; st.style.color='#FFD08A'; st.textContent='Couldn\'t send. Check your connection and try again.'; });
+  }).catch(function(){ b.disabled=false; st.style.color='#FFD08A'; st.textContent='No se pudo mandar. Revisa tu conexión e inténtalo otra vez.'; });
  });
 
  function updateProgress(){
