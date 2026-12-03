@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Sylvester | Leadership coach, Indianapolis | Former CIO</title>
+<meta name="description" content="Paul Sylvester was the CIO over 400 IT engineers. For 22 years he has coached Indiana owners, executives and the managers they promote. Apply to work with Paul.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.png">
+<meta property="og:image" content="../assets/og-a.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Mrs+Saint+Delafield&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161311; --red:#B8321A; --red-dk:#962813; --stone:#F3EEEA; --tan:#B89B88; --muted:#5C534D; --paper:#FFFFFF;
+  --serif:"Libre Caslon Display", Georgia, "Times New Roman", serif;
+  --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script:"Mrs Saint Delafield", cursive;
+  --wrap:1200px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+h1,h2,h3{text-wrap:balance}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #1d5fd1;outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:34px}
+h3{font-size:23px;line-height:1.2}
+p{margin:0 0 16px}
+.lede{font-size:19px;color:var(--ink)}
+.small{font-size:15px;color:var(--muted)}
+
+/* Review mode */
+.cf{display:none}
+body.review .cf{display:inline;background:#FFE36E;color:#000;font:600 12px/1.4 var(--sans);padding:2px 6px;border-radius:3px;margin:0 4px;vertical-align:middle;letter-spacing:0}
+#reviewBtn{position:static;display:inline-block;margin-top:20px;z-index:60;font:600 14px var(--sans);background:#fff;color:var(--muted);border:1px solid #cfc7c1;border-radius:20px;padding:6px 12px;cursor:pointer;opacity:.85}
+body.review #reviewBtn{background:#FFE36E;color:#000;border-color:#000}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;font:600 17px/1 var(--sans);text-decoration:none;cursor:pointer;border:2px solid var(--red);transition:background .15s,color .15s}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-dk);border-color:var(--red-dk)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-secondary{background:transparent;color:var(--red)}
+.btn-secondary:hover{background:#fbf0ed}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ece6e1}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px}
+.brand span{font-family:var(--serif);font-size:22px}
+.nav-links{display:none;gap:28px}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav-links a:hover{color:var(--red)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* Hero */
+.hero{position:relative;background:var(--paper)}
+.hero-photo{position:relative;height:190px;overflow:hidden;background:#2b2724}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:38% 12%}
+.hero-copy{padding:22px 24px 44px}
+.kicker{font-size:15px;color:var(--muted);margin:0 0 14px;display:none}
+@media (min-width:1000px){.kicker{display:block}}
+.hero h1{font-size:36px;line-height:1.05}
+.hero .lede{margin-top:16px;max-width:34em}
+.proofline{display:flex;gap:14px;align-items:flex-start;margin-top:24px;padding:16px 0 0;border-top:1px solid var(--tan);max-width:34em}
+.proofline strong{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--ink)}
+.proofline p{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+.desk-only{display:none}
+@media (min-width:1000px){.desk-only{display:inline}}
+.fine{font-size:15px;color:var(--muted);margin-top:14px}
+
+/* Logos */
+.logos{background:var(--stone);padding:36px 0}
+.logos p{font-size:15px;color:var(--muted);margin:0 0 18px}
+.logo-row{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center}
+.logo-row img{width:auto;max-width:100%;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply}
+@media (max-width:999px){.logo-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 24px;justify-items:start}}
+.also{margin-top:20px !important;font-size:15px}
+
+.voices{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:22px}
+.voices li{border-top:1px solid var(--tan);padding-top:16px}
+.voices q{quotes:none;display:block;font-family:var(--serif);font-size:34px;line-height:1.08}
+.voices cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:var(--muted)}
+@media (min-width:1000px){.voices{grid-template-columns:.8fr 1.2fr 1fr;gap:40px}.voices q{font-size:44px}}
+.pstrip{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;margin-top:32px;padding-top:28px;border-top:2px solid var(--ink)}
+.pstrip strong{display:block;font-family:var(--serif);font-weight:400;font-size:52px;line-height:1}
+.pstrip span{display:block;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+@media (min-width:1000px){.pstrip{grid-template-columns:repeat(4,1fr);gap:40px}.pstrip strong{font-size:80px}}
+/* Sections */
+section{padding:56px 0}
+.two{display:grid;gap:40px}
+.problem h2{font-size:38px;max-width:14em}
+.problem .body{max-width:36em}
+.quote-card{background:var(--stone);padding:28px;border-radius:2px}
+.quote-card blockquote{margin:0;font-family:var(--serif);font-size:24px;line-height:1.3}
+.quote-card cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--muted)}
+.quote-card + .quote-card{margin-top:16px}
+
+.split{display:grid;gap:0;margin:28px 0;border-top:2px solid var(--ink)}
+.split div{padding:20px 0;border-bottom:1px solid #e3dbd5}
+.split .who{font-size:15px;color:var(--muted);margin:0 0 6px}
+.split blockquote{margin:0;font-family:var(--serif);font-size:26px;line-height:1.22}
+.notwork{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.notwork li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid #e3dbd5}
+.notwork b{font-weight:600}
+.notwork span{color:var(--muted)}
+.notwork li.paul{border-bottom:2px solid var(--ink);padding:16px 0}
+.notwork li.paul b{color:var(--ink)}
+.notwork li.paul span{color:var(--ink)}
+.h-mini{font-family:var(--serif);font-size:26px;margin:36px 0 0}
+.cta-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.cta-line a.alt{font-size:16px;color:var(--ink)}
+@media (min-width:1000px){.split{grid-template-columns:1fr 1fr;gap:0 32px}.notwork li{grid-template-columns:220px 1fr;gap:24px;align-items:baseline}}
+
+/* Story */
+.story{background:var(--stone)}
+.story h2{font-size:38px;max-width:15em}
+.story-grid{display:grid;gap:40px;margin-top:32px}
+.story-photo img{width:100%;max-width:280px;border-radius:2px}
+@media (min-width:1000px){.story-photo img{max-width:none}}
+.story-photo figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.letter{max-width:36em}
+.timeline{list-style:none;margin:28px 0;padding:0;border-left:2px solid var(--tan)}
+.timeline li{position:relative;padding:0 0 24px 24px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.timeline .yr{display:block;font-family:var(--serif);font-size:24px;line-height:1.2}
+.timeline p{margin:4px 0 0}
+.sign{font-family:var(--script);color:var(--red);font-size:64px;line-height:1;margin:24px 0 0}
+.sign-name{font-size:15px;color:var(--muted);margin-top:6px}
+
+/* Results */
+.results h2{font-size:38px}
+.results .intro{max-width:34em;margin-top:14px}
+.case{display:grid;gap:28px;padding:40px 0;border-top:1px solid #e3dbd5}
+.case:first-of-type{margin-top:36px}
+.case h3{font-size:26px}
+.case .who{font-size:15px;color:var(--muted);margin:6px 0 14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+.num strong{display:block;font-variant-numeric:tabular-nums;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.num span{font-size:14px;color:var(--muted)}
+.vs{display:flex;align-items:baseline;gap:18px;margin:16px 0}
+.vs div strong{display:block;font-family:var(--serif);font-weight:400;font-size:64px;line-height:1}
+.vs div span{font-size:14px;color:var(--muted)}
+.vs .plan strong{color:#8b817a;font-size:34px}
+.case blockquote{margin:0;font-family:var(--serif);font-size:23px;line-height:1.3;padding-left:18px;border-left:3px solid var(--tan)}
+.case cite{display:block;margin-top:10px;font-style:normal;font-size:15px;color:var(--muted)}
+
+/* Ways */
+.ways{background:var(--ink);color:#f4efeb}
+.ways h2{font-size:38px;color:#fff;max-width:16em}
+.ways .intro{color:#d9d1cb;max-width:36em;margin-top:14px}
+.ways .grp{margin-top:44px}
+.ways .grp-title{font-size:15px;color:#cfc5bd;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #3d3632}
+.offer{display:grid;gap:18px;padding:26px 0;border-bottom:1px solid #3d3632}
+.offer h3{color:#fff;font-size:27px}
+.offer p{color:#e2dad4}
+.offer .meta{font-size:15px;color:#bfb5ad}
+.offer blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.3;color:#fff}
+.offer cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:#bfb5ad}
+.ways .btn-secondary{color:#fff;border-color:#fff}
+.ways .btn-secondary:hover{background:#2b2522}
+
+/* How + creds */
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:24px;counter-reset:s}
+.steps li{counter-increment:s;padding-left:48px;position:relative;max-width:30em}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;font-family:var(--serif);font-size:40px;line-height:1;color:var(--ink)}
+.steps strong{display:block;font-size:18px}
+.creds{margin-top:56px;padding-top:40px;border-top:2px solid var(--ink)}
+.creds-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0 40px}
+@media (min-width:1000px){.creds-list{grid-template-columns:1fr 1fr}}
+.creds-list li{padding:12px 0;border-bottom:1px solid #e3dbd5}
+.cert-row{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:24px}
+.cert-row img{height:58px;width:auto}
+
+/* Scorecard */
+.scorecard{background:var(--stone)}
+.scorecard h2{font-size:34px;max-width:15em}
+
+/* Forms */
+form{display:grid;gap:20px;max-width:560px}
+label,.legend{font-weight:600;font-size:16px;display:block;margin-bottom:6px}
+.hint{font-weight:400;color:var(--muted);font-size:15px;display:block;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:17px var(--sans);padding:13px 14px;border:1.5px solid #8f857e;border-radius:4px;background:#fff;color:var(--ink);min-height:50px}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+.choices{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.choice{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;line-height:1.25;border:1.5px solid #cfc7c1;border-radius:4px;cursor:pointer;font-weight:400;background:#fff;margin:0}
+.choice:hover{border-color:#8f857e}
+.choice input{width:20px;height:20px;accent-color:var(--red);margin:0;flex:none}
+.err{display:none;color:#a11d0c;font-size:15px;font-weight:600;margin-top:6px}
+.invalid .err{display:block}
+.invalid input,.invalid textarea{border-color:#a11d0c;border-width:2px}
+.demo-msg{display:none;background:#fff;border:2px solid var(--ink);padding:18px;border-radius:4px}
+.demo-msg.show{display:block}
+.req{color:var(--muted);font-weight:400}
+
+.apply-grid{display:grid;gap:40px}
+.apply h2{font-size:40px}
+.apply aside blockquote{margin:24px 0 0;font-family:var(--serif);font-size:24px;line-height:1.3}
+.apply aside cite{display:block;margin-top:10px;font-style:normal;font-size:15px;color:var(--muted)}
+.apply-photo{display:none;margin-top:28px;max-width:220px}
+@media (min-width:1000px){.apply-photo{display:block}}
+
+/* Footer */
+footer{background:var(--ink);color:#d9d1cb;padding:48px 0 120px;font-size:15px}
+footer a{color:#fff}
+footer .brand span{color:#fff}
+footer .row{display:grid;gap:24px}
+footer .mission{font-family:var(--serif);font-size:22px;color:#fff;max-width:24em;line-height:1.3}
+
+/* Sticky phone bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3dbd5;box-shadow:0 -4px 16px rgba(22,19,17,.08)}
+.sticky .btn{min-height:50px;font-size:16px;padding:0 12px}
+
+@media (min-width:760px){
+  .nums{gap:24px}
+}
+@media (min-width:1000px){
+  body{font-size:18px}
+  .nav-links{display:flex}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100svh - 68px);max-height:860px}
+  .hero-copy{order:1;display:flex;flex-direction:column;justify-content:center;padding:56px 56px 56px max(24px,calc((100vw - var(--wrap))/2 + 24px))}
+  .hero-photo{order:2;height:auto;max-height:none;min-height:0}
+  .hero-photo img{object-position:40% 20%}
+  .hero h1{font-size:64px;line-height:1.0}
+  .hero .lede{font-size:21px}
+  h2,.problem h2,.story h2,.results h2,.ways h2{font-size:48px}
+  section{padding:112px 0}
+  .two{grid-template-columns:1.25fr 1fr;gap:72px;align-items:start}
+  .problem .two>div:last-child{position:sticky;top:100px}
+  .story-grid{grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+  .story-photo{position:sticky;top:100px}
+  .case{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .offer{grid-template-columns:1.1fr 1fr;gap:56px}
+  .apply-grid{grid-template-columns:.9fr 1.1fr;gap:80px}
+  .apply h2{font-size:56px}
+  footer{padding-bottom:48px}
+  footer .row{grid-template-columns:1.4fr 1fr 1fr}
+  .sticky{display:none}
+  #reviewBtn{position:fixed;left:12px;bottom:16px;margin:0}
+  .num strong{font-size:84px}
+  .vs div strong{font-size:96px}
+  .vs .plan strong{font-size:48px}
+}
+#reviewToggle,#reviewBtn{display:none!important}</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Paul Sylvester, home"><img src="../assets/ps-seal.png" alt="" width="40" height="40"><span>Paul Sylvester</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#story">His story</a><a href="#results">Results</a><a href="#work">Work with Paul</a><a href="#scorecard">Free scorecard</a>
+    </nav>
+    <a class="btn btn-primary" href="#apply">Apply</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-photo"><img src="../assets/paul-wordswall.jpg" alt="Paul Sylvester in a tan blazer, smiling, in front of a wall of large words" width="1258" height="1182" fetchpriority="high"></div>
+  <div class="hero-copy">
+    <p class="kicker">Leadership coach, Indianapolis. Former CIO.</p>
+    <h1>You promoted your best person. Now they’re struggling. So are you.</h1>
+    <p class="lede">I’m Paul Sylvester, former CIO over 400 IT engineers. For 22 years I’ve coached Indiana owners, executives and the people they promote.<span class="desk-only"> Same three things every time: experience, honesty and accountability.</span></p>
+    
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#apply">Apply to work with Paul</a>
+      <a class="btn btn-secondary" href="#scorecard">Take the free scorecard</a>
+    </div>
+    <div class="proofline"><strong>+86%</strong><p>accountability for one leadership team in seven months. Leaders at Zimmer, Beacon Credit Union, RAM Construction and Descom have worked with Paul.</p></div>
+    <p class="fine">By application only. Paul reads every one.</p>
+  </div>
+</div>
+
+<div class="logos">
+  <div class="wrap">
+    <p>Leaders at these organizations have worked with Paul</p>
+    <div class="logo-row">
+      <img src="../assets/ram-logo-t.png" alt="RAM Construction Services" style="height:38px">
+      <img src="../assets/beacon-logo-t.png" alt="Beacon Credit Union" style="height:36px">
+      <img src="../assets/harrison-college-logo-t.png" alt="Harrison College" style="height:20px">
+      <img src="../assets/core-bts-logo-t.png" alt="CoreBTS" style="height:32px">
+      <img src="../assets/summit-logo-t.png" alt="Summit Construction" style="height:44px">
+      <img src="../assets/acsm-logo-t.png" alt="American College of Sports Medicine" style="height:30px">
+      <img src="../assets/west-design-logo-t.png" alt="West Design and Build" style="height:19px">
+      <img src="../assets/imaa-t.png" alt="Indiana Mineral Aggregates Association" style="height:52px">
+    </div>
+    <p class="also">Also Zimmer, Descom, CROSSMARK and Beauchamp &amp; McSpadden.</p>
+    <div class="pstrip" aria-label="Client results">
+      <div><strong>+86%</strong><span>accountability, Team Tallman, 7 months</span></div>
+      <div><strong>+52%</strong><span>results, same team, same 7 months</span></div>
+      <div><strong>65%+</strong><span>sales growth against 10% planned, Beacon Credit Union</span></div>
+      <div><strong>99th</strong><span>percentile nationwide in commitment, Team Tallman</span></div>
+    </div>
+    <ul class="voices" aria-label="What clients say">
+      <li><q>&ldquo;Hire him.&rdquo;</q><cite>Parker Beauchamp, President, Beauchamp &amp; McSpadden</cite></li>
+      <li><q>&ldquo;Probably the best business decision I’ve made&rdquo;</q><cite>Jon Arnold, President, Descom</cite></li>
+      <li><q>&ldquo;Don’t expect to get away with much&rdquo;</q><cite>Heather Christie, Gold Master Coach, ActionCOACH</cite></li>
+    </ul>
+  </div>
+</div>
+
+<section class="problem" id="problem">
+  <div class="wrap two">
+    <div class="body">
+      <h2>Great at the work. Nobody showed them the other half.</h2>
+      <p class="lede" style="margin-top:24px">Your best engineer, superintendent or salesperson got the promotion. Now they redo their team’s work at night, and the good people under them are getting restless.</p>
+      <div class="split">
+        <div><p class="who">You, the owner, are asking</p><blockquote>“Did I just lose my best person and gain a bad manager?”</blockquote></div>
+        <div><p class="who">The person you promoted is asking</p><blockquote>“Am I cut out for this, or did they make a mistake promoting me?”</blockquote></div>
+      </div>
+      <p>Paul has a name for it. “Everyone’s promoted one too many times,” he says. “…It’s the Peter Principle. So those are my best clients.”</p>
+      <h3 class="h-mini">What usually gets tried</h3>
+      <ul class="notwork">
+        <li><b>The video library</b><span>Easy to start, easy to abandon, and nobody checks.</span></li>
+        <li><b>The two-day workshop</b><span>Great energy on Friday. Three months later, most of it is gone.</span></li>
+        <li><b>The business book</b><span>Written for someone else’s company.</span></li>
+        <li class="paul"><b>Paul’s way</b><span>Short lessons they can’t skip, a quiz after every one, live practice with a man who has sat in the big chair, and proof back to you that it stuck.</span></li>
+      </ul>
+      <div class="cta-line"><a class="btn btn-primary" href="#apply">Apply to work with Paul</a><a class="alt" href="#scorecard">or take the free scorecard</a></div>
+    </div>
+    <div>
+      <div class="quote-card">
+        <blockquote>“I am truly sorry that we did not engage in this type of training earlier on.”</blockquote>
+        <cite>Robert Mazur, CEO, RAM Construction Services, after Paul coached four of his lieutenants for nine months</cite>
+      </div>
+      <div class="quote-card">
+        <blockquote>“Paul has high expectations of his clients, as well as himself, yet he walks the talk.”</blockquote>
+        <cite>Clark Simpson, executive consultant and business coach, a coaching client of Paul’s</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <h2>The bell, the surgery and the second act.</h2>
+    <div class="story-grid">
+      <figure class="story-photo" style="margin:0">
+        <img src="../assets/paul-bw-portrait.jpg" alt="Black and white portrait of Paul Sylvester smiling, hands folded" width="336" height="410">
+        <figcaption>Paul Sylvester, Indianapolis</figcaption>
+      </figure>
+      <div class="letter">
+        <p class="lede">I spent my corporate career in the big chair. I was Chief Information Officer and executive vice president of KAR, a billion-dollar auction service company, with 400 IT engineers under me. All through corporate, I could see the dysfunction. I knew how to help. My role wouldn’t let me.</p>
+        <ol class="timeline">
+          <li><span class="yr">2004</span><p>“The last thing I did in corporate was ring the bell on the New York Stock Exchange.”</p></li>
+          <li><span class="yr">Six weeks later</span><p>Open-heart surgery. I wasn’t supposed to survive. I did. I resigned, and I reinvented myself as a coach.</p></li>
+          <li><span class="yr">2004 to 2019</span><p>Fifteen years built on word of mouth. Presidents, CEOs, HR leaders, superintendents and branch managers across Indiana.</p></li>
+          <li><span class="yr">2019 to 2025</span><p>Sick again, and more heart surgery. In the last two years I recorded everything I know: 12 modules, 120 short lessons, launching soon.</p></li>
+          <li><span class="yr">Today</span><p>“I’ve got more piss and vinegar in me now than I had 10 years ago.”</p></li>
+        </ol>
+        <p>That’s where my motto came from. <em>In Abundance</em>: in family, friends, relationships, health, spirit, possibilities and wealth. I sign almost every email with it. My three daughters have it tattooed on their arms.</p>
+        <p>Our mission is to help people develop life-changing behaviors without having life-altering experiences. I had the experience, so you don’t have to.</p>
+        <p class="sign" aria-label="In Abundance, signed">In Abundance,</p>
+        <p class="sign-name">Paul Sylvester</p>
+        <div class="cta-line"><a class="btn btn-primary" href="#apply">Apply to work with Paul</a><a class="alt" href="#scorecard">or take the free scorecard</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="wrap">
+    <h2>The results, with names attached.</h2>
+    <p class="intro lede">No industry averages. These are Paul’s named clients.</p>
+
+    <div class="case">
+      <div>
+        <h3>Team Tallman</h3>
+        <p class="who">Leadership team, construction and field operations. Started April 2020.</p>
+        <p>Trust, accountability and results were their weakest areas. On top of the accountability and results gains above, seven months on The Five Behaviors of a Cohesive Team moved these too:</p>
+        <div class="nums">
+          <div class="num"><strong>+44%</strong><span>trust</span></div>
+          <div class="num"><strong>+33%</strong><span>healthy conflict</span></div>
+          <div class="num"><strong>+20%</strong><span>commitment</span></div>
+        </div>
+      </div>
+      <div>
+        <blockquote>“Today, Team Tallman ranks in the 99th percentile nationwide in commitment.”</blockquote>
+        <cite>Team Tallman case summary, Five Behaviors assessment results</cite>
+      </div>
+    </div>
+
+    <div class="case">
+      <div>
+        <h3>Beacon Credit Union</h3>
+        <p class="who">Branch managers and member service staff, 2014.</p>
+        <div class="vs">
+          <div><strong>65%+</strong><span>sales growth, against a plan of about 10%</span></div>
+        </div>
+        <p>“By the end of 2014, the actual gain was well over a 65% increase on sales.” They brought Paul back the next year for the whole sales department.</p>
+      </div>
+      <div>
+        <blockquote>“You have significantly improved our Team chemistry and communication capabilities.”</blockquote>
+        <cite>Kevin Willour, President and CEO, Beacon Credit Union</cite>
+      </div>
+    </div>
+
+    <div class="case">
+      <div>
+        <h3>RAM Construction Services</h3>
+        <p class="who">Director of operations, 18 superintendents, about 600 field employees.</p>
+        <p>Paul started with the leader. The director sat with his 18 superintendents and heard what he did right and wrong. Six months later a follow-up Five Behaviors assessment showed the team “working more harmoniously than ever before.”</p>
+      </div>
+      <div>
+        <blockquote>“Paul helped me realize I wasn’t as good as I thought.”</blockquote>
+        <cite>Michael J. McNab, Director of Operations, RAM Construction Services</cite>
+      </div>
+    </div>
+  
+    <div class="creds">
+      <h3>In the big chair, and certified</h3>
+      <ul class="creds-list">
+        <li>Former CIO and executive vice president, KAR, a billion-dollar auction service company</li>
+        <li>International Business Coach Institute</li>
+        <li>Certified executive coach since 2004 (ActionCOACH International)</li>
+        <li>Named one of the top five ActionCOACH coaches worldwide</li>
+        <li>Ranked a Top 10 leadership coach in the country, HR Tech Outlook, 2019</li>
+        <li>Authorized partner: The Five Behaviors of a Cohesive Team and Everything DiSC</li>
+        <li>John Maxwell Team certified</li>
+      </ul>
+      <div class="cert-row">
+        <img src="../assets/cert-five-behaviors.jpg" alt="The Five Behaviors of a Cohesive Team, Authorized Partner">
+        <img src="../assets/cert-disc.png" alt="Everything DiSC Authorized Partner">
+        <img src="../assets/cert-maxwell.jpg" alt="John Maxwell Team certified member">
+      </div>
+      <div class="cta-line"><a class="btn btn-primary" href="#apply">Apply to work with Paul</a><a class="alt" href="#scorecard">or take the free scorecard</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ways" id="work">
+  <div class="wrap">
+    <h2>Four ways to work with Paul. Each one starts with an application.</h2>
+    <p class="intro lede">Paul keeps every group small, so he can hold every person accountable. The quotes are past clients on what working with Paul is like.</p>
+
+    <div class="grp">
+      <p class="grp-title">For your company’s managers</p>
+      <div class="offer">
+        <div>
+          <h3>The Promoted to Lead Accelerator</h3>
+          <p>Twelve weeks, live with Paul, for the top performers you just promoted. Short lessons they can’t skip, a quiz after every one, and real practice on the talks they’ve been putting off. You get a report showing what they learned.</p>
+          <p class="meta">Small live groups of up to 10 managers.</p>
+        </div>
+        <div>
+          <blockquote>“Paul expects real progress to be made and will call me to task when he feels I have been less than genuine in my efforts.”</blockquote>
+          <cite>Todd Dawson, VP Global Intellectual Property, Zimmer</cite>
+        </div>
+      </div>
+      <div class="offer">
+        <div>
+          <h3>The Manager Bench</h3>
+          <p>A company license. Every time you promote someone, they start Paul’s program that week, and you can see who’s learning it. Every licensed manager joins a monthly live call with Paul.</p>
+          <p class="meta">For owners, HR and training leaders who promote people every year.</p>
+        </div>
+        <div>
+          <blockquote>“I would recommend your organization to any individual or business that is trying to improve the effectiveness of their organizations communications and culture.”</blockquote>
+          <cite>Heidi Mitchell, VP Human Resources, Zimmer Holdings</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <p class="grp-title">For owners and executives</p>
+      <div class="offer">
+        <div>
+          <h3>The In Abundance Inner Circle</h3>
+          <p>Twelve Indiana owners and executives who manage managers. Two calls a month, two in-person days in Indianapolis each year, and a direct line to Paul between them.</p>
+          <p class="meta">12 seats.</p>
+        </div>
+        <div>
+          <blockquote>“Working with Paul is challenging in exactly the right way.”</blockquote>
+          <cite>Bob Peterhans, President, Zimmer Trauma Division</cite>
+        </div>
+      </div>
+      <div class="offer">
+        <div>
+          <h3>The Second Chair</h3>
+          <p>Private advisory for a CEO or president. A former billion-dollar-company CIO at your elbow, who will tell you the truth before the expensive mistake.</p>
+          <p class="meta">Four clients at a time.</p>
+        </div>
+        <div>
+          <blockquote>“When reflecting on my time with Paul, I only consider where I could be now if I had not had him in my life sooner.”</blockquote>
+          <cite>Parker Beauchamp, President, Beauchamp &amp; McSpadden</cite>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row"><a class="btn btn-secondary" href="#apply">Start your application</a></div>
+  </div>
+</section>
+
+
+
+<section class="scorecard" id="scorecard">
+  <div class="wrap two">
+    <div>
+      <h2>Just promoted, and wondering if you’re cut out for it?</h2>
+      <p class="lede" style="margin-top:20px">You’re not broken, and you’re not an imposter. You got thrown in the deep end. Take Paul’s free Promoted Manager Scorecard: about 7 minutes, your score in five areas, and the three lessons to start with.</p>
+    </div>
+    <form id="scoreForm" novalidate>
+      
+      <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required><p class="err">Enter an email address, like name@company.com.</p></div>
+      <div><button class="btn btn-secondary" type="submit">Send me the scorecard</button></div>
+      <div class="demo-msg" role="status">Demo: this form connects at launch. Nothing was sent.</div>
+    </form>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="wrap apply-grid">
+    <aside>
+      <h2>Apply to work with Paul</h2>
+      <p class="lede" style="margin-top:18px">Five minutes, no cost. Paul’s office replies within two business days.</p>
+      <h3 style="margin-top:32px">What happens next</h3>
+      <ol class="steps">
+        <li><strong>Send a short application</strong>Five minutes. Tell Paul about your team and the one situation you’d fix first.</li>
+        <li><strong>Talk with Paul’s office</strong>A short call to make sure it’s a fit and to pick the right program.</li>
+        <li><strong>Sit down with Paul</strong>A straight conversation about what’s going on. If he can help, he’ll tell you how. If he can’t, he’ll tell you that too.</li>
+      </ol>
+      <p class="small" style="margin-top:24px">Paul doesn’t list prices on the website. Investment is covered on your call.</p>
+    </aside>
+    <form id="applyForm" novalidate>
+      <div class="field"><label for="a-name">Your name</label><input id="a-name" type="text" autocomplete="name" required><p class="err">Enter your name.</p></div>
+      <div class="field"><label for="a-email">Work email</label><input id="a-email" type="email" autocomplete="email" required><p class="err">Enter an email address, like name@company.com.</p></div>
+      <div class="field"><label for="a-phone">Phone <span class="req">(optional)</span></label><input id="a-phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="a-co">Company</label><input id="a-co" type="text" autocomplete="organization" required><p class="err">Enter the company name.</p></div>
+      <fieldset class="field" data-group="role">
+        <legend class="legend">Your role</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="role" value="owner"> Owner or president</label>
+          <label class="choice"><input type="radio" name="role" value="hr"> HR or training leader</label>
+          <label class="choice"><input type="radio" name="role" value="exec"> Executive</label>
+          <label class="choice"><input type="radio" name="role" value="manager"> Manager</label>
+        </div>
+        <p class="err">Choose your role.</p>
+      </fieldset>
+      <fieldset class="field" data-group="want">
+        <legend class="legend">What are you applying for?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="want" value="managers"> Help for my managers</label>
+          <label class="choice"><input type="radio" name="want" value="circle"> The Inner Circle</label>
+          <label class="choice"><input type="radio" name="want" value="private"> Private advisory with Paul</label>
+          <label class="choice"><input type="radio" name="want" value="unsure"> Not sure yet</label>
+        </div>
+        <p class="err">Choose one, or pick “Not sure yet”.</p>
+      </fieldset>
+      <div class="field"><label for="a-sit">What’s the one situation with your team you’d fix first?<span class="hint">A few sentences is plenty. Paul reads this before your call.</span></label><textarea id="a-sit" required></textarea><p class="err">Tell Paul a little about the situation.</p></div>
+      <div><button class="btn btn-primary" type="submit">Send my application</button></div>
+      <div class="demo-msg" role="status">Demo: this form connects at launch. Nothing was sent.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <a class="brand" href="#top"><img src="../assets/ps-seal.png" alt="" width="40" height="40" style="filter:invert(1) grayscale(1) brightness(2)"><span>Paul Sylvester</span></a>
+      <p class="mission" style="margin-top:20px">Life-changing behaviors, without the life-altering experience.</p>
+    </div>
+    <div>
+      <p><strong style="color:#fff">Contact</strong></p>
+      <p><a href="tel:+13176919000">317-691-9000</a><br><a href="mailto:paul.sylvester@teamsylvester.com">paul.sylvester@teamsylvester.com</a></p>
+      <p>Crosspoint Blvd, Indianapolis, Indiana</p>
+    </div>
+    <div>
+      <p><strong style="color:#fff">On this page</strong></p>
+      <p><a href="#story">His story</a><br><a href="#results">Results</a><br><a href="#work">Work with Paul</a><br><a href="#apply">Apply</a></p>
+      <p style="margin-top:20px">&copy; 2026 Team Sylvester. In Abundance.</p>
+      
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" aria-label="Quick actions">
+  <a class="btn btn-primary" href="#apply">Apply to work with Paul</a>
+  <a class="btn btn-secondary" href="tel:+13176919000">Call</a>
+</div>
+
+<script>
+(function(){
+  var rb=document.getElementById('reviewBtn')||document.createElement('button');
+  rb.addEventListener('click',function(){var on=document.body.classList.toggle('review');rb.setAttribute('aria-pressed',on);rb.textContent=on?'Review mode: on':'Review mode';});
+  function wire(id){
+    var f=document.getElementById(id); if(!f) return;
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); var bad=null;
+      f.querySelectorAll('.field').forEach(function(fd){
+        var ok=true, inp=fd.querySelector('input[required],textarea[required]');
+        if(fd.dataset.group){ ok=!!f.querySelector('input[name="'+fd.dataset.group+'"]:checked'); }
+        else if(inp){ ok=inp.value.trim()!=='' && (inp.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value.trim())); }
+        fd.classList.toggle('invalid',!ok); if(!ok&&!bad) bad=fd;
+      });
+      var msg=f.querySelector('.demo-msg');
+      if(bad){ msg.classList.remove('show'); var t=bad.querySelector('input,textarea'); if(t) t.focus(); return; }
+      msg.classList.add('show'); msg.scrollIntoView({block:'nearest'});
+    });
+  }
+  wire('applyForm'); wire('scoreForm');
+})();
+</script>
+</body>
+</html>

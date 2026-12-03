@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Paul Sylvester 2.0 · Made for Paul</title>
+<style>:root{--red:#B4121B;--ink:#1d1b1a;--soft:#6b6460;--line:#e7e1dc;--cream:#faf6f1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style",serif}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);font:600 14px/1.2 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.top a{color:var(--ink);text-decoration:none}.kick{color:var(--red);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.doc{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:34px;line-height:1.15;margin:.2em 0 .6em}h2{font-size:25px;line-height:1.25;margin:2em 0 .6em;padding-top:.6em;border-top:3px solid var(--red)}
+h3{font-size:20px;margin:1.6em 0 .4em}h4{font-size:17px}
+a{color:var(--red)}strong{color:#000}
+blockquote{margin:1em 0;padding:.6em 1em;background:var(--cream);border-left:4px solid var(--red)}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--cream);padding:1px 4px;border-radius:3px}
+pre{background:var(--cream);padding:14px;overflow:auto;border-radius:6px;font-size:13px}pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font:14px/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--cream);position:sticky;top:0}
+li{margin:.25em 0}img{max-width:100%;height:auto}
+.more{max-width:760px;margin:0 auto 30px;padding:18px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;font:600 14px/1 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.more p{width:100%;margin:0 0 6px;color:var(--soft)}.more a{padding:9px 12px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink)}
+footer{text-align:center;color:var(--soft);font:13px/1.5 -apple-system,Helvetica,Arial,sans-serif;padding:20px 20px 40px}
+@media(max-width:600px){body{font-size:17px}h1{font-size:28px}h2{font-size:22px}}
+
+.hero{background:#141110;color:#fff;padding:44px 20px 36px}
+.hero .in{max-width:900px;margin:0 auto}.hero .k{color:#f2b8b5;font:700 12px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{color:#fff;font-size:44px;margin:.35em 0 .3em}.hero p{font-size:19px;color:#e9e3de;max-width:680px;margin:.4em 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.abby{margin:-22px auto 0;max-width:900px;padding:0 20px}
+.abby .box{background:#fff;border:2px solid var(--red);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.abby .box div{flex:1 1 300px}.abby b{font-size:20px}.abby p{margin:.3em 0;font-size:16px}
+.btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font:700 17px/1 -apple-system,Helvetica,Arial,sans-serif;padding:16px 22px;border-radius:10px;min-height:48px}
+.btn.alt{background:#fff;color:var(--red)!important;border:2px solid var(--red)}
+h2.sec{border:0;padding:0;margin:44px 0 6px;font-size:28px}.sub{color:var(--soft);margin:0 0 18px}
+.answer{background:var(--cream);border-radius:14px;padding:6px 22px 14px;margin:30px 0 0}
+.answer li{margin:.5em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.card .k{color:var(--red);font:700 11px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.card b{font-size:20px;line-height:1.25}.card span:last-child{font-size:15px;color:#4a4542;line-height:1.5}
+.mocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mock{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.mock img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#eee}
+.mock span{display:block;padding:12px 14px;font:14px/1.3 -apple-system,Helvetica,Arial,sans-serif;color:var(--soft)}.mock b{display:block;color:var(--ink);font-size:17px}
+figure{margin:0 0 18px}figure img{width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{font:600 15px/1.4 -apple-system,Helvetica,Arial,sans-serif;margin-top:6px}
+.soon{padding:16px;background:var(--cream);border-radius:10px}
+.check li{margin:.45em 0}
+.next{background:#141110;color:#fff;border-radius:16px;padding:28px 22px;margin:44px 0 20px}
+.next h2{color:#fff;border:0;margin:0 0 .3em;padding:0}.next p{color:#e9e3de}
+@media(max-width:600px){.hero h1{font-size:34px}.hero p{font-size:17px}.btn{display:block;text-align:center}}
+</style></head><body>
+<section class="hero"><div class="in">
+<span class="k">Made for Paul Sylvester · Dec 2, 2026</span>
+<h1>Paul Sylvester 2.0</h1>
+<p>Paul, it was great meeting you at Stick &amp; Hack. Here is everything my team built for you tonight: your buyer, your competitors, new offers, a 90-day plan, four website mockups and an AI assistant who guards your time.</p>
+<p style="font-size:16px;color:#bfb6af">Jimmy Davis and the 2 Guys and a Genie team</p>
+</div></section>
+
+<section class="abby"><div class="box">
+<div><b>Start here: call Abby, your new AI assistant</b>
+<p>She answers your phone like the best assistant you ever had: warm, fun, and nobody gets your time without a good reason. Say "Hi, it's Paul" and she'll give you the tour, or pretend you are a new manager asking for coaching and see how she handles you.</p>
+<p style="color:var(--soft);font-size:14px">A demo line for now. If you like her, we put her on your real number.</p></div>
+<a class="btn" href="tel:+13177401758">Call Abby: (317) 740-1758</a>
+</div></section>
+
+<main class="wrap">
+<div class="answer">
+<h2 class="sec" style="margin-top:22px">The answer first</h2>
+<ul>
+<li><b>Stop selling hours. Start selling seats.</b> Your 120-lesson course becomes the engine inside a 12-week live cohort that companies pay for. The owners who send their managers become a 12-seat mastermind. Your 1:1 shrinks to 4 seats at double your current rate.</li>
+<li><b>You own a lane of one.</b> Of 44 competitors, nobody serves the great technical person promoted into managing people, taught by the guy who used to be the CIO over 400 of them.</li>
+<li><b>Companies already pay for this.</b> Firms spend about $500 to $2,600 per manager a year on leadership training, and only 44% of managers say they got the training they need (Gallup).</li>
+<li><b>First move this week:</b> write down 100 names from 20 years of clients and referrals, and invite them to two founding offers. The 90-day target is $127,000 for about 23 hours of your time a month.</li>
+</ul></div>
+
+<h2 class="sec">Everything we built</h2>
+<p class="sub">Tap any card. Every number has a source inside.</p>
+<div class="grid"><a class="card" href="plan/"><span class="k">Start here</span><b>Paul Sylvester 2.0: the plan</b><span>How Dan Kennedy, Alex Hormozi and Russell Brunson would each build your next chapter, where they agree, and a week-by-week first 90 days.</span></a><a class="card" href="offers/"><span class="k">Your offers</span><b>The new offer ladder</b><span>From a free scorecard to a 12-week cohort, a company license, the In Abundance Inner Circle and a 4-seat 1:1 tier, with the math.</span></a><a class="card" href="flagship/"><span class="k">The flagship</span><b>Promoted to Lead Accelerator</b><span>The one Grand Slam Offer, written out like a sales page: headline, story, stack, guarantee, true scarcity.</span></a><a class="card" href="buyer/"><span class="k">Your buyer</span><b>Their 3 a.m. question</b><span>What newly promoted managers (and the owners who promoted them) say when nobody is listening. 2,300+ posts read.</span></a><a class="card" href="competitors/"><span class="k">Funnel hack</span><b>44 competitors, ranked</b><span>Who sells what, at what price, ranked by reach and profit, with 10 full teardowns. <em>Spreadsheet below.</em></span></a><a class="card" href="swipe/"><span class="k">Swipe file</span><b>What to swipe and beat</b><span>The best headlines, offer names, bonuses and guarantees in your niche, and the 5 gaps nobody owns but you.</span></a><a class="card" href="market/"><span class="k">Market proof</span><b>Is the course worth selling?</b><span>Yes, as the engine inside company-paid and group offers. 47 real comparable prices and the fastest first $50K.</span></a><a class="card" href="sites/"><span class="k">Your sites today</span><b>Both websites, audited</b><span>Scores, the funnel map, what is broken, and what to keep. Screens checked at phone and desktop size.</span></a><a class="card" href="words/"><span class="k">Your words</span><b>Your best lines</b><span>The strongest things you have said and written, ready for headlines and talks.</span></a><a class="card" href="x/"><span class="k">X research</span><b>What is working on X</b><span>The biggest new-manager voices on X and the hooks that get shared.</span></a></div>
+<p style="font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;margin-top:14px">Spreadsheets: <a href="files/competitors.csv">44 competitors (CSV)</a> · <a href="files/market-pricing.csv">47 comparable prices (CSV)</a></p>
+
+<h2 class="sec">Your offers, as pictures</h2>
+<p class="sub">Brunson-style "everything you get" images for your webinar, sales page and invitation letters.</p>
+<figure><a href="img/stack-1-accelerator.jpg"><img src="img/stack-1-accelerator.jpg" alt="The Promoted to Lead Accelerator offer stack" loading="lazy"></a><figcaption>The Promoted to Lead Accelerator</figcaption></figure><figure><a href="img/stack-2-inner-circle.jpg"><img src="img/stack-2-inner-circle.jpg" alt="The In Abundance Inner Circle offer stack" loading="lazy"></a><figcaption>The In Abundance Inner Circle</figcaption></figure><figure><a href="img/stack-3-manager-bench.jpg"><img src="img/stack-3-manager-bench.jpg" alt="The Manager Bench (for owners and HR) offer stack" loading="lazy"></a><figcaption>The Manager Bench (for owners and HR)</figcaption></figure>
+
+<h2 class="sec">Four website mockups</h2>
+<p class="sub">Two directions for each site. Ideas to react to, built from your real photos, clients and words. Nothing here is live.</p>
+<div class="mocks"><a class="mock" href="mockups/team-sylvester/a/"><img src="img/thumb-team-sylvester-a.jpg" alt="TeamSylvester.com mockup A" loading="lazy"><span>TeamSylvester.com<b>Mockup A</b></span></a><a class="mock" href="mockups/team-sylvester/b/"><img src="img/thumb-team-sylvester-b.jpg" alt="TeamSylvester.com mockup B" loading="lazy"><span>TeamSylvester.com<b>Mockup B</b></span></a><a class="mock" href="mockups/my-leadership-career/a/"><img src="img/thumb-my-leadership-career-a.jpg" alt="MyLeadershipCareer.com mockup A" loading="lazy"><span>MyLeadershipCareer.com<b>Mockup A</b></span></a><a class="mock" href="mockups/my-leadership-career/b/"><img src="img/thumb-my-leadership-career-b.jpg" alt="MyLeadershipCareer.com mockup B" loading="lazy"><span>MyLeadershipCareer.com<b>Mockup B</b></span></a></div>
+
+<h2 class="sec">Things we need you to confirm</h2>
+<ul class="check">
+<li>Which company went public when you rang the NYSE bell in 2004, and the exact wording you like for that story.</li>
+<li>How many open-heart surgeries, and how you want that told.</li>
+<li>Your current phone, email and address (your sites and videos show two of each).</li>
+<li>Whether we can use your clients' full names and results on new pages.</li>
+<li>A name for the program. "Lead with Confidence" is already sold by someone in the UK, so we used "Promoted to Lead" as a working name.</li>
+<li>Any photos of you on stage, at the NYSE, or with clients.</li>
+</ul>
+
+<div class="next">
+<h2>Want us to do this on your whole business?</h2>
+<p>This is a taste. In our AI Audit we go through your business with you for 45 minutes, find where the money is, and hand you a scored report, a video walk-through and a 30-day plan.</p>
+<a class="btn" href="https://ineedjimmy.com/audit/">See the AI Audit ($997)</a>
+</div>
+</main>
+<footer>Made for Paul Sylvester by Jimmy Davis and the 2 Guys and a Genie team · In Abundance</footer>
+</body></html>
