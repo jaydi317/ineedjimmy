@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ooze &amp; Ahhs | Giant stuffed cookies in Indianapolis</title>
+<meta name="description" content="Giant, hand-stuffed cookies with something different hiding inside every one. Baked to order in Indianapolis. Most cookies $6 to $8 each, or the $28 Holiday Sampler. Text your order to (317) 720-7346.">
+<meta property="og:title" content="Ooze &amp; Ahhs: break one open">
+<meta property="og:description" content="Giant stuffed cookies, baked to order in Indianapolis. Text your order to (317) 720-7346.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#3B2318">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bowlby+One&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-nutella.webp">
+<style>
+:root{
+  --cocoa:#3B2318; --cocoa-2:#4A2D1F; --pist:#93C572; --pist-d:#7FB35C; --gold:#D9A05B;
+  --cream:#F5EBDD; --cream-2:#FBF5EC; --leaf:#4E7A2E; --red:#B3262E;
+  --head:"Bowlby One", "Arial Black", sans-serif; --body:"Figtree", system-ui, sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px;
+  --wrap:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip;margin:0;background:var(--cream);color:var(--cocoa);font:500 18px/1.55 var(--body);}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;font-family:var(--head);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(40px,7.4vw,66px)}
+h3{font-size:22px;line-height:1.05}
+p{margin:0 0 var(--s4)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--pist);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cream);padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;
+  font:800 19px/1 var(--body);text-decoration:none;border:2px solid var(--cocoa);cursor:pointer;transition:transform .12s ease, background-color .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--pist);color:var(--cocoa);border-color:var(--pist)}
+.btn-main:hover{background:#A3D183}
+.btn-dark{background:var(--cocoa);color:var(--cream)}
+.btn-dark:hover{background:var(--cocoa-2)}
+.btn-line{background:transparent;color:var(--cocoa)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-block{width:100%}
+
+/* review mode */
+.conf{display:none}
+body.review .conf{display:inline-block;margin:2px 4px;padding:1px 7px;border-radius:6px;background:#FFE14D;color:#3B2318;
+  font:700 12px/1.4 var(--body);letter-spacing:0;text-transform:none;vertical-align:middle;white-space:normal}
+.review-toggle{font:700 13px/1 var(--body);padding:9px 12px;border-radius:999px;margin-left:16px;
+  border:1px solid rgba(245,235,221,.45);background:transparent;color:#E9DCC9;cursor:pointer}
+.strip-more{display:none}
+body.review .review-toggle{background:#FFE14D;color:var(--cocoa);border-color:#FFE14D}
+
+/* top strip + header */
+.strip{background:var(--red);color:#fff;font:700 15px/1.3 var(--body);text-align:center;padding:9px 16px}
+.strip a{text-decoration:underline;text-underline-offset:3px}
+.top{background:var(--cocoa);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.nav{display:none;gap:28px;align-items:center;font-weight:700;font-size:16px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px;border-color:var(--cream);color:var(--cream)}
+
+/* wordmark (their real logo: O + cookie + ZE, & AHHS) */
+.mark{display:inline-flex;align-items:flex-start;text-decoration:none;color:var(--cream);font-family:"Archivo Black",var(--head);line-height:1}
+.mark .oz{font-size:30px;display:inline-flex;align-items:flex-start;letter-spacing:-.01em}
+.mark svg{width:.92em;height:1.26em;margin:0 .02em;transform:translateY(.02em)}
+.mark .ah{font-size:12px;margin:2px 0 0 3px;line-height:1.05;text-align:left}
+.mark .ah b{display:block;color:var(--gold);font-size:13px}
+
+/* hero */
+.hero{background:var(--cocoa);color:var(--cream);position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding-top:18px;padding-bottom:32px;display:grid;grid-template-columns:1fr}
+.hero-where{font:700 15px/1.3 var(--body);color:var(--gold);margin:0 0 10px}
+.hero h1{font-size:clamp(60px,16vw,140px);line-height:.86;letter-spacing:-.02em;color:var(--cream);position:relative;z-index:2}
+.hero-cookie{position:relative;margin:-112px -30px 0 auto;width:min(54vw,440px);z-index:1;pointer-events:none}
+.hero-cookie img{width:100%;height:auto;transform:rotate(-9deg);filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+.hero-tag{position:absolute;left:-58px;bottom:9%;z-index:3;transform:rotate(-4deg)}
+.tag{display:inline-block;background:var(--gold);color:var(--cocoa);font:800 16px/1.15 var(--body);padding:9px 14px 10px;border-radius:999px;position:relative}
+.tag::after{content:"";position:absolute;left:28px;bottom:-9px;width:14px;height:16px;background:var(--gold);border-radius:0 0 999px 999px}
+.hero-copy{position:relative;z-index:2;margin-top:-4px}
+.hero-lede{font-size:19px;line-height:1.45;max-width:32ch;margin:0 0 6px;color:var(--cream)}
+.hero-price{font:800 20px/1.3 var(--body);color:var(--cream);margin:0 0 18px}
+.hero-price strong{color:var(--gold);font-weight:800}
+.hero .btn-main{width:100%;font-size:20px;min-height:62px}
+.hero-sub{font-size:15px;line-height:1.4;color:#E9DCC9;margin:10px 0 0}
+.hero-box{display:block;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--cocoa-2);color:var(--cream);text-decoration:none;font-size:16px;line-height:1.4;border:2px solid var(--red)}
+.hero-box b{color:var(--gold)}
+.hero-box u{font-weight:800;text-underline-offset:3px;white-space:nowrap}
+.baker-chip{display:inline-flex;align-items:center;gap:12px;margin:0 0 14px;text-decoration:none;color:var(--cream)}
+.baker-chip img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--pist)}
+.baker-chip span{font:700 16px/1.3 var(--body)}
+.baker-chip small{display:block;font-weight:500;color:#E9DCC9;font-size:14px}
+
+/* menu */
+.menu{padding:var(--s8) 0 var(--s7)}
+.menu-head{max-width:40ch}
+.menu-head p{font-size:19px;margin-top:var(--s4)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ck{display:flex;flex-direction:column;background:var(--cream-2);border-radius:22px;padding:8px 10px 12px}
+.ck-break{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:1/1.08;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.ck-break:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.ck-img{position:absolute;inset:4px 2px 40px;display:block}
+.ck-img .h{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(59,35,24,.28));
+  transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.ck.open .ck-img .h{animation:crack .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes crack{0%{transform:none}25%{transform:rotate(-5deg) scale(.97)}50%{transform:rotate(4deg) scale(1.03)}100%{transform:translateY(-3%) scale(1.06)}}
+.ck-tag{position:absolute;left:50%;bottom:0;transform:translate(-50%,0);opacity:1;text-align:center;width:max-content;max-width:100%;
+  background:var(--gold);color:var(--cocoa);font:800 14px/1.15 var(--body);padding:7px 11px 8px;border-radius:999px;transition:transform .4s cubic-bezier(.2,1.5,.4,1) .1s, opacity .2s ease .1s;z-index:2}
+.ck-tag::before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;margin-left:-6px;background:var(--gold);border-radius:999px 999px 0 0}
+.js .ck:not(.open) .ck-tag{opacity:0;transform:translate(-50%,-6px) scale(.7)}
+.ck.open .ck-tag{opacity:1;transform:translate(-50%,0) scale(1)}
+.ck-hint{display:none;position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:var(--pist);color:var(--cocoa);font:800 14px/1 var(--body);padding:9px 12px;border-radius:999px;white-space:nowrap;transition:opacity .2s ease}
+.js .ck-hint{display:block}
+.ck.open .ck-hint{opacity:0}
+.ck-text{display:flex;flex-direction:column;flex:1;padding:8px 4px 0}
+.ck-text h3{margin-bottom:6px;font-size:18px;line-height:1.05}
+.ck-desc{display:none;font-size:16px;line-height:1.45;margin:0 0 12px;color:#4E3427}
+.ck-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto}
+.ck-price{font:800 16px/1 var(--body)}
+.step{display:inline-flex;align-items:center;border:2px solid var(--cocoa);border-radius:999px;overflow:hidden}
+.step button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font:800 22px/1 var(--body);color:var(--cocoa)}
+.step button:hover{background:var(--pist)}
+.step button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+.step output{min-width:22px;text-align:center;font:800 17px/1 var(--body)}
+.step.has{background:var(--pist);border-color:var(--pist-d)}
+.up-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:var(--s5);padding:14px 16px;border-radius:18px;background:var(--cocoa);color:var(--cream)}
+.up-row p{margin:0;font-size:16px;line-height:1.4}
+.up-row b{color:var(--gold)}
+.up-row .ck-price{font-size:16px;white-space:nowrap}
+.up-row .step{border-color:var(--cream);flex:none}
+.up-row .step button{color:var(--cream)}
+.up-row .step button:hover{background:var(--cocoa-2)}
+.up-row .step.has{background:var(--pist);border-color:var(--pist)}
+.up-row .step.has button,.up-row .step.has output{color:var(--cocoa)}
+.menu-foot{display:grid;gap:12px;margin-top:var(--s6);font-size:17px}
+.menu-foot p{margin:0}
+.menu-foot a{font-weight:800;color:var(--cocoa);text-underline-offset:3px}
+
+/* sampler */
+.box{padding:var(--s7) 0 var(--s8)}
+.box-grid{display:grid;gap:var(--s6)}
+.box-photo{position:relative}
+.box-photo img{border-radius:28px;width:100%;height:auto}
+.stamp{position:absolute;right:-6px;top:-18px;width:118px;height:118px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(9deg)}
+.stamp b{font:400 44px/0.9 var(--head);display:block}
+.stamp span{font:800 14px/1.1 var(--body);display:block;margin-top:2px}
+.box h2{margin-bottom:var(--s4)}
+.box ol{list-style:none;padding:0;margin:var(--s5) 0;display:grid;gap:10px}
+.box li{display:flex;gap:12px;align-items:baseline;font-size:17px;line-height:1.35}
+.box li b{font-weight:800;display:block}
+.box li i{font-style:normal;color:#5B4033;display:block;font-size:16px}
+.box li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--gold);transform:translateY(1px)}
+.ladder{margin:var(--s6) 0 0;border-top:2px solid var(--cocoa)}
+.ladder div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid rgba(59,35,24,.25)}
+.ladder dt{font-weight:700;font-size:17px}
+.ladder dd{margin:0;font:800 19px/1.2 var(--body);text-align:right}
+.box-note{font-size:16px;margin-top:var(--s4)}
+.ladder-wide{display:none}
+
+/* baker */
+.baker{background:var(--pist);padding:var(--s8) 0}
+.baker-grid{display:grid;gap:var(--s6)}
+.baker-photo{position:relative}
+.baker-photo img{border-radius:28px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.baker h2{margin-bottom:var(--s4)}
+.baker p{font-size:19px;max-width:36ch}
+.kitchen{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:var(--s5)}
+.kitchen figure{margin:0}
+.kitchen img{border-radius:18px;width:100%;height:150px;object-fit:cover}
+.kitchen figcaption{font-size:15px;font-weight:700;margin-top:6px;line-height:1.3}
+
+/* order */
+.order{padding:var(--s7) 0 var(--s8)}
+.order-grid{display:flex;flex-direction:column;gap:32px}
+.order-grid .composer{order:-1}
+.order-lede{font-size:19px;margin:16px 0 0}
+.steps{list-style:none;padding:0;margin:var(--s5) 0 var(--s6);display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--cocoa);color:var(--cream);display:grid;place-items:center;font:400 24px/1 var(--head)}
+.steps h3{font-size:21px;margin:4px 0 4px}
+.steps p{margin:0;font-size:17px}
+.composer{background:var(--cocoa);color:var(--cream);border-radius:28px;padding:24px 20px}
+.composer h3{font-size:26px;color:var(--cream);margin-bottom:12px}
+.box-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--cocoa-2);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:2px solid var(--red)}
+.box-row p{margin:0;font-size:17px;line-height:1.3}
+.box-row b{color:var(--gold);display:block}
+.box-row small{color:#EADCC8;font-size:15px}
+.box-row .step{border-color:var(--cream);flex:none}
+.box-row .step button{color:var(--cream)}
+.box-row .step.has{background:var(--pist);border-color:var(--pist)}
+.box-row .step.has button,.box-row .step.has output{color:var(--cocoa)}
+.picks{list-style:none;margin:0 0 16px;padding:0;font-size:17px}
+.picks li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(245,235,221,.2)}
+.picks .empty{color:#EADCC8;border:0}
+.composer label{display:block;font:700 16px/1.3 var(--body);margin:14px 0 6px}
+.composer input,.composer textarea{width:100%;font:500 18px/1.4 var(--body);padding:12px 14px;border-radius:14px;border:2px solid #8C6A55;background:var(--cream-2);color:var(--cocoa)}
+.composer textarea{min-height:76px;resize:vertical}
+.composer input:focus,.composer textarea:focus{outline:3px solid var(--pist);outline-offset:1px}
+.composer .btn{margin-top:18px}
+.composer .fine{font-size:15px;color:#EADCC8;margin:12px 0 0}
+.composer .fine a{color:var(--pist);font-weight:700}
+
+/* cakes */
+.cakes{padding:var(--s7) 0 var(--s8);border-top:2px solid rgba(59,35,24,.12)}
+.cakes p{max-width:46ch;font-size:19px;margin-top:16px}
+.cake-row{display:grid;grid-auto-flow:column;grid-auto-columns:44%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:var(--s5) -20px var(--s5);padding:0 20px 6px}
+.cake-row figure{margin:0;scroll-snap-align:start}
+.cake-row img{border-radius:18px;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.cake-row figcaption{font:700 16px/1.3 var(--body);margin-top:8px}
+
+/* faq */
+.faq{padding:0 0 var(--s8)}
+.faq h2{margin-bottom:var(--s5)}
+.faq details{border-top:2px solid var(--cocoa);padding:4px 0}
+.faq details:last-of-type{border-bottom:2px solid var(--cocoa)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font:800 19px/1.3 var(--body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 30px/1 var(--head);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{font-size:17px;max-width:60ch;margin:0 0 16px}
+
+/* footer */
+.foot{background:var(--cocoa);color:var(--cream);padding:var(--s7) 0 120px}
+.foot .wrap{display:grid;gap:22px}
+.foot h2{font-size:clamp(40px,9vw,64px);color:var(--cream)}
+.foot a{color:var(--cream)}
+.foot .cols{display:grid;gap:18px;font-size:17px}
+.foot .cols b{display:block;color:var(--gold);font-weight:800}
+.foot .tiny{font-size:14px;color:#D9C9B4;margin:0}
+.foot .tiny button{all:unset;cursor:pointer;text-decoration:underline}
+body.review .js-review{background:#FFE14D;color:var(--cocoa);padding:2px 6px;border-radius:6px}
+
+/* sticky phone bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--cocoa);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto auto;gap:8px;
+  transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -1px 0 rgba(245,235,221,.15)}
+.bar.show{transform:none}
+.bar a{min-height:50px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font:800 16px/1 var(--body);padding:0 14px}
+.bar .b1{background:var(--pist);color:var(--cocoa)}
+.bar .b2,.bar .b3{border:2px solid rgba(245,235,221,.6);color:var(--cream)}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* tablet + desktop */
+@media (hover:hover) and (pointer:fine){
+  .ck:hover .ck-img .h{transform:translateY(-3%) scale(1.06)}
+  .js .ck:hover .ck-tag{opacity:1;transform:translate(-50%,0) scale(1)}
+  .ck:hover .ck-hint{opacity:0}
+}
+@media (min-width:760px){
+  body{font-size:19px}
+  .wrap{padding:0 40px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .ck{padding:14px 18px 20px}
+  .ck-desc{display:block}
+  .ck-text h3{font-size:22px}
+  .up-row p{font-size:18px}
+  .box-grid,.baker-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:64px}
+  .box-grid{align-items:start}
+  .ladder-wide{display:block}
+  .ladder-phone{display:none}
+  .box-photo{margin-top:12px}
+  .order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:start}
+  .order-grid .composer{order:0}
+  .cake-row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:var(--s6) 0;padding:0}
+  .foot .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bar{display:none}
+  .foot{padding-bottom:var(--s7)}
+}
+@media (min-width:1080px){
+  .nav{display:flex}
+  .strip-more{display:inline}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;padding-top:40px;padding-bottom:72px;min-height:640px}
+  .hero h1{font-size:150px}
+  .hero-copy{grid-column:1;margin-top:28px}
+  .hero-text{grid-column:1;grid-row:1}
+  .hero-cookie{grid-column:2;grid-row:1 / span 2;width:500px;margin:0 -20px 0 auto}
+  .hero-tag{left:-40px;bottom:16%}
+  .tag{font-size:19px;padding:11px 18px 12px}
+  .hero .btn-main{width:auto;padding:0 40px}
+  .ck-break{aspect-ratio:1/0.82}
+  .menu-head{display:flex;justify-content:space-between;align-items:flex-end;max-width:none;gap:48px}
+  .menu-head p{max-width:40ch;margin:0}
+  .kitchen img{height:190px}
+}
+</style>
+<style>.js-review,#reviewBtn{display:none!important}</style>
+</head>
+<body>
+<a class="skip" href="#cookies">Skip to the cookies</a>
+
+<div class="strip"><a href="#box">The $28 Holiday Sampler is here</a><span class="strip-more">. Text your order to (317) 720-7346.</span></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Ooze &amp; Ahhs home">
+      <span class="oz" aria-hidden="true">O<svg viewBox="0 0 190 260"><circle cx="95" cy="95" r="89" fill="#D9A05B" stroke="#A86A2A" stroke-width="6"/><g fill="#3B2318"><ellipse cx="62" cy="58" rx="11" ry="9"/><ellipse cx="118" cy="48" rx="9" ry="7"/><ellipse cx="140" cy="92" rx="10" ry="8"/><ellipse cx="88" cy="96" rx="8" ry="7"/><ellipse cx="45" cy="104" rx="7" ry="6"/><path d="M22 128 C55 116 135 116 168 128 C162 160 132 184 95 186 C58 184 28 160 22 128 Z" fill="#6B3A1E"/><rect x="50" y="150" width="18" height="74" rx="9" fill="#6B3A1E"/><rect x="86" y="160" width="22" height="96" rx="11" fill="#6B3A1E"/><rect x="126" y="150" width="16" height="58" rx="8" fill="#6B3A1E"/></g></svg>ZE</span>
+      <span class="ah" aria-hidden="true"><b>&amp;</b>AHHS</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#cookies">Cookies</a><a href="#box">Holiday box</a><a href="#cakes">Cakes</a><a href="#faq">Questions</a>
+      <a class="btn btn-line" href="tel:+13177207346">Call (317) 720-7346</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-text">
+      <a class="baker-chip" href="#baker">
+        <img src="img/luzmar-face.jpg" alt="Luzmar, the baker, in her Ooze &amp; Ahhs hoodie" width="200" height="200">
+        <span>Baked to order by Luzmar<small>Stuffed cookies and custom cakes, Indianapolis<span class="conf">[CONFIRM: IG posts are tagged Brownsburg; where is pickup?]</span></small></span>
+      </a>
+      <h1 id="h1">Break one open.</h1>
+    </div>
+    <div class="hero-cookie">
+      <img src="img/hero-nutella.webp" alt="A giant Chocolate Chip Nutella Explosion cookie broken open, Nutella oozing from the middle" width="836" height="1047" fetchpriority="high">
+      <span class="hero-tag"><span class="tag">Molten Nutella center</span></span>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-lede">Giant cookies, stuffed by hand, with something different hiding inside every one.</p>
+      <p class="hero-price">Most cookies <strong>$6–$8</strong>. <strong>$28</strong> for the holiday box of 4.</p>
+      <a class="btn btn-main js-sms" id="heroText" href="sms:+13177207346?&amp;body=Hi%20Ooze%20%26%20Ahhs!%20I%27d%20like%20to%20order%3A%20" data-kind="order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+        <span class="js-label">Text your order</span>
+      </a>
+      <p class="hero-sub">Texts (317) 720-7346. We text you back with your total, payment and pickup details.</p>
+      <a class="hero-box js-add-box" href="#order"><b>Giving for the holidays?</b> The $28 Holiday Sampler: 4 giant stuffed cookies in a gift-ready box. <u>Add a $28 box to my text</u></a>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="cookies" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 id="menu-h">Stuffed, not sprinkled.</h2>
+      <p>Ten flavors here and a Christmas cookie in the holiday box. A filling in every one. Most cookies are $6–$8 each. Tap a cookie to see what's inside, tap + to add it to your text.</p>
+    </div>
+    <div class="up-row ck-up" data-id="nutella" data-name="Chocolate Chip Nutella Explosion">
+      <p><b>The cookie up top:</b> Chocolate Chip Nutella Explosion. Classic chocolate chip with a molten Nutella center. <span class="ck-price">$6–$8</span><span class="conf">[CONFIRM per-flavor price]</span></p>
+      <div class="step" data-for="nutella">
+        <button type="button" class="step-minus" aria-label="Remove one Chocolate Chip Nutella Explosion">−</button>
+        <output aria-live="polite">0</output>
+        <button type="button" class="step-plus" aria-label="Add one Chocolate Chip Nutella Explosion">+</button>
+      </div>
+    </div>
+    <div class="grid">
+
+
+      <article class="ck" data-id="dubai" data-name="Dubai Chocolate">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Dubai Chocolate to see what's inside">
+          <span class="ck-img is-split">
+            <img class="h hl" src="img/c-dubai.webp" alt="Dubai Chocolate cookie broken in half, green pistachio cream inside" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Pistachio cream and crunchy kataifi</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Dubai Chocolate</h3>
+          <p class="ck-desc">Double chocolate cookie stuffed with pistachio cream and crunchy kataifi.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="dubai">
+              <button type="button" class="step-minus" aria-label="Remove one Dubai Chocolate">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Dubai Chocolate">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="ferrero" data-name="Chocolate Chip Ferrero Rocher">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Chocolate Chip Ferrero Rocher to see what's inside">
+          <span class="ck-img is-split">
+            <img class="h hl" src="img/c-ferrero-rocher.webp" alt="Ferrero Rocher cookie cut in half showing the whole Ferrero Rocher and hazelnut cream" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">A whole Ferrero Rocher inside</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Chocolate Chip Ferrero Rocher</h3>
+          <p class="ck-desc">Chocolate chip cookie hiding a whole Ferrero Rocher and a creamy chocolate hazelnut center.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="ferrero">
+              <button type="button" class="step-minus" aria-label="Remove one Chocolate Chip Ferrero Rocher">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Chocolate Chip Ferrero Rocher">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="pistachio" data-name="White Chocolate Pistachio">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the White Chocolate Pistachio to see what's inside">
+          <span class="ck-img is-split">
+            <img class="h hl" src="img/c-white-choc-pistachio.webp" alt="White chocolate pistachio cookie pulled apart with pistachio cream stretching between the halves" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Pistachio cream ooze</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>White Chocolate Pistachio</h3>
+          <p class="ck-desc">White chocolate cookie packed with whole pistachios and a pistachio cream ooze.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="pistachio">
+              <button type="button" class="step-minus" aria-label="Remove one White Chocolate Pistachio">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one White Chocolate Pistachio">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="caramel" data-name="Caramel Pecan">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Caramel Pecan to see what's inside">
+          <span class="ck-img">
+            <img class="h hl" src="img/c-caramel-pecan.webp" alt="Caramel pecan cookies, one broken open with caramel inside" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Gooey caramel center</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Caramel Pecan</h3>
+          <p class="ck-desc">Toasted pecans and white chocolate with a gooey caramel center.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="caramel">
+              <button type="button" class="step-minus" aria-label="Remove one Caramel Pecan">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Caramel Pecan">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="biscoff" data-name="White Chocolate Biscoff">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the White Chocolate Biscoff to see what's inside">
+          <span class="ck-img">
+            <img class="h hl" src="img/c-biscoff.webp" alt="White chocolate Biscoff cookies, one broken open with cookie butter oozing out" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Cookie butter ooze</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>White Chocolate Biscoff</h3>
+          <p class="ck-desc">White chocolate cookie with a cookie butter ooze.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="biscoff">
+              <button type="button" class="step-minus" aria-label="Remove one White Chocolate Biscoff">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one White Chocolate Biscoff">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="redvelvet" data-name="Red Velvet">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Red Velvet to see what's inside">
+          <span class="ck-img is-split">
+            <img class="h hl" src="img/c-red-velvet-cookie.webp" alt="Red velvet cookie cut in half showing the cream cheese center" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Cream cheese ooze</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Red Velvet</h3>
+          <p class="ck-desc">Red velvet cookie loaded with white chocolate chips and a cream cheese ooze.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="redvelvet">
+              <button type="button" class="step-minus" aria-label="Remove one Red Velvet">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Red Velvet">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="coconut" data-name="Double Chocolate Coconut Prestige">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Double Chocolate Coconut Prestige to see what's inside">
+          <span class="ck-img is-split">
+            <img class="h hl" src="img/c-coconut-prestige.webp" alt="Double chocolate coconut cookie cut in half showing the coconut filling" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Creamy coconut Prestige filling</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Double Chocolate Coconut Prestige</h3>
+          <p class="ck-desc">Double chocolate cookie loaded with milk chocolate chunks and a creamy coconut Prestige filling.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="coconut">
+              <button type="button" class="step-minus" aria-label="Remove one Double Chocolate Coconut Prestige">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Double Chocolate Coconut Prestige">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="tresleches" data-name="Tres Leches">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Tres Leches to see what's inside">
+          <span class="ck-img is-split">
+            <img class="h hl" src="img/c-tres-leches.webp" alt="Tres leches cookie broken open with a gooey center" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Gooey, oozing center</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Tres Leches</h3>
+          <p class="ck-desc">Our tres leches cookie, broken open to a gooey, oozing center.</p><span class="conf">[CONFIRM this photo is Tres Leches; it looks like cookies and cream]</span>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="tresleches">
+              <button type="button" class="step-minus" aria-label="Remove one Tres Leches">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Tres Leches">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ck" data-id="brookie" data-name="Brookie Bomb">
+        <button class="ck-break" type="button" aria-expanded="false" aria-label="Break open the Brookie Bomb to see what's inside">
+          <span class="ck-img">
+            <img class="h hl" src="img/c-brookie-bomb.webp" alt="Brookie Bomb cookie broken open showing the brownie center" width="560" height="540" loading="lazy" decoding="async">
+          </span>
+          <span class="ck-tag" aria-hidden="true">Fudgy brownie center</span>
+          <span class="ck-hint" aria-hidden="true">What's inside?</span>
+        </button>
+        <div class="ck-text">
+          <h3>Brookie Bomb</h3>
+          <p class="ck-desc">Chocolate chip cookie wrapped around a fudgy brownie center.</p>
+          <div class="ck-row">
+            <span class="ck-price">$6–$8<span class="conf">[CONFIRM per-flavor price; site says "most cookies $6–$8 each"]</span></span>
+            <div class="step" data-for="brookie">
+              <button type="button" class="step-minus" aria-label="Remove one Brookie Bomb">−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" class="step-plus" aria-label="Add one Brookie Bomb">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="menu-foot">
+      <p><b>Also this season:</b> Christmas Cookie Surprise, a red and green M&amp;M cookie with a festive surprise inside. It comes in the Holiday Sampler, or add one to your text.<span class="conf">[CONFIRM name and filling: site says "sweet cream ooze", the real box label says "Christmas M&amp;M's / Nutella Filled"; no real photo yet]</span></p>
+      <p><b>Ordering a lot?</b> Larger quantities are custom quoted. <a class="js-sms" data-kind="big" href="sms:+13177207346?&amp;body=Hi%20Ooze%20%26%20Ahhs!%20I%27d%20like%20a%20quote%20for%20a%20big%20order.%20How%20many%20cookies%3A%20%20Date%3A%20">Text us how many and when</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order" aria-labelledby="order-h">
+  <div class="wrap order-grid">
+    <div>
+      <h2 id="order-h">Text. Pick up. Break one open.</h2>
+      <p class="order-lede">No cart, no app. Your picks go into a text, and we text you back.</p>
+      <ol class="steps">
+        <li><div><h3>Pick your cookies</h3><p>Tap + on the cookies above, or just text us what you want.</p></div></li>
+        <li><div><h3>We text you back</h3><p>We'll reply with your total, payment options and pickup details.</p></div></li>
+        <li><div><h3>Break one open</h3><p>Pick up your box. Warm a cookie for 10 seconds for maximum ooze.</p></div></li>
+      </ol>
+    </div>
+    <form class="composer" id="composer" novalidate>
+      <h3>Your order</h3>
+      <div class="box-row ck-up" data-id="sampler" data-name="Holiday Sampler box ($28)">
+        <p><b>$28 Holiday Sampler</b><small>4 giant stuffed cookies, gift-ready box</small></p>
+        <div class="step" data-for="sampler">
+          <button type="button" class="step-minus" aria-label="Remove one Holiday Sampler box">−</button>
+          <output aria-live="polite">0</output>
+          <button type="button" class="step-plus" aria-label="Add one Holiday Sampler box">+</button>
+        </div>
+      </div>
+      <ul class="picks" id="picks"><li class="empty">No single cookies picked yet. Tap + on any cookie above, or type what you want below.</li></ul>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="given-name" placeholder="First name">
+      <label for="f-gift">Is it a gift? Add a note (optional)<span class="conf">[CONFIRM they can add a gift note]</span></label>
+      <input id="f-gift" name="gift" placeholder="Happy holidays from the Smith family">
+      <label for="f-note">Pickup day or notes</label>
+      <textarea id="f-note" name="note" placeholder="Day you'd like to pick up, plus any notes"></textarea>
+      <button class="btn btn-main btn-block" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+        Open my text
+      </button>
+      <p class="fine">This opens your texting app with your order typed in. Nothing sends until you press send. Rather talk? <a href="tel:+13177207346">Call (317) 720-7346</a>.<span class="conf">[CONFIRM the order line takes voice calls; the site only says text]</span></p>
+      <p class="fine" id="composer-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="box" id="box" aria-labelledby="box-h">
+  <div class="wrap box-grid">
+    <div class="box-photo">
+      <img src="img/sampler-box.jpg" alt="The real Holiday Sampler: a kraft box with four bagged, labeled stuffed cookies" width="1280" height="811" loading="lazy">
+      <div class="stamp" aria-hidden="true"><div><b>$28</b><span>box of 4</span></div></div>
+      <dl class="ladder ladder-wide">
+        <div><dt>Most single cookies</dt><dd>$6–$8</dd></div>
+        <div><dt>Holiday box of 4</dt><dd>$28</dd></div>
+        <div><dt>Parties, offices, big orders</dt><dd>Text for a quote</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2 id="box-h">The gift that oozes holiday cheer.</h2>
+      <p>The Holiday Sampler: four giant stuffed cookies in one gift-ready box, <b>$28</b>.</p>
+      <ol>
+        <li><span><b>Chocolate Chip Nutella Explosion</b> <i>molten Nutella center</i></span></li>
+        <li><span><b>White Chocolate Biscoff</b> <i>Biscoff cookie butter filling</i></span></li>
+        <li><span><b>Caramel Pecan</b> <i>gooey caramel center</i></span></li>
+        <li><span><b>Christmas Cookie Surprise</b> <i>a festive surprise inside</i><span class="conf">[CONFIRM: box label says "Christmas M&amp;M's / Nutella Filled"]</span></span></li>
+      </ol>
+      <a class="btn btn-dark btn-block js-sms" data-kind="box" href="sms:+13177207346?&amp;body=Hi%20Ooze%20%26%20Ahhs!%20I%27d%20like%20the%20%2428%20Holiday%20Sampler.%20How%20many%20boxes%3A%201%20%20Pickup%20day%3A%20">Text to order a $28 box</a>
+      <p class="box-note">Giving them to clients or the whole office? Text how many boxes and the date you need them.<span class="conf">[CONFIRM corporate pricing and minimums]</span></p>
+      <dl class="ladder ladder-phone">
+        <div><dt>Most single cookies</dt><dd>$6–$8</dd></div>
+        <div><dt>Holiday box of 4</dt><dd>$28</dd></div>
+        <div><dt>Parties, offices, big orders</dt><dd>Text for a quote</dd></div>
+      </dl>
+
+    </div>
+  </div>
+</section>
+
+<section class="baker" id="baker" aria-labelledby="baker-h">
+  <div class="wrap baker-grid">
+    <div class="baker-photo">
+      <img src="img/luzmar.jpg" alt="Luzmar, owner and baker of Ooze &amp; Ahhs, wearing the pistachio Ooze &amp; Ahhs hoodie" width="800" height="1000" loading="lazy">
+    </div>
+    <div>
+      <h2 id="baker-h">Baked by Luzmar.</h2>
+      <p>Every cookie is stuffed by hand and baked to order, then sealed and labeled so it gets to you as good as it left the oven.</p>
+      <p>Ooze &amp; Ahhs has been sharing its cookies on Instagram since April 2025. When you text an order, a real person texts you back.<span class="conf">[CONFIRM who answers the texts and how fast]</span></p>
+      <p lang="es">¿Prefiere español? Escríbanos en español.<span class="conf">[CONFIRM Spanish orders are welcome]</span></p>
+      <div class="kitchen">
+        <figure><img src="img/bake-day.jpg" alt="Rows of freshly baked stuffed cookies cooling on parchment" width="1147" height="430" loading="lazy"><figcaption>Bake day: a full batch cooling</figcaption></figure>
+        <figure><img src="img/bagged.jpg" alt="Stuffed cookies sealed in bags with Homemade with Love stickers and flavor labels" width="700" height="1002" loading="lazy"><figcaption>Sealed and labeled by flavor</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cakes" id="cakes" aria-labelledby="cakes-h">
+  <div class="wrap">
+    <h2 id="cakes-h">Custom cakes, too.</h2>
+    <p>Birthdays, weddings, showers, celebrations. Tell us the occasion, the date and the look you love. We'll design a cake around it and text you a quote.</p>
+    <div class="cake-row">
+      <figure><img src="img/cake-nutella.jpg" alt="Chocolate Nutella cake topped with Ferrero Rocher" width="700" height="933" loading="lazy"><figcaption>Nutella overload</figcaption></figure>
+      <figure><img src="img/cake-fruit.jpg" alt="White cake crowned with fresh berries and kiwi" width="700" height="933" loading="lazy"><figcaption>Fresh fruit crown</figcaption></figure>
+      <figure><img src="img/cake-floral.jpg" alt="Cream cake decorated with pastel flowers" width="700" height="721" loading="lazy"><figcaption>Pastel garden</figcaption></figure>
+    </div>
+    <a class="btn btn-dark js-sms" data-kind="cake" href="sms:+13177207346?&amp;body=Hi!%20I%27d%20like%20a%20custom%20cake%20quote.%20Occasion%3A%20%20Date%3A%20%20Servings%3A%20">Text for a cake quote</a>
+    <span class="conf">[CONFIRM cake prices, sizes and lead time]</span>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Before you text.</h2>
+    <details open><summary>Where do I pick up?</summary><p>In the Indianapolis area. We send the pickup details with your order.<span class="conf">[CONFIRM pickup place, days and times]</span></p></details>
+    <details open><summary>How big are they?</summary><p>Giant. These are not your granny's cookies. Some of our customers have been seen doing arm curls with their new cookie orders.<span class="conf">[CONFIRM weight or width so we can show it]</span></p></details>
+    <details><summary>How do I pay?</summary><p>After you order, we text you back with your total and payment options. Nothing is charged on this page.</p></details>
+    <details><summary>Do you ship?</summary><p>Right now orders are for local pickup.<span class="conf">[CONFIRM: Instagram bio says "Shipping USA"]</span></p></details>
+    <details><summary>Can I pick the 4 cookies in the holiday box?</summary><p>The Holiday Sampler comes with Nutella Explosion, White Chocolate Biscoff, Caramel Pecan and Christmas Cookie Surprise. Want a different mix? Ask in your text.<span class="conf">[CONFIRM whether buyers can swap flavors]</span></p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Go on. Break one open.</h2>
+    <div class="cols">
+      <p><b>Order</b><a class="js-sms" data-kind="order" href="sms:+13177207346?&amp;body=Hi%20Ooze%20%26%20Ahhs!%20I%27d%20like%20to%20order%3A%20">Text (317) 720-7346</a><br><a href="tel:+13177207346">Call (317) 720-7346</a></p>
+      <p><b>Pickup</b>Indianapolis area. Details sent with your order.</p>
+      <p><b>Follow</b><a href="https://www.instagram.com/oozeandahhs_/" rel="noopener noreferrer" target="_blank">Instagram @oozeandahhs_</a><br><a href="https://www.tiktok.com/@oozeandahhs" rel="noopener noreferrer" target="_blank">TikTok @oozeandahhs</a></p>
+    </div>
+    <p class="tiny">Ooze &amp; Ahhs, stuffed cookies and custom cakes. Concept mockup prepared for Ooze &amp; Ahhs. <button type="button" class="js-review" aria-pressed="false">Review mode</button></p>
+  </div>
+</footer>
+
+<nav class="bar" id="bar" aria-label="Quick order">
+  <a class="b1 js-sms" data-kind="order" href="sms:+13177207346?&amp;body=Hi%20Ooze%20%26%20Ahhs!%20I%27d%20like%20to%20order%3A%20"><span class="js-label">Text your order</span></a>
+  <a class="b2" href="#box">$28 box</a>
+  <a class="b3" href="tel:+13177207346">Call</a>
+</nav>
+
+<script>
+(function(){
+  var PHONE = "+13177207346";
+  var cart = {};
+  var names = {};
+  document.querySelectorAll('[data-id]').forEach(function(c){ names[c.dataset.id] = c.dataset.name; });
+
+  function smsHref(body){ return "sms:" + PHONE + "?&body=" + encodeURIComponent(body); }
+  function count(){ var n = 0; for (var k in cart) n += cart[k]; return n; }
+  function orderBody(extra){
+    var lines = [];
+    for (var k in cart){ if (cart[k] > 0) lines.push(cart[k] + " x " + names[k]); }
+    var b = "Hi Ooze & Ahhs! I'd like to order:";
+    b += lines.length ? "\n" + lines.join("\n") : " ";
+    if (extra) b += extra;
+    if (lines.length && !extra) b += "\nPickup day: ";
+    return b;
+  }
+  function refresh(){
+    var n = count();
+    document.querySelectorAll('.js-sms[data-kind="order"]').forEach(function(a){
+      a.href = smsHref(orderBody());
+      var l = a.querySelector('.js-label');
+      if (l) l.textContent = n ? "Text my order (" + n + (n === 1 ? " item)" : " items)") : "Text your order";
+    });
+    var ul = document.getElementById('picks');
+    var keys = Object.keys(cart).filter(function(k){ return cart[k] > 0 && k !== 'sampler'; });
+    ul.innerHTML = "";
+    if (!keys.length){
+      ul.innerHTML = '<li class="empty">No single cookies picked yet. Tap + on any cookie above, or type what you want below.</li>';
+    } else {
+      keys.forEach(function(k){
+        var li = document.createElement('li');
+        var a = document.createElement('span'); a.textContent = names[k];
+        var b = document.createElement('b'); b.textContent = "x " + cart[k];
+        li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+      });
+    }
+  }
+  document.querySelectorAll('.step').forEach(function(s){
+    var id = s.dataset.for, out = s.querySelector('output');
+    function set(v){ cart[id] = Math.max(0, Math.min(24, v)); out.textContent = cart[id]; s.classList.toggle('has', cart[id] > 0); refresh(); }
+    s.querySelector('.step-plus').addEventListener('click', function(){ set((cart[id]||0) + 1); });
+    s.querySelector('.step-minus').addEventListener('click', function(){ set((cart[id]||0) - 1); });
+  });
+
+  document.querySelectorAll('.js-add-box').forEach(function(a){ a.addEventListener('click', function(){ var b = document.querySelector('.step[data-for="sampler"] .step-plus'); if (b) b.click(); }); });
+  // What's inside? break-open
+  function openCard(card, on){
+    card.classList.toggle('open', on);
+    var b = card.querySelector('.ck-break'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  document.querySelectorAll('.ck-break').forEach(function(b){
+    b.addEventListener('click', function(){ var c = b.closest('.ck'); openCard(c, !c.classList.contains('open')); });
+  });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia('(max-width: 759px)').matches;
+  var cards = document.querySelectorAll('.ck');
+  if ('IntersectionObserver' in window && !reduce){
+    if (phone){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting){ openCard(e.target, true); io.unobserve(e.target); } });
+      }, {threshold: 0.75});
+      cards.forEach(function(c){ io.observe(c); });
+    } else {
+      var gio = new IntersectionObserver(function(es){
+        if (es[0].isIntersecting){ cards.forEach(function(c, i){ setTimeout(function(){ openCard(c, true); }, 250 + i * 140); }); gio.disconnect(); }
+      }, {threshold: 0.35});
+      gio.observe(document.querySelector('.grid'));
+    }
+  }
+  if (reduce){ document.querySelectorAll('.ck').forEach(function(c){ openCard(c, true); }); }
+
+  // Composer: builds the text, opens the user's SMS app. Nothing is sent by this page.
+  document.getElementById('composer').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var note = document.getElementById('f-note').value.trim();
+    var extra = "";
+    if (note) extra += "\n" + (count() ? "Pickup/notes: " : "") + note;
+    var gift = document.getElementById('f-gift').value.trim();
+    if (gift) extra += "\nGift note: " + gift;
+    if (name) extra += "\nThis is " + name + ".";
+    var href = smsHref(orderBody(extra || "\nPickup day: "));
+    var msg = document.getElementById('composer-msg');
+    msg.hidden = false;
+    msg.textContent = "Opening your texting app with this order typed in. Press send there to place it.";
+    window.location.href = href;
+  });
+
+  // Sticky bar appears once the hero button scrolls away
+  var bar = document.getElementById('bar'), hero = document.getElementById('heroText');
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ bar.classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(hero);
+  }
+
+  // Review mode shows [CONFIRM] tags (owner view hides them)
+  function toggleReview(){
+    var on = document.body.classList.toggle('review');
+    var b = document.querySelector('.js-review'); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  document.querySelector('.js-review').addEventListener('click', toggleReview);
+  if (/[?&]review=1/.test(location.search)) toggleReview();
+  refresh();
+})();
+</script>
+</body>
+</html>
