@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06205C">
+<title>Caller Questions · Excell Front Desk</title>
+<style>
+  :root{
+    --navy:#06205C; --deep:#031640; --accent:#EF8903; --on-accent:#06205C; --accent-text:#A85400;
+    --bg:#F3F5FA; --card:#FFFFFF; --line:#D6DCEA; --muted:#4B5878;
+    --ok:#0E7A43; --ok-bg:#E6F6EC; --warn-bg:#FFF1D6; --warn:#8A4B00;
+    --bad:#B3261E; --bad-bg:#FDECEA; --banner:#FFE680; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--deep);
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:calc(90px + env(safe-area-inset-bottom));}
+  header.top{background:var(--navy);color:#fff;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top))}
+  .top-in{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:22px;letter-spacing:.2px;line-height:1.15}
+  .brand p{margin:2px 0 0;font-size:13px;color:#C9D4F0}
+  .brand .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+  .back{color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
+  .back:hover{border-color:#fff}
+  #banner{background:var(--banner);color:#3A2B00;border-bottom:2px solid #E0BE2E;padding:10px 16px;font-size:15px;text-align:center;font-weight:600}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  .stop{margin:12px 0 0;border:3px solid var(--bad);background:var(--bad-bg);border-radius:var(--radius);padding:10px 14px}
+  @media (max-width:560px){ .stop p{font-size:14px} .stop b.h{font-size:16px} }
+  .stop b.h{display:block;color:var(--bad);font-size:17px;margin-bottom:2px}
+  .stop p{margin:0;font-size:15px}
+  .stop .ex{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:14px}
+  .stop .yes{color:var(--ok);font-weight:700}
+  .stop .no{color:var(--bad);font-weight:700}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+  h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
+  .sub{margin:0;color:var(--muted);font-size:14px}
+
+  label.big{display:block;font-weight:800;font-size:18px;color:var(--navy);margin-bottom:6px}
+  .askrow{display:flex;gap:10px;flex-wrap:wrap}
+  .askrow input{flex:1 1 320px}
+  input[type=text]{width:100%;font:inherit;font-size:18px;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--deep)}
+  input[type=text]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(239,137,3,.45)}
+  input[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-bg)}
+  ::placeholder{color:#7A86A3}
+  .btn{font:inherit;font-weight:800;font-size:17px;min-height:54px;cursor:pointer;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);padding:10px 18px;box-shadow:0 2px 0 rgba(3,22,64,.25);flex:0 0 auto}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .hint{margin:8px 0 0;font-size:14px;color:var(--muted);min-height:1.4em}
+  .hint.err{color:var(--bad);font-weight:700}
+  .hint.match{color:var(--navy);font-weight:700}
+  .namecheck{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:2px solid #E3A83B;color:var(--warn);font-weight:700;font-size:15px}
+  .namecheck .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .smallbtn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+  .smallbtn.danger{border-color:var(--bad);color:var(--bad)}
+  .smallbtn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  .listhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+  .listhead h2{margin:0}
+  .tot{font-size:14px;color:var(--muted);font-weight:600}
+  .tot b{color:var(--navy);font-size:18px}
+
+  ul.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .q{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:10px 10px 10px 14px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+  .q.hit{border-color:var(--navy);box-shadow:0 0 0 3px rgba(239,137,3,.35)}
+  .q.flash{background:#FFF1DE}
+  .q .txt{font-weight:700;font-size:17px;line-height:1.25;word-break:break-word}
+  .q .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .q .meta button{background:none;border:0;padding:6px 4px;margin-left:4px;font:inherit;font-size:13px;color:var(--accent-text);font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px}
+  .q .n{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+  .q .n b{display:block;font-size:26px;line-height:1;color:var(--navy)}
+  .q .n small{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .q .n.zero b{color:#9AA4BD}
+  .plus{font:inherit;font-weight:800;font-size:17px;min-width:118px;min-height:56px;border-radius:12px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;padding:6px 10px;line-height:1.1}
+  .plus small{display:block;font-size:12px;font-weight:600;opacity:.85}
+  .plus:active{transform:scale(.97)}
+  .q .edit{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+  .q .edit input{flex:1 1 260px;min-height:46px;font-size:16px}
+  .q .edit .why{flex-basis:100%;font-size:14px;color:var(--bad);font-weight:700;min-height:0}
+  @media (max-width:560px){
+    .q{grid-template-columns:1fr auto;}
+    .q .n{grid-row:1;grid-column:2}
+    .plus{grid-column:1/-1;width:100%}
+  }
+  .empty{padding:18px;text-align:center;color:var(--muted);background:#fff;border:2px dashed var(--line);border-radius:var(--radius)}
+  .why-board{margin:18px 0 0;font-size:14px;color:var(--muted)}
+  .why-board b{color:var(--deep)}
+
+  #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;
+    display:none;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:999px;font-weight:700;font-size:15px;
+    box-shadow:0 6px 20px rgba(3,22,64,.25);max-width:calc(100vw - 24px)}
+  #toast.show{display:flex}
+  #toast.ok{background:var(--ok);color:#fff}
+  #toast.wait{background:var(--warn-bg);color:var(--warn);border:2px solid #E3A83B}
+  #toast.err{background:var(--bad);color:#fff}
+  #toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+  #toast button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;background:#fff;color:var(--navy);flex:0 0 auto}
+  [hidden]{display:none !important}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <h1><span class="dot"></span>Caller questions</h1>
+      <p>Excell Front Desk &middot; what callers keep asking</p>
+    </div>
+    <a class="back" href="../">&larr; Daily checks</a>
+  </div>
+</header>
+
+<div id="banner" hidden>Practice mode: saving isn&rsquo;t switched on yet. What you type stays on this computer only.</div>
+
+<div class="wrap">
+
+  <div class="stop" role="note">
+    <b class="h">General questions only. Never patient info.</b>
+    <p>No names, phone numbers, birthdays, insurance ID numbers, or anything about one person&rsquo;s care. Write it the way anyone visiting the website might ask it.</p>
+    <div class="ex"><span class="yes">&#10003; &ldquo;Do you take Anthem?&rdquo;</span><span class="no">&#10007; &ldquo;Is Mrs. Smith&rsquo;s MRI back?&rdquo;</span></div>
+  </div>
+
+  <div class="card">
+    <label class="big" for="ask">What did the caller ask?</label>
+    <div class="askrow">
+      <input type="text" id="ask" maxlength="140" autocomplete="off" spellcheck="true" placeholder="e.g. Are you open on Saturdays?">
+      <button class="btn" id="addBtn" disabled>Add new question</button>
+    </div>
+    <p class="hint" id="hint">Start typing. If it&rsquo;s already on the list below, just tap <b>+1</b> on it.</p>
+    <div class="namecheck" id="namecheck" hidden>
+      <span id="nameText"></span>
+      <div class="row">
+        <button class="smallbtn" id="nameFix">Let me fix it</button>
+        <button class="smallbtn primary" id="nameOk">It&rsquo;s general, save it</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="listhead">
+    <h2 id="listTitle">Most asked first</h2>
+    <div class="tot" id="tot"></div>
+  </div>
+  <ul class="qs" id="list" aria-live="polite"></ul>
+  <div class="empty" id="empty" hidden>Nothing yet. Type the first caller question above.</div>
+
+  <p class="why-board"><b>Why we&rsquo;re counting:</b> after about a week, the questions people ask most get answered right on the new website, so people get answers without having to call. Jimmy and Dr. McCray see the same list. Questions? Text Jimmy at 626-354-3229.</p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ CONFIG ============ */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwE3CwFdGU4B5iIWnRKY4Nf9SPVrcFk-DI1iLCGLoAnPP0j491b-CoOcA6FboMMS6Gc/exec';   // the Question Board Apps Script web app URL (…/exec)
+const TOKEN    = 'qb-7c5c728c25c808380265199b';             // matches QB_TOKEN in the script (not a password)
+/* ================================= */
+
+const LIVE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, f){ try{ const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+};
+const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2,12));
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = (s) => String(s || '').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- privacy check, part 1: hard blocks (the script refuses these too) ---------- */
+function privacyProblem(t){
+  t = String(t || '');
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t)) return 'That looks like an email address.';
+  if (/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(t)) return 'That looks like a phone number.';
+  if (/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/.test(t)) return 'That looks like a full date (a birthday?).';
+  if (/\b[A-Za-z]{1,4}-?\d{4,}\b/.test(t)) return 'That looks like an ID number.';
+  if (/\d{6,}/.test(t.replace(/-/g,''))) return 'That has a long number in it (an ID or account number?).';
+  if ((t.match(/\b\d{5}\b/g) || []).some(z => !/^4[67]/.test(z))) return 'That has a long number in it (an ID or account number?).';
+  if (/\b\d{1,6}\s+(?:[nsew]\.?\s+)?[a-z0-9]+(?:\s+[a-z0-9]+)?\s+(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|blvd|boulevard|ct|court|way|pkwy|parkway|pl|place|cir|circle)\b/i.test(t)) return 'That looks like a street address.';
+  if (/\b(dob|d\.o\.b|date of birth|birth ?date|born (on|in)|born \d|ssn|social security|member ?(id|number|#)|policy (number|#|no)|group (number|#|no)|account (number|#|no)|claim (number|#|no)|chart (number|#|no)|mrn|medical record)\b/i.test(t)) return 'That mentions personal details.';
+  if (/\b(?:[Mm](?:r|rs|s)|Miss)\.?\s+[A-Z]/.test(t)) return 'That looks like it has a person’s name.';
+  return '';
+}
+/* ---------- privacy check, part 2: "are you sure?" checks ---------- */
+const OK_CAPS = new Set(('i dr doc mccray marcus excell colts indianapolis indy carmel fishers zionsville westfield noblesville greenwood avon lawrence '+
+  'castleton keystone broad ripple downtown meridian indiana google apple android iphone square chirotouch venmo zelle paypal visa mastercard amex hsa fsa pip '+
+  'anthem aetna cigna humana gold medicare medicaid advantage part tricare ambetter caresource mdwise molina mhs healthy plan unitedhealthcare united healthcare uhc '+
+  'blue cross shield bcbs optum oscar wellcare ascension iu franciscan community methodist st vincent physicians health workers comp '+
+  'graston active release art webster kinesio rocktape tape cupping dry needling hyperbaric decompression spinal chiropractic chiropractor chiro massage rehab '+
+  'sports sciatica tens ems pt mri x xray ray dot cdl acl mcl ok hey hi hello thanks please covid flu '+
+  'monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun weekend weekends '+
+  'january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec '+
+  'christmas thanksgiving easter memorial labor independence new years eve day').split(' '));
+const STARTERS = new Set(('is are am do does did can could will would should shall how what whats where wheres when why who which '+
+  'i im my we our any anyone anybody have has if just need looking want also new walk walkin price cost insurance hours open '+
+  'please hello hi hey thanks first after before can’t cant dont don’t').split(' '));
+function nameLike(t){
+  const words = String(t).replace(/[^\w'’ ]/g,' ').split(/\s+/).filter(Boolean);
+  for (let i = 0; i < words.length; i++){
+    const w = words[i].replace(/['’]s$/,''), lw = w.toLowerCase();
+    if (!/^[A-Z][a-z]+$/.test(w) || OK_CAPS.has(lw) || OK_CAPS.has(lw.replace(/s$/,''))) continue;
+    if (i === 0 && STARTERS.has(lw)) continue;
+    return w;
+  }
+  return '';
+}
+function personalLike(t){
+  const m = String(t).match(/\b(she|he|his|her|hers|him|husband|wife|son|daughter|mom|mother|dad|father|grandma|grandpa|grandmother|grandfather|boyfriend|girlfriend|fianc[eé]e?|baby|pt|yesterday|last week|came in|results|(?:x-?ray|mri|scan|test)s? (?:is |are )?back)\b/i);
+  return m ? m[0] : '';
+}
+/** One "are you sure?" reason, or null. */
+function softCheck(v){
+  const nm = nameLike(v);
+  if (nm) return {kind:'name', text:'"' + nm + '" looks like it could be a person’s name. Names can’t go on this board.'};
+  const p = personalLike(v);
+  if (p) return {kind:'personal', text:'"' + p + '" sounds like it’s about one person. Write it as a general question anyone could ask, like "Do you treat back pain?"'};
+  return null;
+}
+
+/* ---------- state: last board from the server + my changes not sent yet ---------- */
+const BOARD_KEY = 'xqb_board', Q_KEY = 'xqb_queue';
+let board = store.get(BOARD_KEY, {questions:[], at:''});   // server copy (cached for a fast first paint)
+let order = null;            // display order; only re-sorted when Debbie hasn't touched the page for 2 minutes
+let lastTouch = 0;
+const touch = () => { lastTouch = Date.now(); };
+const loadQ = () => store.get(Q_KEY, []);
+const saveQ = (q) => store.set(Q_KEY, q.slice(-500));
+const hiddenSoon = new Set();   // removals waiting out their 6-second Undo
+
+/** board + pending changes = what Debbie sees */
+function view(){
+  const map = new Map();
+  (board.questions || []).forEach(q => map.set(q.id, Object.assign({}, q)));
+  loadQ().forEach(op => {
+    if (op.action === 'add'){
+      const twin = [...map.values()].find(x => norm(x.text) === norm(op.text));
+      if (twin){ if (twin.id !== op.qid){ twin.total++; twin.week++; } }
+      else map.set(op.qid, {id:op.qid, text:op.text, total:1, week:1, pending:true});
+    } else {
+      const q = map.get(op.qid); if (!q) return;
+      if (op.action === 'tap'){ q.total = Math.max(0, q.total + op.delta); q.week = Math.max(0, q.week + op.delta); }
+      else if (op.action === 'edit') q.text = op.text;
+      else if (op.action === 'remove') map.delete(op.qid);
+    }
+  });
+  hiddenSoon.forEach(id => map.delete(id));
+  return [...map.values()];
+}
+const sortIds = (list) => list.slice().sort((a,b) => (b.total - a.total) || (b.week - a.week) || a.text.localeCompare(b.text)).map(q => q.id);
+
+/* ---------- render ---------- */
+const STOP = new Set('you your are the and for how what when where does can could with have has there this that any much get got did was will would should about from into just like want need call called asked ask yes not'.split(' '));
+let loaded = !LIVE || (board.questions || []).length > 0, loadFailed = false;
+let editing = null, soft = null, mine = new Set();
+function render(){
+  const list = view();
+  if (!order || !order.length) order = sortIds(list);
+  // my own new questions go to the top; ones added on another computer go to the bottom (so rows don't jump under a tap)
+  list.forEach(q => { if (!order.includes(q.id)){ if (mine.has(q.id)) order.unshift(q.id); else order.push(q.id); } });
+  const byId = new Map(list.map(q => [q.id, q]));
+  const words = norm($('ask').value).split(' ').filter(w => w.length > 2 && !STOP.has(w));
+  const shown = order.map(id => byId.get(id)).filter(Boolean);
+  const isHit = (q) => words.length > 0 && words.some(w => norm(q.text).split(' ').some(x => x.startsWith(w) || (w.startsWith(x) && x.length > 3)));
+  const hits = shown.filter(isHit).length;
+  $('list').innerHTML = shown.map(q => {
+    const hit = isHit(q);
+    const hidden = hits && !hit ? ' hidden' : '';
+    if (editing === q.id){
+      return `<li class="q" data-id="${q.id}"${hidden}><div class="edit">
+        <input type="text" id="editBox" maxlength="140" value="${esc(q.text)}" aria-label="Fix the wording">
+        <button class="smallbtn primary" data-act="save">Save</button>
+        <button class="smallbtn" data-act="cancel">Cancel</button>
+        <button class="smallbtn danger" data-act="remove">Remove from list</button>
+        <span class="why" id="editWhy"></span></div></li>`;
+    }
+    return `<li class="q${hit ? ' hit' : ''}" data-id="${q.id}"${hidden}>
+      <div><div class="txt">${esc(q.text)}</div>
+        <div class="meta">${q.week} in the last 7 days${q.pending ? ' · saving…' : ''}<button data-act="edit" aria-label="Fix or remove: ${esc(q.text)}">fix / remove</button></div></div>
+      <div class="n${q.total ? '' : ' zero'}"><b>${q.total}</b><small>total</small></div>
+      <button class="plus" data-act="plus" aria-label="Asked again: ${esc(q.text)}">+1<small>asked again</small></button>
+    </li>`;
+  }).join('');
+  $('empty').hidden = shown.length > 0;
+  $('empty').textContent = loaded ? 'Nothing yet. Type the first caller question above.' : loadFailed ? 'Couldn’t load the list (internet?). It will try again in a minute. You can still add questions.' : 'Loading the list…';
+  const week = list.reduce((s,q) => s + q.week, 0), total = list.reduce((s,q) => s + q.total, 0);
+  $('tot').innerHTML = shown.length ? `<b>${week}</b> asks in the last 7 days &middot; ${total} total` : '';
+  $('listTitle').textContent = words.length && hits ? 'Is it one of these?' : 'Most asked first';
+  // hint + button
+  const v = clean($('ask').value), err = v ? privacyProblem(v) : '';
+  const exact = v && list.find(q => norm(q.text) === norm(v));
+  $('ask').setAttribute('aria-invalid', err ? 'true' : 'false');
+  $('addBtn').disabled = !v || v.length < 3 || !!err;
+  $('addBtn').textContent = exact ? '+1 to this question' : 'Add new question';
+  const h = $('hint');
+  if (err){ h.className = 'hint err'; h.textContent = err + ' Please take it out. General questions only.'; }
+  else if (exact){ h.className = 'hint match'; h.textContent = 'That one is already on the list. Press the button (or Enter) to count it again.'; }
+  else if (words.length && hits){ h.className = 'hint match'; h.textContent = 'Is it one of these below? Tap +1 on it. If not, add it as new.'; }
+  else if (words.length){ h.className = 'hint'; h.textContent = 'New question. Press Enter or the orange button to add it.'; }
+  else { h.className = 'hint'; h.innerHTML = 'Start typing. If it&rsquo;s already on the list below, just tap <b>+1</b> on it.'; }
+  $('namecheck').hidden = !soft;
+  if (soft) $('nameText').textContent = soft.text;
+}
+
+/* ---------- actions ---------- */
+function queue(op){
+  op.id = uid(); op.t = Date.now();
+  const q = loadQ(); q.push(op); saveQ(q);
+  render(); flush();
+  return op;
+}
+function flashRow(id){
+  const li = document.querySelector(`.q[data-id="${CSS.escape(id)}"]`);
+  if (li){ li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 400); }
+}
+const tapLock = new Map();   // stops a double-click counting twice
+function plusOne(id, said){
+  if (Date.now() - (tapLock.get(id) || 0) < 800) return;
+  tapLock.set(id, Date.now());
+  const q = view().find(x => x.id === id); if (!q) return;
+  const op = {action:'tap', qid:id, delta:1};
+  if (said && said.split(' ').length >= 4 && !privacyProblem(said) && !softCheck(said)) op.said = said;   // the caller's own wording (a real sentence, not a search word), if clean
+  queue(op);
+  flashRow(id);
+  try{ navigator.vibrate && navigator.vibrate(15); }catch(_){}
+  toast('ok', '+1  ' + q.text, 'Undo', () => { queue({action:'tap', qid:id, delta:-1}); toast('ok','Undone'); });
+}
+function tryAdd(force){
+  const v = clean($('ask').value);
+  if (!v || v.length < 3 || privacyProblem(v)) { render(); return; }
+  const exact = view().find(q => norm(q.text) === norm(v));
+  if (exact){ clearAsk(); plusOne(exact.id); return; }
+  const s = softCheck(v);
+  if (s && !force){ soft = s; render(); return; }
+  const qid = uid();
+  mine.add(qid);
+  const op = {action:'add', qid, text:v};
+  if (s) op.warned = s.kind;   // Jimmy can see in the sheet when a warning was skipped
+  queue(op);
+  order = [qid, ...(order || []).filter(x => x !== qid)];
+  clearAsk(); flashRow(qid);
+  toast('ok', 'Added  ' + v, 'Undo', () => { queue({action:'remove', qid}); toast('ok','Taken back off'); });
+}
+function clearAsk(){ $('ask').value = ''; soft = null; render(); }
+function removeSoon(id){
+  hiddenSoon.add(id); editing = null; render();
+  const timer = setTimeout(() => { hiddenSoon.delete(id); queue({action:'remove', qid:id}); }, 6000);
+  toast('ok', 'Removed from the list', 'Undo', () => { clearTimeout(timer); hiddenSoon.delete(id); render(); toast('ok','Put back'); });
+}
+
+$('ask').addEventListener('input', () => { touch(); soft = null; render(); });
+$('ask').addEventListener('keydown', (e) => { touch(); if (e.key === 'Enter'){ e.preventDefault(); tryAdd(false); } if (e.key === 'Escape') clearAsk(); });
+$('addBtn').addEventListener('click', () => { touch(); tryAdd(false); });
+$('nameFix').addEventListener('click', () => { soft = null; render(); $('ask').focus(); });
+$('nameOk').addEventListener('click', () => tryAdd(true));
+
+$('list').addEventListener('click', (e) => {
+  touch();
+  const b = e.target.closest('button'); if (!b) return;
+  const li = b.closest('.q'); const id = li && li.dataset.id; if (!id) return;
+  const act = b.dataset.act;
+  if (act === 'plus'){ const said = clean($('ask').value); plusOne(id, said); if (said) clearAsk(); }
+  else if (act === 'edit'){ editing = id; render(); const x = $('editBox'); if (x){ x.focus(); x.select(); } }
+  else if (act === 'cancel'){ editing = null; render(); }
+  else if (act === 'save'){
+    const v = clean($('editBox').value);
+    const err = v.length < 3 ? 'Too short.' : (privacyProblem(v) || (softCheck(v) && b.dataset.sure !== '1' ? softCheck(v).text : ''));
+    if (err){ $('editWhy').textContent = err + (privacyProblem(v) ? ' General questions only.' : ' Tap Save again if it’s fine.'); if (!privacyProblem(v) && v.length >= 3) b.dataset.sure = '1'; return; }
+    editing = null; queue({action:'edit', qid:id, text:v}); toast('ok','Wording fixed');
+  }
+  else if (act === 'remove'){ removeSoon(id); }
+});
+$('list').addEventListener('keydown', (e) => {
+  touch();
+  if (e.target.id !== 'editBox') return;
+  if (e.key === 'Enter'){ e.preventDefault(); e.target.closest('.q').querySelector('[data-act="save"]').click(); }
+  if (e.key === 'Escape'){ editing = null; render(); }
+});
+
+/* ---------- sending + loading ---------- */
+// Only these answers mean "this change can never be saved", so it is dropped. Anything else is kept and retried.
+const PERMANENT = /^(not saved|too short|question not found|question was removed|unknown action|missing|bad request)/;
+let flushing = null, offline = false;
+async function postOne(op){
+  const body = JSON.stringify({token:TOKEN, action:op.action, id:op.id, qid:op.qid, text:op.text, delta:op.delta, said:op.said, warned:op.warned});
+  const headers = {'Content-Type':'text/plain;charset=utf-8'};
+  let res;
+  try{ res = await fetch(ENDPOINT, {method:'POST', headers, body, redirect:'follow'}); }
+  catch(e){
+    // The reply couldn't be read. Send it blind and keep it queued: the script ignores repeats of the same id.
+    // After 3 blind sends, trust that it landed so the queue can't grow forever.
+    try{ await fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers, body}); }catch(e2){ return 'network'; }
+    op.blind = (op.blind || 0) + 1;
+    return op.blind >= 3 ? 'sent' : 'network';
+  }
+  if (!res.ok) return 'network';
+  let j; try{ j = await res.json(); }catch(e){ return 'network'; }
+  if (j && j.ok) return {sent:true, merged:j.merged};
+  const err = (j && j.error) || 'refused';
+  return PERMANENT.test(err) ? {rejected: err} : 'network';
+}
+function flush(){
+  if (!LIVE) return Promise.resolve();
+  if (!flushing){
+    flushing = (async () => {
+      offline = false;
+      let sent = 0;
+      for(;;){
+        const q = loadQ(); if (!q.length) break;
+        const op = q[0];
+        const r = await postOne(op);
+        if (r === 'network'){ offline = true; const q2 = loadQ(); if (q2[0] && q2[0].id === op.id){ q2[0].blind = op.blind; saveQ(q2); } break; }
+        let rest = loadQ().filter(x => x.id !== op.id);
+        if (r === 'sent' || r.sent){
+          sent++;
+          // Another computer added the same question first: point my later taps at that one
+          if (r.merged && op.action === 'add'){ rest = rest.map(x => x.qid === op.qid ? Object.assign(x, {qid:r.merged}) : x); mine.add(r.merged); }
+        } else toast('err', 'Not saved: ' + r.rejected);
+        saveQ(rest);
+      }
+      if (sent) await load();
+    })().finally(() => { flushing = null; renderWaiting(); render(); });
+  }
+  return flushing;
+}
+async function load(){
+  if (!LIVE) return;
+  try{
+    const res = await fetch(ENDPOINT + '?token=' + encodeURIComponent(TOKEN) + '&t=' + Date.now(), {redirect:'follow'});
+    const j = await res.json();
+    if (j && j.ok && Array.isArray(j.questions)){
+      board = {questions:j.questions, at:j.at}; store.set(BOARD_KEY, board); loaded = true; loadFailed = false;
+      if (Date.now() - lastTouch > 120000 && !editing && !$('ask').value) order = null;   // idle: show the true ranking
+    }
+  }catch(e){ if (!loaded) loadFailed = true; }
+  render();
+}
+function renderWaiting(){
+  const n = LIVE ? loadQ().length : 0;
+  if (n && offline) toast('wait', 'Not sent yet, will retry' + (n > 1 ? ' (' + n + ' waiting)' : ''), 'Retry now', () => flush(), true);
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(type, text, btnText, onBtn, sticky){
+  const el = $('toast');
+  el.className = 'show ' + type; el.innerHTML = '';
+  const s = document.createElement('span'); s.textContent = text; el.appendChild(s);
+  if (btnText){ const b = document.createElement('button'); b.textContent = btnText; b.onclick = () => { el.className = ''; onBtn(); }; el.appendChild(b); }
+  clearTimeout(toastTimer);
+  if (!sticky) toastTimer = setTimeout(() => { el.className = ''; renderWaiting(); }, btnText ? 6000 : 2500);
+}
+
+/* ---------- practice mode (before the script URL is in) ---------- */
+if (!LIVE){
+  $('banner').hidden = false;
+  // In practice mode the "server" is this browser: fold each change into the board so it behaves the same.
+  const fold = () => { board = {questions: view(), at:''}; board.questions.forEach(q => delete q.pending); store.set(BOARD_KEY, board); saveQ([]); };
+  const origQueue = queue;
+  queue = function(op){ const r = origQueue(op); fold(); render(); return r; };
+  if (!board.questions.length){
+    board = {questions: ['What are your hours?','Do you take my insurance?','How much is a visit without insurance?','Do I need a referral?','Where are you and where do I park?']
+      .map((t,i) => ({id:'starter-'+(i+1), text:t, total:0, week:0})), at:''};
+  }
+}
+
+/* ---------- start ---------- */
+render();
+load().then(() => flush());
+setInterval(() => { if (document.hidden) return; if (loadQ().length) flush(); else if (!editing && !$('ask').value) load(); }, 60000);
+window.addEventListener('online', () => flush());
+document.addEventListener('visibilitychange', () => { if (!document.hidden){ flush(); } });
+$('ask').focus();
+</script>
+</body>
+</html>

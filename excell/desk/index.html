@@ -80,6 +80,11 @@
   .tab small{display:block;font-weight:500;font-size:11px;opacity:.8}
 
   @media (max-width:520px){ .tab small{display:none} .tab{min-height:48px;font-size:14px} }
+  /* Caller questions link (Dec 3 2026): a link to questions/, styled like a tab */
+  .tabs-in{grid-template-columns:repeat(4,1fr)}
+  a.qtab{font-weight:700;font-size:15px;min-height:52px;padding:8px 6px;border:2px dashed var(--accent);background:#FFF8EE;color:var(--navy);border-radius:12px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  a.qtab small{display:block;font-weight:500;font-size:11px;opacity:.8}
+  @media (max-width:520px){ .tabs-in{grid-template-columns:repeat(2,1fr)} a.qtab small{display:none} a.qtab{min-height:48px;font-size:14px} }
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
@@ -235,6 +240,7 @@
       <li><b>Morning, before we open:</b> tick the 3 boxes once the overnight emails, texts and voicemails are handled. Dr. McCray gets one email: "Morning start-up done." If the last closing left anything unreturned, an orange box at the top of Morning shows it. Do those first.</li>
       <li><b>End of day:</b> run ChiroTouch's end-of-day report and look at today's Square total. Type those numbers in, plus cash and checks. The page does the math right away and shows <b>Matches</b> or <b>Off by $X</b>. Tap Submit, and Dr. McCray gets one email with the result.</li>
       <li><b>Every call (for one week):</b> tap the reason on the Call tally tab. That's it.</li>
+      <li><b>Caller questions:</b> when a caller asks something general (hours, insurance, price), type it once on Caller questions. Next time someone asks it, tap +1. No names, ever.</li>
     </ol>
     <p>If no closing check comes in by about 6:30pm, Dr. McCray gets a reminder. Every Friday he gets a one-line weekly summary. Totals only: never type a patient's name. Questions: text Jimmy at 626-354-3229.</p>
   </details>
@@ -245,6 +251,7 @@
       <button class="tab" role="tab" id="t-morning" aria-controls="p-morning" data-tab="morning">Morning start-up<small>before we open</small></button>
       <button class="tab" role="tab" id="t-closing" aria-controls="p-closing" data-tab="closing">Closing check<small>end of day</small></button>
       <button class="tab" role="tab" id="t-calls" aria-controls="p-calls" data-tab="calls">Call tally<small>one tap = one call</small></button>
+      <a class="qtab" href="questions/">Caller questions<small>type once, tap +1 repeats</small></a>
     </div>
   </nav>
 
