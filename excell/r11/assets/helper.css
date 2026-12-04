@@ -1,0 +1,67 @@
+:root{--h1:#fff;--h2:rgba(6,32,92,.35);--h3:rgba(6,32,92,.45);--h4:rgba(6,32,92,.4);--h5:rgba(255,255,255,.7);--h6:rgba(255,255,255,.14);--h7:#4a5b86;--h8:#fff4f3;--h9:#7a120c;--h10:#ffa51f;--h11:#9b1f18;--h12:#4b587a;--h13:#2e3a5c}
+/* Excell question helper. Navy #06205C, orange #EF8903, Barlow Condensed headings, Inter body (the site loads the fonts). */
+.exh-root{--exh-navy:#06205C;--exh-navy2:#0B2E7A;--exh-orange:#EF8903;--exh-ink:#0B1530;--exh-line:#C9D1E3;--exh-bg:#fff;--exh-soft:#EEF2FA;--exh-red:#B3261E;position:fixed;z-index:var(--exh-z,60);right:var(--exh-side,16px);bottom:calc(var(--exh-bottom,20px) + env(safe-area-inset-bottom,0px));font:400 16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--exh-ink);-webkit-text-size-adjust:100%}
+.exh-root[data-side="left"]{right:auto;left:var(--exh-side,16px)}
+.exh-root *,.exh-root *::before,.exh-root *::after{box-sizing:border-box}
+.exh-root.exh-m{bottom:calc(var(--exh-bottom-m,84px) + env(safe-area-inset-bottom,0px))}
+.exh-root [hidden]{display:none!important}
+
+/* focus: 3px ring that works on white and on navy */
+.exh-root :focus-visible{outline:3px solid var(--exh-orange);outline-offset:2px;box-shadow:0 0 0 5px var(--exh-navy)}
+.exh-head :focus-visible{box-shadow:0 0 0 5px var(--h1)}
+
+.exh-launch{display:flex;align-items:center;gap:10px;min-height:52px;max-width:calc(100vw - 2*var(--exh-side,16px));background:var(--exh-navy);color:var(--h1);border:2px solid var(--h1);border-radius:999px;padding:6px 18px 6px 6px;cursor:pointer;font:600 15px/1.15 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 8px 24px var(--h2);transition:transform .15s ease,box-shadow .15s ease}
+.exh-launch:hover{transform:translateY(-1px);box-shadow:0 10px 28px var(--h3)}
+.exh-dot{width:40px;height:40px;border-radius:50%;background:var(--exh-orange);color:var(--exh-navy);display:grid;place-items:center;flex:none}
+.exh-open .exh-launch{display:none}
+.exh-m .exh-launch-label{font-size:14px}
+
+.exh-panel{position:absolute;right:0;bottom:0;width:380px;max-width:calc(100vw - 2*var(--exh-side,16px));height:min(600px,calc(100vh - 40px));height:min(600px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--exh-bg);border:2px solid var(--exh-navy);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px var(--h4);animation:exh-in .18s ease-out}
+.exh-root[data-side="left"] .exh-panel{right:auto;left:0}
+@keyframes exh-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* phone: full-screen sheet so the keyboard and answers have room (it closes back to the launcher above the Book bar) */
+.exh-m.exh-open{left:0;right:0;top:0;bottom:0}
+.exh-m .exh-panel{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;max-width:none;height:auto;border-radius:0;border-width:0;animation:none}
+
+.exh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--exh-navy);color:var(--h1);padding:12px 14px 12px 18px;flex:none}
+.exh-root h2.exh-title{margin:0;padding:0;color:var(--h1);font:700 24px/1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.exh-sub{display:block;font:400 12.5px/1.3 Inter,system-ui,sans-serif;opacity:.95;margin-top:3px}
+.exh-close{width:44px;height:44px;flex:none;border:2px solid var(--h5);background:transparent;color:var(--h1);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.exh-close:hover{background:var(--h6)}
+
+.exh-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--exh-soft);scroll-behavior:smooth}
+.exh-msg{max-width:92%;padding:11px 14px;border-radius:14px;font-size:15.5px;line-height:1.45;word-wrap:break-word;overflow-wrap:anywhere}
+.exh-root .exh-msg p{margin:0 0 .6em;font-size:inherit;color:inherit}.exh-root .exh-small{margin:0}.exh-msg p:last-child{margin-bottom:0}
+.exh-msg ul{margin:.2em 0 .6em;padding-left:1.15em}.exh-msg li{margin:.15em 0}
+.exh-bot{align-self:flex-start;background:var(--h1);border:1.5px solid var(--exh-line);border-bottom-left-radius:4px}
+.exh-me{align-self:flex-end;background:var(--exh-navy);color:var(--h1);border-bottom-right-radius:4px}
+.exh-hidden{font-style:italic;background:var(--h7)}
+.exh-alert{border:2.5px solid var(--exh-red);background:var(--h8)}
+.exh-alert p:first-child{font-weight:700;color:var(--h9);font-size:17px}
+.exh-tap{font-weight:600;color:var(--exh-navy)}
+
+.exh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.exh-chip{border:2px solid var(--exh-navy);background:var(--h1);color:var(--exh-navy);border-radius:999px;padding:10px 14px;min-height:44px;font:600 14.5px/1.15 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.exh-chip:hover{background:var(--exh-navy);color:var(--h1)}
+
+.exh-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;padding-top:10px;border-top:1.5px solid var(--exh-line)}
+.exh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--exh-orange);color:var(--exh-navy);font:700 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:2px solid var(--exh-navy)}
+.exh-btn:hover{background:var(--h10)}
+.exh-btn-2{background:var(--h1);color:var(--exh-navy)}.exh-btn-2:hover{background:var(--exh-soft)}
+.exh-btn-red{background:var(--exh-red);color:var(--h1);border-color:var(--h9)}.exh-btn-red:hover{background:var(--h11)}
+.exh-link{color:var(--exh-navy);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+
+.exh-form{display:flex;gap:8px;padding:10px 12px 6px;background:var(--h1);border-top:1.5px solid var(--exh-line);flex:none}
+.exh-input{flex:1;min-width:0;min-height:48px;border:2px solid var(--exh-navy);border-radius:12px;padding:0 12px;font:400 16px/1.2 Inter,system-ui,sans-serif;color:var(--exh-ink);background:var(--h1)}
+.exh-input::placeholder{color:var(--h12);opacity:1}
+.exh-send{min-height:48px;padding:0 18px;border:2px solid var(--exh-navy);border-radius:12px;background:var(--exh-navy);color:var(--h1);font:700 16px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.exh-send:hover{background:var(--exh-navy2)}
+.exh-small{margin:0;padding:2px 14px calc(10px + env(safe-area-inset-bottom,0px));font-size:12.5px;line-height:1.35;color:var(--h13);background:var(--h1);flex:none}
+.exh-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  .exh-root *,.exh-root *::before,.exh-root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (forced-colors:active){
+  .exh-launch,.exh-btn,.exh-chip,.exh-send,.exh-input,.exh-panel{border:2px solid CanvasText}
+}
