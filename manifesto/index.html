@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="We charge the most to the businesses that can pay the most. They get back at least three times what they pay. What's left helps people who can't pay at all. A manifesto by Jimmy Davis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ineedjimmy.com/manifesto/">
+<meta property="og:title" content="Karma yoga on steroids">
+<meta property="og:description" content="We charge the most to the businesses that can pay the most. They get back 3x. What's left helps people who can't pay at all. A manifesto by Jimmy Davis.">
+<meta property="og:image" content="https://ineedjimmy.com/manifesto/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Karma Yoga on Steroids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a heartfelt manifesto shown to owners who can pay, and to investors. Hushed, sure, sincere.
+   IDEA a printed creed in marigold, the colour of seva (selfless service), with the money machine as its seal.
+   PICTURE the Reverse Selling Machine: high dollar in, 3x value back to the payer, help flowing out to people who can't pay.
+   COLOUR marigold field (fixed), warm ink, white ground; vermilion only for the heart. Night: warm black ground.
+   TYPE Archivo expanded 800 for statements + Hanken Grotesk for reading.
+   LAYOUT title across the top of a marigold band, machine full width beneath; phone stacks the machine vertically. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110d);--ink:light-dark(#1c1612,#f5eee5);--mute:light-dark(#5a4f45,#bcae9f);--line:light-dark(#e6dccf,#3a2f25);--sun:#f3a712;--sunk:#c98300;--deep:#1c1612;--red:#d9381e;--panel:light-dark(#f7f3ee,#211a14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.big{font-family:Archivo,"Arial Black",sans-serif;font-stretch:118%;font-weight:850;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7.4vw,84px)}
+h2{font-size:clamp(30px,4.2vw,48px);max-width:20ch}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+.hero{background:var(--sun);color:var(--deep)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.lede{font-size:clamp(18px,1.8vw,21px);line-height:1.45;margin:0}
+.by{margin-top:14px;font-weight:700}
+.fig{position:relative;margin-top:clamp(18px,3vw,36px)}
+.fig svg{display:block;width:100%;height:100%}
+.spin{transform-box:fill-box;transform-origin:center;animation:turn 14s linear infinite}
+.spin.rev{animation-direction:reverse;animation-duration:10s}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 64px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.pr{border-top:3px solid var(--ink);padding-top:20px}
+.pr svg{width:52px;height:52px;margin-bottom:14px}
+.pr p{color:var(--mute);margin:0}
+.panel{background:var(--panel)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:36px 0 40px;border:2px solid var(--ink)}
+.st{padding:22px 24px;position:relative}
+.st+.st{border-left:2px solid var(--ink)}
+.st+.st::before{content:"";position:absolute;left:-13px;top:28px;width:22px;height:22px;background:var(--sun);border:2px solid var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.st b{display:block;font-family:Archivo,sans-serif;font-stretch:115%;font-size:22px;line-height:1.15;margin-bottom:6px}
+.st p{margin:0;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.quote{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 10px;max-width:30ch}
+.cite{color:var(--mute);font-size:15px}
+.yes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.card{padding:clamp(24px,3vw,40px);border-radius:6px}
+.card.pay{background:var(--sun);color:var(--deep)}
+.card.free{background:var(--deep);color:#f5eee5;outline:1px solid var(--line)}
+.card .big{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+.card p:last-child{margin:0}
+.ky{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:center}
+.ky .big{font-size:clamp(32px,4vw,50px)}
+.dark{background:var(--deep);color:#f5eee5}
+.dark h2{color:var(--sun);max-width:22ch}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:40px}
+.lines blockquote{margin:0;padding-left:18px;border-left:3px solid var(--sun)}
+.lines blockquote p{font-size:19px;line-height:1.45;margin:0 0 6px;color:#fff}
+.lines .cite{color:#bcae9f}
+.close{background:var(--sun);color:var(--deep)}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;font-size:17px}
+.btn:hover{background:#000}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sig{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:800;font-size:28px;margin-top:22px}
+.addr{font-size:15px;margin-top:10px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .top,.intro,.cols,.ky,.close .wrap{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.lines{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.st+.st{border-left:0;border-top:2px solid var(--ink)}.st+.st::before{left:28px;top:-13px;clip-path:polygon(0 0,100% 0,50% 100%)}.yes{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <h1>Karma yoga on steroids</h1>
+      <div>
+        <p class="lede">We charge the most to the businesses that can pay the most. They get back at least three times what they pay. What's left helps people who can't pay at all.</p>
+        <p class="by">A manifesto by Jimmy Davis</p>
+      </div>
+    </div>
+    <div class="fig" id="machine" role="img" aria-label="The Reverse Selling Machine. Businesses that can pay put high dollar in. They get three times the value back. What comes out the other side is free help for people who can't pay, seed money for big hearts with no money, and 10 percent to our foundation plus 10 percent to their charity."><svg aria-hidden="true"></svg></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Three things we are here to do</h2>
+      <p class="lede" style="color:var(--mute)">Everything we build answers to these. If a job doesn't serve all three, we don't take it, no matter what it pays.</p>
+    </div>
+    <div class="three">
+      <div class="pr">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f3a712"/><path d="M26 10l4.2 11.8L42 26l-11.8 4.2L26 42l-4.2-11.8L10 26l11.8-4.2z" fill="#1c1612"/></svg>
+        <h3>Help people with AI</h3>
+        <p>AI can finally do the work most people never get to. I want everyone to have that, not just the people who already know how. If you can talk, you can do this.</p>
+      </div>
+      <div class="pr">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f3a712"/><path d="M26 39S12 30.5 12 21.5C12 17 15.4 14 19.3 14c2.9 0 5.2 1.7 6.7 4 1.5-2.3 3.8-4 6.7-4 3.9 0 7.3 3 7.3 7.5C40 30.5 26 39 26 39z" fill="#d9381e"/></svg>
+        <h3>Spread love and make the world better</h3>
+        <p>Spreading love is the most important thing in my life. I mean that. Every business we touch should leave its customers happier, like a hug at the checkout lane that carries someone through the rest of their day.</p>
+      </div>
+      <div class="pr">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f3a712"/><path d="M8 26s7-11 18-11 18 11 18 11-7 11-18 11S8 26 8 26z" fill="#fff"/><circle cx="26" cy="26" r="6.5" fill="#1c1612"/></svg>
+        <h3>Help businesses get into their customers' minds</h3>
+        <p>This is the whole method, and it has nothing to do with AI. When you know what's going on in someone's world, you can make them an offer that feels made for them. You stop selling and start serving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel">
+  <div class="wrap">
+    <h2>The rich buy the roadster, so everyone gets the car</h2>
+    <div class="flow">
+      <div class="st"><b>You invest</b><p>Businesses we know we can help pay high dollar. It's closer to investing in a machine than buying a service.</p></div>
+      <div class="st"><b>You get 3× back</b><p>We don't take the job unless we can see at least three times the value coming back to you.</p></div>
+      <div class="st"><b>The rest goes out</b><p>The surplus pays for people who could never afford us: free help, seed money and the foundation.</p></div>
+    </div>
+    <div class="cols">
+      <div>
+        <p>Tesla sold an expensive roadster first, to people who could afford it. That money built the cheaper cars everyone drives now. We run the same play with help.</p>
+        <p>So when I work with a business that can pay, my job is to bring in as much money as I honestly can. That isn't greed. It's fuel. Every big check keeps the machine running for someone who has nothing to put in.</p>
+      </div>
+      <div>
+        <p class="quote">"I need very little. I understand now how monks could walk off and live with nothing."</p>
+        <p class="cite">Past what my family needs, the money goes to the foundation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Who we say yes to</h2>
+      <div>
+        <p class="quote">"I only work with people who believe in what they're doing, where what they're doing is a net positive for society."</p>
+        <p class="cite">If their customers aren't literally better off, we pass.</p>
+      </div>
+    </div>
+    <div class="yes">
+      <div class="card pay">
+        <p class="big">If you can pay</p>
+        <p>We'll charge you a lot. You'll get at least three times that back. And your money keeps the machine helping people who can't pay.</p>
+      </div>
+      <div class="card free">
+        <p class="big">If you can't pay</p>
+        <p>If your heart is in it and your idea helps people, we help anyway. When it works, a share goes back to the foundation and a share goes to the charity you choose. Then you do it for the next person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel">
+  <div class="wrap ky">
+    <p class="big">Selfless service, with a business engine behind it</p>
+    <div>
+      <p>Karma yoga is selfless service. You do things for other people without asking for anything back, and it purifies your heart.</p>
+      <p>Our version puts a business behind it. Every client who pays funds someone we help for free. Every person we help goes on to help someone else. That chain reaction is the point. The money just keeps it moving.</p>
+      <p style="margin:0">We raise the consciousness of everybody we touch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2>I'm like a human behavior Robin Hood</h2>
+    <p class="lede" style="margin-top:18px;color:#d8ccbf;max-width:60ch">We help businesses make more money. All the while, we get them into other people's worlds, and that makes everyone's life better. It's a Trojan horse made of profit.</p>
+    <div class="lines">
+      <blockquote><p>"A Karen who asks to see a manager isn't a dumb person. She has the same software as you. She wants love and connection."</p></blockquote>
+      <blockquote><p>"Everything is love. Anything that isn't love is a call for love."</p><span class="cite">A Course in Miracles, the way I live it</span></blockquote>
+      <blockquote><p>"Give me five minutes with a know-it-all owner who complains about his customers. I'll show him his blind spots. Then I say: that's your Karen."</p></blockquote>
+      <blockquote><p>"We all have software bugs. Every person I talk to should know they're perfect just the way they are."</p></blockquote>
+      <blockquote><p>"If you know what's in their world, you can create a hundred-million-dollar offer."</p></blockquote>
+      <blockquote><p>"We are all walking each other home."</p></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap">
+    <div>
+      <h2>CEOs and business owners don't talk like this. Not only that, but mean it.</h2>
+      <p class="sig">Jimmy Davis</p>
+    </div>
+    <div>
+      <p>If you read this and felt something, you're who we want to work with. Let's talk for 30 minutes.</p>
+      <a class="btn" href="https://2guysandagenie.com/partner">Book a call with Jimmy</a>
+      <p class="addr">2guysandagenie.com/partner</p>
+    </div>
+  </div>
+</section>
+
+<footer>Jimmy Davis · 2 Guys and a Genie · Fishers, Indiana</footer>
+
+<script>
+{
+const fig=document.getElementById('machine');
+const s=fig.querySelector('svg');
+const INK='#1c1612',SUN='#f3a712',SUNK='#c98300',RED='#d9381e';
+const outs=[['Free help','for people who can’t pay'],['Seed money','for big hearts with no money'],['10% + 10%','to our foundation and their charity']];
+const gear=(cx,cy,r,t,cls)=>{const n=t*4,R=r*1.2;let p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=(i%4===1||i%4===2)?R:r;p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return `<g class="spin ${cls}"><polygon points="${p.join(' ')}" fill="${SUN}"/><circle cx="${cx}" cy="${cy}" r="${r*.62}" fill="${SUNK}"/><circle cx="${cx}" cy="${cy}" r="${r*.22}" fill="${INK}"/></g>`};
+const heart=(x,y,k)=>`<path d="M${x} ${y+12*k}C${x-16*k} ${y+2*k} ${x-15*k} ${y-12*k} ${x-6*k} ${y-12*k}C${x-2*k} ${y-12*k} ${x} ${y-9*k} ${x} ${y-6*k}C${x} ${y-9*k} ${x+2*k} ${y-12*k} ${x+6*k} ${y-12*k}C${x+15*k} ${y-12*k} ${x+16*k} ${y+2*k} ${x} ${y+12*k}Z" fill="${RED}"/>`;
+const bld=(cx,base,sc)=>{const w=[30,40,26].map(v=>v*sc),h=[70,104,54].map(v=>v*sc);const tot=w[0]+w[1]+w[2]+8*sc;let x=cx-tot/2,o='';w.forEach((wi,i)=>{o+=`<rect x="${x}" y="${base-h[i]}" width="${wi}" height="${h[i]}" fill="${INK}" rx="2"/>`;for(let yy=base-h[i]+8*sc;yy<base-12*sc;yy+=14*sc)for(let xx=x+6*sc;xx<x+wi-8*sc;xx+=10*sc)o+=`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="${4*sc}" height="${6*sc}" fill="${SUN}"/>`;x+=wi+4*sc});return {svg:o,left:cx-tot/2,right:cx+tot/2,top:base-h[1]}};
+const coin=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" class="c">$</text>`;
+const label=(x,y,a,b,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="t">${a}</text>`+(b?`<text x="${x}" y="${y+19}" text-anchor="${anchor}" class="s">${b}</text>`:'');
+const machine=(mx,top,mw,mh)=>{const hw=mw*.64,bw=mw*.3;let o=`<path d="M${mx-hw/2} ${top-52}L${mx+hw/2} ${top-52}L${mx+bw/2} ${top}L${mx-bw/2} ${top}Z" fill="${INK}"/>`;o+=`<rect x="${mx-mw/2}" y="${top}" width="${mw}" height="${mh}" rx="16" fill="${INK}"/>`;o+=`<rect x="${mx-mw/2+10}" y="${top+10}" width="${mw-20}" height="30" rx="8" fill="#2c231c"/>`;o+=`<text x="${mx}" y="${top+30}" text-anchor="middle" class="m">The Reverse Selling Machine</text>`;const gy=top+mh*.62,gr=Math.min(30,mw*.12);o+=gear(mx-mw*.27,gy,gr,9,'')+gear(mx+mw*.27,gy-4,gr*.8,7,'rev')+heart(mx,gy,1.25);o+=coin(mx-22,top-74)+coin(mx+8,top-92)+coin(mx+26,top-66);return o};
+const head=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+const style=`<style>.t{font:700 16px "Hanken Grotesk",sans-serif;fill:${INK}}.s{font:400 14px "Hanken Grotesk",sans-serif;fill:${INK}}.m{font:700 14px "Hanken Grotesk",sans-serif;fill:${SUN}}.c{font:800 13px "Hanken Grotesk",sans-serif;fill:${INK}}.w{font:800 17px Archivo,sans-serif;fill:#fff;paint-order:stroke;stroke:${SUN};stroke-width:5px}.t,.s{paint-order:stroke;stroke:${SUN};stroke-width:4px}</style>`;
+const pill=(x,y,w,h,a,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${x+16}" y="${y+h/2-3}" class="t" style="stroke:none">${a}</text><text x="${x+16}" y="${y+h/2+16}" class="s" style="stroke:none">${b}</text>`;
+const draw=()=>{
+  const W=fig.clientWidth;if(!W)return;
+  let o='';
+  if(W>=820){
+    const H=430;fig.style.height=H+'px';
+    const pcx=16+W*.1,mx=W*.47,mw=Math.min(280,W*.27),top=150,mh=190,bodyB=top+mh;
+    const b=bld(pcx,262,1.1);o+=b.svg+label(pcx,292,'Businesses','that can pay');
+    o+=`<path d="M${b.right+8} ${b.top+20}C${b.right+70} ${b.top-40} ${mx-mw*.45} ${top-110} ${mx-mw*.33} ${top-58}" fill="none" stroke="${INK}" stroke-width="4" marker-end="url(#hi)"/>`;
+    o+=label((b.right+mx-mw*.33)/2,top-78,'High dollar in');
+    const rs=mx-mw*.32;o+=`<path d="M${rs} ${bodyB+4}C${rs} ${H-6} ${pcx} ${H-6} ${pcx} ${330}" fill="none" stroke="#fff" stroke-width="8" marker-end="url(#hw)"/>`;
+    o+=`<text x="${(rs+pcx)/2}" y="${H-58}" text-anchor="middle" class="w">3× the value back</text>`;
+    const ox=W*.71,pw=W-16-ox,ph=62,cy=top+mh/2;
+    outs.forEach((t,i)=>{const py=cy+(i-1)*82;o+=`<path d="M${mx+mw/2} ${cy+(i-1)*44}C${mx+mw/2+40} ${cy+(i-1)*44} ${ox-44} ${py} ${ox-6} ${py}" fill="none" stroke="${INK}" stroke-width="4" marker-end="url(#hi)"/>`+pill(ox,py-ph/2,pw,ph,t[0],t[1])});
+    o+=label(ox+pw/2,cy-82-ph/2-14,'Help that flows out');
+    o+=machine(mx,top,mw,mh);
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  }else{
+    const cx=W/2,mw=Math.min(260,W-112),top=330,mh=180,bodyB=top+mh,pad=16;
+    const b=bld(cx,128,.95);o+=b.svg+label(cx,156,'Businesses that can pay');
+    o+=`<path d="M${cx} 170L${cx} 222" fill="none" stroke="${INK}" stroke-width="4" marker-end="url(#hi)"/>`+label(cx+12,203,'High dollar in','','start');
+    const my=top+mh*.55;o+=`<path d="M${cx-mw/2-2} ${my}C${pad+30} ${my} ${pad+30} ${my-40} ${pad+30} ${my-110}C${pad+30} 120 ${pad+30} 90 ${b.left-8} 90" fill="none" stroke="#fff" stroke-width="7" marker-end="url(#hw)"/>`;
+    o+=`<text transform="translate(${pad+16} ${my-60}) rotate(-90)" text-anchor="middle" class="w">3× back</text>`;
+    const px=pad+28,pw=W-pad-px,ph=62,y0=bodyB+48;
+    o+=`<path d="M${cx} ${bodyB}L${cx} ${bodyB+22}L${pad+10} ${bodyB+22}L${pad+10} ${y0+2*76+ph/2}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+    outs.forEach((t,i)=>{const py=y0+i*76;o+=`<path d="M${pad+10} ${py+ph/2}L${px} ${py+ph/2}" stroke="${INK}" stroke-width="4"/>`+pill(px,py,pw,ph,t[0],t[1])});
+    const H=y0+2*76+ph+8;fig.style.height=H+'px';
+    o+=machine(cx,top,mw,mh);
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  }
+  s.innerHTML=style+`<defs>${head('hi',INK)}${head('hw','#fff')}</defs>`+o;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
