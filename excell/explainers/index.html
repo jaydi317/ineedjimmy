@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. McCray: Picture Explainers for Your Site</title>
+<style>
+/* VOICE friendly and short, written to Dr. McCray; he should be able to finish in one sitting
+   IDEA one scroll: each explainer as it would look on his site, then a small "your call" box right under it
+   PICTURE the 16 explainers themselves (Excell look), plus a sticky progress pill
+   COLOUR Excell navy #06205C, orange #EF8903 buttons, white and #F4F6FA bands
+   TYPE Barlow Condensed headings + Inter body (self-hosted, as on his site)
+   LAYOUT laptop: wide explainers with the question box beneath; phone: everything stacks, big tap targets */
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800-latin.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800-italic-latin.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-variable-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--navy:#06205C;--navy-ink:#0A1A3F;--orange:#EF8903;--orange-dk:#B35F00;--orange-soft:#FFF3E2;--ink:#16203A;--muted:#4A5675;--line:#E3E7F0;--alt:#F4F6FA;--bone:#E9EEF7;--muscle:#E7A493;--fiber:#C2705E;--blood:#C8453C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.intro{background:var(--navy);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.intro .in{max-width:1180px;margin:0 auto}
+.intro h1{font:800 clamp(34px,5.4vw,56px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 14px;color:#fff;text-wrap:balance}
+.intro p{color:#DCE3F2;max-width:64ch;margin:0 0 12px;font-size:18px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 0;padding:0;list-style:none;max-width:900px}
+.how li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;font-size:15px;color:#DCE3F2}
+.how b{display:block;color:#fff;font:800 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:4px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.toc a span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 16px/1 "Barlow Condensed",sans-serif}
+.toc a.done{background:#fff;color:var(--navy)}
+.toc a:hover,.toc a:focus-visible{background:#fff;color:var(--navy)}
+.pill{position:sticky;top:10px;z-index:5;display:flex;justify-content:center;pointer-events:none;height:0}
+.pill a{pointer-events:auto;transform:translateY(6px);display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;box-shadow:0 10px 30px rgba(6,32,92,.25)}
+.pill i{display:block;width:90px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;font-style:normal}
+.pill i b{display:block;height:100%;width:0;background:var(--orange);transition:width .2s}
+.ask{margin-top:clamp(26px,3vw,40px);background:#fff;border:2px solid var(--navy);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.ask h3{display:flex;align-items:center;gap:10px;font:800 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--navy);text-transform:uppercase;margin:0 0 6px}
+.ask h3 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font-size:19px;flex:none}
+.ask ol{list-style:none;margin:0;padding:0}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.q p{margin:0 0 10px;font-weight:600;color:var(--ink)}
+.yn{display:flex;flex-wrap:wrap;gap:10px}
+.yn button{font:700 16px/1 Inter,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.yn button:hover{background:var(--alt)}
+.yn button:focus-visible,.q textarea:focus-visible,.send button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.yn button[aria-pressed="true"][data-v="yes"]{background:var(--navy);color:#fff}
+.yn button[aria-pressed="true"][data-v="change"]{background:var(--orange);border-color:var(--orange);color:var(--navy-ink)}
+.q textarea{display:block;width:100%;margin-top:10px;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);border:1.5px solid #B8C3D9;border-radius:10px;padding:10px 12px;resize:vertical}
+.q[data-t="y"] textarea{display:none}
+.q[data-t="y"].chg textarea{display:block}
+.q.ok p::after{content:" ✓";color:#1F7A3F}
+.send{background:var(--navy);color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.send .in{max-width:860px;margin:0 auto}
+.send h2{font:800 clamp(32px,4.6vw,46px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 10px;color:#fff}
+.send p{color:#DCE3F2;margin:0 0 14px}
+.send textarea{width:100%;font:16px/1.45 Inter,system-ui,sans-serif;border-radius:12px;border:0;padding:12px 14px;color:var(--ink)}
+.send .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.send button{font:700 17px/1 Inter,system-ui,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--orange);color:var(--navy-ink);cursor:pointer}
+.send .msg{color:#fff;font-weight:600}
+.send pre{white-space:pre-wrap;background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;color:#DCE3F2;margin:16px 0 0;max-height:260px;overflow:auto}
+.send .fine{font-size:14px;color:#B9C4DD;margin-top:18px}
+@media(max-width:640px){.how{grid-template-columns:minmax(0,1fr)}.pill i{width:60px}}
+.r1 h1,.r1 h2,.r1 h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:var(--navy);line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.r1 h1{font-size:clamp(32px,5vw,48px);text-transform:uppercase}
+.r1 h2{font-size:clamp(30px,4.2vw,44px);text-transform:uppercase}
+.r1 h3{font-size:22px;font-weight:700}
+.r1 p{margin:0 0 12px}
+.r1 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.r1 .wrap{max-width:1180px;margin:0 auto}
+.r1 .alt{background:var(--alt)}
+.r1 .note{background:var(--navy);color:#fff}
+.r1 .note h1{color:#fff}
+.r1 .note p{color:#DCE3F2;max-width:68ch}
+.r1 .note .tag{display:inline-block;background:var(--orange);color:var(--navy-ink);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.r1 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.r1 .jump a{color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.r1 .jump a:hover,.r1 .jump a:focus-visible{background:#fff;color:var(--navy)}
+.r1 .kicker{color:var(--orange-dk);font-weight:700;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.r1 .kicker::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.r1 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.r1 .lede{font-size:18px;color:var(--ink);margin-top:14px}
+.r1 .lede strong{color:var(--navy)}
+.r1 .key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.r1 .key span{display:inline-flex;align-items:center;gap:8px}
+.r1 .key i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.r1 .art{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(6,32,92,.12);padding:clamp(10px,2vw,22px)}
+.r1 .alt .art{background:#fff}
+.r1 .art svg{display:block;width:100%;height:auto}
+.r1 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(22px,3vw,36px);padding:0;list-style:none;counter-reset:s}
+.r1 .steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;counter-increment:s;position:relative}
+.r1 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 19px/1 "Barlow Condensed",sans-serif;margin-bottom:10px}
+.r1 .steps b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.r1 .steps span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.r1 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.r1 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(6,32,92,.08)}
+.r1 .panel svg{display:block;width:100%;height:auto;background:#FBFCFE;border-bottom:1px solid var(--line)}
+.r1 .panel div{padding:14px 16px 16px}
+.r1 .panel b{display:block;font:800 24px/1.05 "Barlow Condensed",sans-serif;color:var(--navy);text-transform:uppercase;margin-bottom:6px}
+.r1 .panel span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.r1 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.r1 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.r1 .card h3{margin-bottom:10px}
+.r1 .thin{display:grid;gap:12px}
+.r1 .thin .row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px}
+.r1 .thin .dot{justify-self:center;border-radius:50%}
+.r1 .thin .row span{font-size:15px;color:var(--ink)}
+.r1 .thin .row em{font-style:normal;color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r1 .scroll{overflow-x:auto}
+.r1 .vs{width:100%;border-collapse:collapse;font-size:15px}
+.r1 .vs th{text-align:left;color:var(--navy);font-weight:700;padding:8px 6px;border-bottom:2px solid var(--line)}
+.r1 .vs td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.r1 .vs td:first-child{color:var(--muted);width:28%}
+.r1 .ride{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;padding:0;list-style:none;position:relative}
+.r1 .ride li{flex:1 1 150px;padding:0 10px 0 0;position:relative}
+.r1 .ride li::before{content:"";display:block;height:4px;background:var(--navy);margin:15px 0 0 18px;border-radius:2px}
+.r1 .ride li:last-child::before{background:transparent}
+.r1 .ride li::after{content:"";position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--orange)}
+.r1 .ride b{display:block;color:var(--navy);margin-top:12px;font-size:16px}
+.r1 .ride span{display:block;color:var(--muted);font-size:14px;line-height:1.45;padding-right:6px}
+.r1 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(22px,3vw,32px)}
+.r1 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--orange);color:var(--navy-ink);font-weight:700;text-decoration:none;font-size:17px}
+.r1 .btn:hover,.r1 .btn:focus-visible{filter:brightness(1.06);outline:3px solid var(--navy);outline-offset:2px}
+.r1 .price{color:var(--muted);font-size:15px}
+.r1 .price strong{color:var(--navy);white-space:nowrap}
+.r1 .fine{color:var(--muted);font-size:14px;margin-top:14px}
+.r1 .check{background:var(--orange-soft);border-radius:14px;padding:20px 22px}
+.r1 .check h2{font-size:30px;margin-bottom:12px}
+.r1 .check ul{margin:0;padding-left:20px}
+.r1 .check li{margin:6px 0}
+.r1 .svgt{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;fill:var(--navy)}
+.r1 .svgs{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:var(--muted)}
+@media(max-width:900px){.r1 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.r1 .top{grid-template-columns:minmax(0,1fr)}
+.r1 .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.r1 .trio{grid-template-columns:minmax(0,1fr)}
+.r1 .steps{grid-template-columns:minmax(0,1fr)}
+.r1 .ride{flex-direction:column}
+.r1 .ride li{flex:none;padding:0 0 18px 34px}
+.r1 .ride li::before{position:absolute;left:9px;top:28px;bottom:-6px;width:4px;height:auto;margin:0}
+.r1 .ride li::after{top:2px}
+.r1 .ride b{margin-top:0}}
+@media(prefers-reduced-motion:no-preference){.r1 .pulse{animation:pulse1 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse1{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}}
+.r2 h1,.r2 h2,.r2 h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:var(--navy);line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.r2 h1{font-size:clamp(32px,5vw,48px);text-transform:uppercase}
+.r2 h2{font-size:clamp(30px,4.2vw,44px);text-transform:uppercase}
+.r2 h3{font-size:22px;font-weight:700}
+.r2 p{margin:0 0 12px}
+.r2 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.r2 .wrap{max-width:1180px;margin:0 auto}
+.r2 .alt{background:var(--alt)}
+.r2 .note{background:var(--navy);color:#fff}
+.r2 .note h1{color:#fff}
+.r2 .note p{color:#DCE3F2;max-width:68ch}
+.r2 .note .tag{display:inline-block;background:var(--orange);color:var(--navy-ink);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.r2 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.r2 .jump a{color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.r2 .jump a:hover,.r2 .jump a:focus-visible{background:#fff;color:var(--navy)}
+.r2 .kicker{color:var(--orange-dk);font-weight:700;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.r2 .kicker::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.r2 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.r2 .lede{font-size:18px;margin-top:14px}
+.r2 .lede strong{color:var(--navy)}
+.r2 .art{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(6,32,92,.12);padding:clamp(10px,2vw,22px)}
+.r2 .art svg{display:block;width:100%;height:auto}
+.r2 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(22px,3vw,36px);padding:0;list-style:none;counter-reset:s}
+.r2 .steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s}
+.r2 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 19px/1 "Barlow Condensed",sans-serif;margin-bottom:10px}
+.r2 .steps b{display:block;color:var(--navy);margin-bottom:4px}
+.r2 .steps span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.r2 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.r2 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.r2 .card h3{margin-bottom:12px}
+.r2 .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.r2 .swatches div{text-align:center;font-size:14px;color:var(--muted);line-height:1.3}
+.r2 .swatches i{display:block;aspect-ratio:1;border-radius:50%;margin:0 auto 8px;max-width:72px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+.r2 .vs{width:100%;border-collapse:collapse;font-size:15px}
+.r2 .vs th{text-align:left;color:var(--navy);padding:8px 6px;border-bottom:2px solid var(--line)}
+.r2 .vs td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.r2 .vs td:first-child{color:var(--muted);width:26%}
+.r2 .vs td:last-child{color:var(--navy);font-weight:600}
+.r2 .journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px;padding:0;list-style:none;counter-reset:j}
+.r2 .journey li{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;counter-increment:j;display:flex;flex-direction:column}
+.r2 .journey .ph{position:relative;aspect-ratio:4/3;background:var(--alt);overflow:hidden}
+.r2 .journey img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.r2 .journey .ph::after{content:counter(j);position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 19px/34px "Barlow Condensed",sans-serif;text-align:center}
+.r2 .journey .tx{padding:12px 14px 14px}
+.r2 .journey b{display:block;color:var(--navy);font:800 22px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:6px}
+.r2 .journey span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.r2 .journey .tag2{font-style:normal;display:inline-block;margin-top:8px;background:var(--orange-soft);color:var(--orange-dk);font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.r2 .receipt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-variant-numeric:tabular-nums}
+.r2 .receipt h3{margin-bottom:10px}
+.r2 .receipt .r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.r2 .receipt .r span:last-child{white-space:nowrap;font-weight:600;color:var(--navy)}
+.r2 .receipt .tot{border-bottom:0;border-top:2px solid var(--navy);margin-top:4px;font-size:19px}
+.r2 .receipt .tot span{font-weight:800;color:var(--navy)}
+.r2 .receipt .opt{color:var(--muted);font-size:15px}
+.r2 .wont{list-style:none;padding:0;margin:0}
+.r2 .wont li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.r2 .wont li:last-child{border-bottom:0}
+.r2 .wont i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--orange-soft);position:relative;margin-top:1px}
+.r2 .wont i::before,.r2 .wont i::after{content:"";position:absolute;left:7px;top:12px;width:12px;height:2.5px;background:var(--orange-dk);border-radius:2px;transform:rotate(45deg)}
+.r2 .wont i::after{transform:rotate(-45deg)}
+.r2 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(22px,3vw,32px)}
+.r2 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--orange);color:var(--navy-ink);font-weight:700;text-decoration:none}
+.r2 .btn:hover,.r2 .btn:focus-visible{filter:brightness(1.06);outline:3px solid var(--navy);outline-offset:2px}
+.r2 .price{color:var(--muted);font-size:15px}
+.r2 .price strong{color:var(--navy);white-space:nowrap}
+.r2 .fine{color:var(--muted);font-size:14px;margin-top:14px}
+.r2 .check{background:var(--orange-soft);border-radius:14px;padding:20px 22px}
+.r2 .check h2{font-size:30px;margin-bottom:12px}
+.r2 .check ul{margin:0;padding-left:20px}
+.r2 .check li{margin:6px 0}
+.r2 .svgt{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;fill:#06205C}
+.r2 .svgs{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#4A5675}
+@media(max-width:1000px){.r2 .journey{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.r2 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.r2 .top,.r2 .two{grid-template-columns:minmax(0,1fr)}
+.r2 .journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.r2 .steps,.r2 .journey{grid-template-columns:minmax(0,1fr)}
+.r2 .journey li{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.r2 .journey .ph{aspect-ratio:auto;height:100%;min-height:120px}}
+.r3 h1,.r3 h2,.r3 h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:var(--navy);line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.r3 h1{font-size:clamp(32px,5vw,48px);text-transform:uppercase}
+.r3 h2{font-size:clamp(30px,4.2vw,44px);text-transform:uppercase}
+.r3 h3{font-size:22px;font-weight:700}
+.r3 p{margin:0 0 12px}
+.r3 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.r3 .wrap{max-width:1180px;margin:0 auto}
+.r3 .alt{background:var(--alt)}
+.r3 .note{background:var(--navy);color:#fff}
+.r3 .note h1{color:#fff}
+.r3 .note p{color:#DCE3F2;max-width:68ch}
+.r3 .note .tag{display:inline-block;background:var(--orange);color:var(--navy-ink);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.r3 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.r3 .jump a{color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.r3 .jump a:hover,.r3 .jump a:focus-visible{background:#fff;color:var(--navy)}
+.r3 .kicker{color:var(--orange-dk);font-weight:700;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.r3 .kicker::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.r3 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.r3 .lede{font-size:18px;margin-top:14px}
+.r3 .lede strong{color:var(--navy)}
+.r3 .art{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(6,32,92,.12);padding:clamp(10px,2vw,22px)}
+.r3 .art svg,.r3 .card svg{display:block;width:100%;height:auto}
+.r3 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(22px,3vw,36px);padding:0;list-style:none;counter-reset:s}
+.r3 .steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s}
+.r3 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 19px/1 "Barlow Condensed",sans-serif;margin-bottom:10px}
+.r3 .steps b{display:block;color:var(--navy);margin-bottom:4px}
+.r3 .steps span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.r3 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.r3 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.r3 .card h3{margin-bottom:12px}
+.r3 .vs{width:100%;border-collapse:collapse;font-size:15px}
+.r3 .vs th{text-align:left;color:var(--navy);padding:8px 6px;border-bottom:2px solid var(--line)}
+.r3 .vs td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.r3 .vs td:first-child{color:var(--muted);width:26%}
+.r3 .vs td:last-child{color:var(--navy);font-weight:600}
+.r3 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.r3 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.r3 .panel svg{display:block;width:100%;height:auto;background:#FBFCFE;border-bottom:1px solid var(--line)}
+.r3 .panel div{padding:14px 16px 16px}
+.r3 .panel b{display:block;font:800 24px/1.05 "Barlow Condensed",sans-serif;color:var(--navy);text-transform:uppercase;margin-bottom:6px}
+.r3 .panel span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.r3 .rules{list-style:none;padding:0;margin:0}
+.r3 .rules li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.r3 .rules li:last-child{border-bottom:0}
+.r3 .rules i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:800 15px/26px "Barlow Condensed",sans-serif;text-align:center;font-style:normal}
+.r3 .phone{max-width:300px;margin:0 auto;background:var(--navy-ink);border-radius:34px;padding:12px;box-shadow:0 10px 30px rgba(6,32,92,.18)}
+.r3 .screen{background:#fff;border-radius:24px;overflow:hidden;padding:14px 12px 16px}
+.r3 .screen .bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:10px}
+.r3 .screen .bar span{background:var(--orange-soft);color:var(--orange-dk);font-size:12px;border-radius:999px;padding:2px 9px}
+.r3 .vid{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.r3 .vid img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.r3 .vid b{display:block;font-size:14px;color:var(--navy);line-height:1.25}
+.r3 .vid small{color:var(--muted);font-size:12px}
+.r3 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(22px,3vw,32px)}
+.r3 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--orange);color:var(--navy-ink);font-weight:700;text-decoration:none}
+.r3 .btn:hover,.r3 .btn:focus-visible{filter:brightness(1.06);outline:3px solid var(--navy);outline-offset:2px}
+.r3 .price{color:var(--muted);font-size:15px}
+.r3 .price strong{color:var(--navy);white-space:nowrap}
+.r3 .fine{color:var(--muted);font-size:14px;margin-top:14px}
+.r3 .check{background:var(--orange-soft);border-radius:14px;padding:20px 22px}
+.r3 .check h2{font-size:30px;margin-bottom:12px}
+.r3 .check ul{margin:0;padding-left:20px}
+.r3 .check li{margin:6px 0}
+.r3 .svgt{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;fill:#06205C}
+.r3 .svgs{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#4A5675}
+@media(max-width:900px){.r3 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.r3 .top,.r3 .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.r3 .trio,.r3 .steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.r3 .pulse{animation:pulse3 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse3{0%,100%{opacity:.35}50%{opacity:1}}}
+.r4 h1,.r4 h2,.r4 h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:var(--navy);line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.r4 h1{font-size:clamp(32px,5vw,48px);text-transform:uppercase}
+.r4 h2{font-size:clamp(30px,4.2vw,44px);text-transform:uppercase}
+.r4 h3{font-size:22px;font-weight:700}
+.r4 p{margin:0 0 12px}
+.r4 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.r4 .wrap{max-width:1180px;margin:0 auto}
+.r4 .alt{background:var(--alt)}
+.r4 .note{background:var(--navy);color:#fff}
+.r4 .note h1{color:#fff}
+.r4 .note p{color:#DCE3F2;max-width:68ch}
+.r4 .note .tag{display:inline-block;background:var(--orange);color:var(--navy-ink);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.r4 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.r4 .jump a{color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.r4 .jump a:hover,.r4 .jump a:focus-visible{background:#fff;color:var(--navy)}
+.r4 .kicker{color:var(--orange-dk);font-weight:700;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.r4 .kicker::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.r4 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.r4 .lede{font-size:18px;margin-top:14px}
+.r4 .lede strong{color:var(--navy)}
+.r4 .art{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(6,32,92,.12);padding:clamp(10px,2vw,22px)}
+.r4 .art svg,.r4 .card svg{display:block;width:100%;height:auto}
+.r4 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(22px,3vw,36px);padding:0;list-style:none;counter-reset:s}
+.r4 .steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s}
+.r4 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 19px/1 "Barlow Condensed",sans-serif;margin-bottom:10px}
+.r4 .steps b{display:block;color:var(--navy);margin-bottom:4px}
+.r4 .steps span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.r4 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.r4 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.r4 .card h3{margin-bottom:12px}
+.r4 .vs{width:100%;border-collapse:collapse;font-size:15px}
+.r4 .vs th{text-align:left;color:var(--navy);padding:8px 6px;border-bottom:2px solid var(--line)}
+.r4 .vs td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.r4 .vs td:first-child{color:var(--muted);width:30%}
+.r4 .vs td:last-child{color:var(--navy);font-weight:600}
+.r4 .mf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:start;margin:0}
+.r4 .mf dt{font:800 15px/26px "Barlow Condensed",sans-serif;text-transform:uppercase;border-radius:6px;padding:0 8px;white-space:nowrap}
+.r4 .mf dt.m{background:#FDE4E1;color:#9C2F25}
+.r4 .mf dt.f{background:#E1EAFB;color:var(--navy)}
+.r4 .mf dd{margin:0;font-size:15px;line-height:1.5}
+.r4 .path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;padding:0;list-style:none}
+.r4 .path li{position:relative;padding:18px 18px 18px 18px;background:#fff;border:1px solid var(--line)}
+.r4 .path li:first-child{border-radius:14px 0 0 14px}
+.r4 .path li:last-child{border-radius:0 14px 14px 0}
+.r4 .path li+li{border-left:0}
+.r4 .path .n{font:800 15px/1 "Barlow Condensed",sans-serif;color:var(--orange-dk);text-transform:uppercase;letter-spacing:.04em}
+.r4 .path b{display:block;font:800 28px/1.05 "Barlow Condensed",sans-serif;color:var(--navy);text-transform:uppercase;margin:6px 0}
+.r4 .path span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.r4 .path .bar{height:8px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}
+.r4 .path .bar i{display:block;height:100%;background:var(--orange);border-radius:4px}
+.r4 .hero-ph{border-radius:14px;overflow:hidden;aspect-ratio:16/6;margin-top:22px;background:var(--alt)}
+.r4 .hero-ph img,.r4 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.r4 .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.r4 .zones{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.r4 .zones li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.r4 .zones i{width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--navy-ink);font:800 17px/30px "Barlow Condensed",sans-serif;text-align:center;font-style:normal}
+.r4 .zones b{display:block;color:var(--navy)}
+.r4 .zones span{color:var(--muted);font-size:15px;line-height:1.45}
+.r4 .warn{background:#FFF;border:2px solid #C8453C;border-radius:14px;padding:16px 18px}
+.r4 .warn h3{color:#9C2F25;margin-bottom:8px}
+.r4 .warn ul{margin:0;padding-left:20px;font-size:15px}
+.r4 .warn li{margin:4px 0}
+.r4 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(22px,3vw,32px)}
+.r4 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--orange);color:var(--navy-ink);font-weight:700;text-decoration:none}
+.r4 .btn:hover,.r4 .btn:focus-visible{filter:brightness(1.06);outline:3px solid var(--navy);outline-offset:2px}
+.r4 .price{color:var(--muted);font-size:15px}
+.r4 .price strong{color:var(--navy);white-space:nowrap}
+.r4 .fine{color:var(--muted);font-size:14px;margin-top:14px}
+.r4 .check{background:var(--orange-soft);border-radius:14px;padding:20px 22px}
+.r4 .check h2{font-size:30px;margin-bottom:12px}
+.r4 .check ul{margin:0;padding-left:20px}
+.r4 .check li{margin:6px 0}
+.r4 .svgt{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;fill:#06205C}
+.r4 .svgs{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#4A5675}
+@media(max-width:760px){.r4 .top,.r4 .two{grid-template-columns:minmax(0,1fr)}
+.r4 .steps{grid-template-columns:minmax(0,1fr)}
+.r4 .path{grid-template-columns:minmax(0,1fr)}
+.r4 .path li,.r4 .path li:first-child,.r4 .path li:last-child{border-radius:0;border-left:1px solid var(--line)}
+.r4 .path li+li{border-top:0}
+.r4 .path li:first-child{border-radius:14px 14px 0 0}
+.r4 .path li:last-child{border-radius:0 0 14px 14px}
+.r4 .hero-ph{aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="in">
+    <h1>Dr. McCray, here are 16 picture explainers for your new site</h1>
+    <p>One for every service and pain page. Each shows patients, in a single picture, what it is, how it works and what to expect, in your colours and fonts. Nothing goes live until you say yes.</p>
+    <ul class="how">
+      <li><b>1. Look</b>Scroll through. Each explainer looks just like it would on your site.</li>
+      <li><b>2. Tap</b>Under each one, tap "Yes, OK" or "Change it", and fill in a few blanks.</li>
+      <li><b>3. Send</b>At the bottom, tap "Copy my answers" and text them to Jimmy.</li>
+    </ul>
+    <ol class="toc" aria-label="Jump to an explainer">
+<li><a href="#first"><span>1</span>Your first visit</a></li>
+<li><a href="#adjust"><span>2</span>Adjustments</a></li>
+<li><a href="#back"><span>3</span>Back and neck pain</a></li>
+<li><a href="#elbow"><span>4</span>Elbow pain</a></li>
+<li><a href="#knee"><span>5</span>Knee pain</a></li>
+<li><a href="#decompression"><span>6</span>Spinal decompression</a></li>
+<li><a href="#hyperbaric"><span>7</span>Hyperbaric chamber</a></li>
+<li><a href="#needling"><span>8</span>Dry needling</a></li>
+<li><a href="#cupping"><span>9</span>Cupping</a></li>
+<li><a href="#myo"><span>10</span>Myofascial release</a></li>
+<li><a href="#heit"><span>11</span>HEIT</a></li>
+<li><a href="#taping"><span>12</span>Kinesio taping</a></li>
+<li><a href="#stretching"><span>13</span>Stretching</a></li>
+<li><a href="#allcore"><span>14</span>AllCore 360</a></li>
+<li><a href="#rehab"><span>15</span>Exercise rehab</a></li>
+<li><a href="#orthotics"><span>16</span>Custom orthotics</a></li>
+    </ol>
+  </div>
+</header>
+
+<div class="pill"><a href="#send"><span id="pc">0 of 32 answered</span><i><b id="pb"></b></i></a></div>
+
+<main>
+<div class="r2"><section class="band" id="first">
+  <div class="wrap">
+    <div class="kicker">Your first visit</div>
+    <h2>Five steps. No surprises.</h2>
+    <p class="lede" style="max-width:68ch">“At your first visit, I’ll listen to you, examine you, and tell you what I find before we do anything.” <strong>Dr. Marcus McCray, D.C.</strong></p>
+    <ol class="journey">
+      <li><div class="ph"><img src="photos/doc-debbie-desk-800.jpg" alt="Dr. McCray and a team member at the front desk" loading="lazy"></div><div class="tx"><b>Book, fill forms</b><span>Online or by phone. Forms come to your phone and take 5 to 15 minutes.</span><em class="tag2">No referral needed</em></div></li>
+      <li><div class="ph"><img src="photos/doc-hero-960.jpg" alt="Dr. McCray smiling in the office" loading="lazy" style="object-position:50% 20%"></div><div class="tx"><b>Your story</b><span>He listens first. Bring old X-rays or MRI reports if you have them.</span></div></li>
+      <li><div class="ph"><img src="photos/doc-exam-800.jpg" alt="Dr. McCray examining a patient's leg on the table" loading="lazy" style="object-position:50% 30%"></div><div class="tx"><b>A real exam</b><span>Hands-on, so he can see what's actually going on.</span></div></li>
+      <li><div class="ph"><img src="photos/room-xray-720.jpg" alt="The X-ray room in the office" loading="lazy"></div><div class="tx"><b>X-rays if needed</b><span>Only with a reason, taken right here in the office.</span><em class="tag2">$90 per region</em></div></li>
+      <li><div class="ph"><img src="photos/doc-adjust-800.jpg" alt="Dr. McCray adjusting a patient on the table" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><b>A straight answer</b><span>He tells you what he found. If he can help, care usually starts that day. If not, he points you to the right place.</span></div></li>
+    </ol>
+    <div class="two">
+      <div class="receipt">
+        <h3>Your first visit, as a receipt</h3>
+        <div class="r"><span>New-patient exam</span><span>$150</span></div>
+        <div class="r"><span>Adjustment, if appropriate</span><span>$75</span></div>
+        <div class="r tot"><span>Typical first visit</span><span>$225</span></div>
+        <div class="r opt"><span>X-rays, only if needed</span><span>$90 / region</span></div>
+        <div class="r opt" style="border-bottom:0"><span>Added therapy, only if recommended</span><span>$65 each</span></div>
+        <p class="fine" style="margin-bottom:0">Card, cash, check, HSA or FSA. Cigna in-network. No Medicare or Medicaid.</p>
+      </div>
+      <div class="card">
+        <h3>What you won't get</h3>
+        <ul class="wont">
+          <li><i></i><span>A big prepaid care plan</span></li>
+          <li><i></i><span>Treatment before the exam</span></li>
+          <li><i></i><span>X-rays without a reason</span></li>
+          <li><i></i><span>A sales pitch if you'd be better off somewhere else</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">On the booking page, scroll down and tap “Book as Guest.”</span>
+    </div>
+    
+  <div class="ask" data-title="Your first visit"><h3><span>1</span> Your first visit: your call</h3><ol><li class="q" data-k="first-1" data-t="y"><p>OK to use these five office photos on the site (including you, and the front-desk photo with your team member)?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="first-2" data-t="t"><p>About how long does a first visit take, check-in to checkout?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="first-3" data-t="y"><p>"A sales pitch if you'd be better off somewhere else" is our way of saying you refer people out. OK?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r4"><section class="band alt" id="adjust">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>One stuck joint makes the others work harder</h2>
+        <p class="lede">When one joint in your spine stops moving well, the ones next to it pick up the slack, and they get sore too. <strong>An adjustment is a quick, precise move that gets the stuck joint moving again</strong>, so the load spreads back out. In Dr. McCray's words: make sure your spine can function, so your body can function.</p>
+      </div>
+      <div class="art" role="img" aria-label="Two side views of a spine. Left: one joint is stuck, marked with a lock, and the joints above and below show big strained motion arcs in orange. Right: after the adjustment every joint shows a small, even navy motion arc.">
+        <svg viewBox="0 0 680 420" aria-hidden="true">
+          <defs><g id="v"><path d="M30 -12 L70 2 Q74 6 70 9 L30 14Z" fill="#E9EEF7" stroke="#06205C" stroke-width="3" stroke-linejoin="round"/><rect x="-40" y="-17" width="74" height="34" rx="12" fill="#E9EEF7" stroke="#06205C" stroke-width="3"/></g></defs>
+          <rect x="20" y="20" width="300" height="350" rx="16" fill="#FFF3E2"/>
+          <rect x="360" y="20" width="300" height="350" rx="16" fill="#EEF3FB"/>
+          <g id="spineL"></g><g id="spineR"></g>
+          <text class="svgt" x="170" y="406" text-anchor="middle" font-size="30">ONE JOINT STUCK</text>
+          <text class="svgt" x="510" y="406" text-anchor="middle" font-size="30">ALL MOVING</text>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>What's that popping sound?</h3>
+        <dl class="mf">
+          <dt class="m">Myth</dt><dd>Bones are cracking or being put back in place.</dd>
+          <dt class="f">Fact</dt><dd>It's usually a small gas bubble in the joint fluid, like opening a soda. No sound doesn't mean it didn't work.</dd>
+          <dt class="m">Myth</dt><dd>Once you start, you have to go forever.</dd>
+          <dt class="f">Fact</dt><dd>No big prepaid plans here. The plan comes from what the exam shows.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Not just your spine</h3>
+        <p style="font-size:15px">Dr. McCray is a <strong>Certified Chiropractic Extremity Practitioner</strong>, so he also checks and adjusts joints like the elbow and knee.</p>
+        <table class="vs">
+          <tbody>
+            <tr><td>Adjustment</td><td>$75</td></tr>
+            <tr><td>First visit</td><td>$225 typical (exam $150 + adjustment $75)</td></tr>
+            <tr><td>Monthly plans</td><td>$106 for 2 a month · $212 for 4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Exam first, then an adjustment if the exam says it's safe.</span>
+    </div>
+  <div class="ask" data-title="Adjustments"><h3><span>2</span> Adjustments: your call</h3><ol><li class="q" data-k="adjust-1" data-t="y"><p>OK with "one stuck joint makes the others work harder" as the simple idea?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="adjust-2" data-t="y"><p>OK with the popping-sound myth and fact?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r4"><section class="band" id="back">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">Where does it hurt?</div>
+        <h2>Back and neck pain, mapped</h2>
+        <p class="lede">Find your spot. Each one is a different story, and <strong>the exam tells Dr. McCray which one is yours</strong> before he does anything.</p>
+        <ul class="zones" style="margin-top:16px">
+          <li><i>1</i><div><b>Neck</b><span>Stiff, sore, hard to turn your head, headaches from the neck.</span></div></li>
+          <li><i>2</i><div><b>Between the shoulders</b><span>Desk and phone posture, tight upper back.</span></div></li>
+          <li><i>3</i><div><b>Low back</b><span>Sore after lifting, sitting or sleeping wrong.</span></div></li>
+          <li><i>4</i><div><b>Down the leg</b><span>Pain, tingling or numbness traveling from the back.</span></div></li>
+        </ul>
+      </div>
+      <div class="art" role="img" aria-label="A body seen from behind with four numbered orange spots: 1 neck, 2 between the shoulder blades, 3 low back, 4 a line running down the back of one leg.">
+        <svg viewBox="0 0 520 600" aria-hidden="true">
+          <g fill="#E9EEF7" stroke="#06205C" stroke-width="3" stroke-linejoin="round">
+            <circle cx="260" cy="70" r="40"/>
+            <path d="M236 106 h48 v18 l70 18 q22 6 26 30 l26 170 q2 12 -10 12 h-14 l-26 -150 v120 l6 40 h-204 l6 -40 v-120 l-26 150 h-14 q-12 0 -10 -12 l26 -170 q4 -24 26 -30 l70 -18z"/>
+            <path d="M180 364 h160 l-6 220 h-56 l-18 -170 l-18 170 h-56z"/>
+          </g>
+          <path d="M260 120 V360" stroke="#06205C" stroke-width="3" stroke-dasharray="4 8" opacity=".5"/>
+          <path d="M228 400 C 222 450, 220 500, 214 570" stroke="#EF8903" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 14"/>
+          <g fill="#EF8903" fill-opacity=".28" stroke="#EF8903" stroke-width="4">
+            <ellipse cx="260" cy="128" rx="34" ry="20"/>
+            <ellipse cx="260" cy="190" rx="54" ry="30"/>
+            <ellipse cx="260" cy="320" rx="60" ry="30"/>
+          </g>
+          <g class="svgt" font-size="30" text-anchor="middle" fill="#06205C">
+            <circle cx="330" cy="128" r="18" fill="#EF8903" stroke="none"/><text x="330" y="139">1</text>
+            <circle cx="350" cy="196" r="18" fill="#EF8903" stroke="none"/><text x="350" y="207">2</text>
+            <circle cx="350" cy="320" r="18" fill="#EF8903" stroke="none"/><text x="350" y="331">3</text>
+            <circle cx="180" cy="500" r="18" fill="#EF8903" stroke="none"/><text x="180" y="511">4</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>What Dr. McCray may use</h3>
+        <table class="vs">
+          <tbody>
+            <tr><td>Spine</td><td>Adjustments, if the exam says it's safe</td></tr>
+            <tr><td>Disc problems</td><td>Vertical spinal decompression, for some neck and low-back disc problems</td></tr>
+            <tr><td>Muscles</td><td>Myofascial release, dry needling, cupping, HEIT</td></tr>
+            <tr><td>Keeping it away</td><td>Exercise rehab and AllCore core work</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn">
+        <h3>Go to urgent care or the ER if</h3>
+        <ul>
+          <li>You lose control of your bladder or bowels, or go numb around the groin</li>
+          <li>Leg weakness is getting worse fast</li>
+          <li>The pain started after a hard fall, crash or other big injury</li>
+          <li>Back pain comes with a fever you can't explain</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Typical first visit <strong>$225</strong>. X-rays only if needed, <strong>$90</strong> per region.</span>
+    </div>
+  <div class="ask" data-title="Back and neck pain"><h3><span>3</span> Back and neck pain: your call</h3><ol><li class="q" data-k="back-1" data-t="y"><p>OK with the four back and neck spots, and what you may use for each?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="back-2" data-t="y"><p>OK with the urgent-care list? (It's new. The site doesn't have a back and neck page yet.)</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r4"><section class="band alt" id="elbow">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">Where does it hurt?</div>
+        <h2>Point to your elbow pain</h2>
+        <p class="lede">Elbow pain when you grip, lift, throw or type? <strong>Where it hurts is a big clue.</strong> Dr. McCray, a Certified Chiropractic Extremity Practitioner, examines the joint before recommending care.</p>
+      </div>
+      <div class="art" role="img" aria-label="An arm seen from the front, palm forward, with the elbow in the middle. Four labelled spots: the outside (thumb side), often sore with gripping and typing; the inside (pinky side), often sore with gripping and throwing; the front crease; and the bony back tip, shown dashed because it's behind.">
+        <svg viewBox="0 0 680 440" aria-hidden="true">
+          <path d="M330 30 L320 220 L350 400" stroke="#E9EEF7" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M297 30 L288 220 L318 404 M363 30 L352 220 L382 396" stroke="#06205C" stroke-width="3" fill="none"/>
+          <ellipse cx="352" cy="410" rx="40" ry="26" fill="#E9EEF7" stroke="#06205C" stroke-width="3"/>
+          <ellipse cx="330" cy="30" rx="56" ry="18" fill="#DCE6F7" stroke="#06205C" stroke-width="3"/>
+          <g fill="#EF8903" fill-opacity=".3" stroke="#EF8903" stroke-width="4">
+            <circle cx="320" cy="216" r="16"/><circle cx="290" cy="226" r="16"/><circle cx="352" cy="226" r="16"/>
+          </g>
+          <circle cx="320" cy="252" r="12" fill="none" stroke="#EF8903" stroke-width="4" stroke-dasharray="4 4"/>
+          <g stroke="#B8C3D9" stroke-width="2.5"><path d="M368 226 L432 226"/><path d="M274 226 L236 226"/><path d="M320 200 L420 140"/><path d="M308 258 L236 334"/></g>
+          <g class="svgt" font-size="30"><text x="438" y="222">OUTSIDE</text><text x="438" y="246" font-size="19" class="svgs">thumb side</text><text x="30" y="222">INSIDE</text><text x="30" y="246" font-size="19" class="svgs">pinky side</text><text x="426" y="134">FRONT CREASE</text><text x="30" y="340">BACK TIP</text></g>
+          <g class="svgs" font-size="19"><text x="438" y="268">Gripping, typing,</text><text x="438" y="290">racket sports</text><text x="30" y="268">Gripping, throwing,</text><text x="30" y="290">golf</text><text x="426" y="156">Lifting, carrying</text><text x="30" y="362">Leaning on it</text></g>
+        </svg>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Rule out a break or tear</b><span>He assesses the joint first. X-rays right here if needed, and a referral if it needs a specialist.</span></li>
+      <li><b>Check alignment</b><span>How the elbow and the joints around it line up and move, with an adjustment if needed.</span></li>
+      <li><b>Soft tissue work</b><span>The muscles around it, using what fits: trigger point, dry needling, scraping, HEIT, taping or cupping.</span></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Typical first visit <strong>$225</strong>. Added therapy, if recommended, <strong>$65</strong> each.</span>
+    </div>
+  <div class="ask" data-title="Elbow pain"><h3><span>4</span> Elbow pain: your call</h3><ol><li class="q" data-k="elbow-1" data-t="y"><p>OK with the four elbow spots and their everyday causes?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r4"><section class="band" id="knee">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">Where does it hurt?</div>
+        <h2>Your knee is stuck between your hip and your foot</h2>
+        <p class="lede">Knee pain on stairs, during a run or getting out of the car? The knee often takes the blame for a problem above or below it. <strong>That's why Dr. McCray checks how the knee and hip move</strong>, not just the spot that hurts.</p>
+      </div>
+      <div class="art" role="img" aria-label="A leg from the front, with the hip, knee and foot marked. Arrows show the hip and the foot both pushing on the knee in the middle. Four spots on the knee are labelled: front, inside, outside and back.">
+        <svg viewBox="0 0 680 440" aria-hidden="true">
+          <defs><marker id="ka" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#06205C"/></marker></defs>
+          <path d="M300 40 L320 220 L310 390" stroke="#E9EEF7" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M265 40 L284 220 L276 390 M335 40 L356 220 L346 390" stroke="#06205C" stroke-width="3" fill="none"/>
+          <path d="M276 392 Q280 420 330 420 Q372 420 372 404 L346 392Z" fill="#E9EEF7" stroke="#06205C" stroke-width="3"/>
+          <ellipse cx="300" cy="40" rx="62" ry="22" fill="#DCE6F7" stroke="#06205C" stroke-width="3"/>
+          <g fill="#EF8903" fill-opacity=".3" stroke="#EF8903" stroke-width="4">
+            <circle cx="320" cy="214" r="22"/><circle cx="286" cy="232" r="14"/><circle cx="354" cy="232" r="14"/>
+          </g>
+          <circle cx="320" cy="264" r="12" fill="none" stroke="#EF8903" stroke-width="4" stroke-dasharray="4 4"/>
+          <g stroke="#06205C" stroke-width="4" marker-end="url(#ka)"><line x1="420" y1="50" x2="380" y2="170"/><line x1="430" y1="400" x2="384" y2="276"/></g>
+          <g class="svgt" font-size="30"><text x="430" y="54">HIP</text><text x="440" y="410">FOOT</text></g>
+          <g class="svgs" font-size="19"><text x="430" y="76">How it moves and holds</text><text x="440" y="432">How the arch lands</text></g>
+          <g stroke="#B8C3D9" stroke-width="2.5"><path d="M298 210 L236 180"/><path d="M272 236 L236 250"/><path d="M368 236 L420 236"/><path d="M308 268 L236 320"/></g>
+          <g class="svgt" font-size="30"><text x="30" y="186">FRONT</text><text x="30" y="256">INSIDE</text><text x="426" y="244">OUTSIDE</text><text x="30" y="326">BACK</text></g>
+          <g class="svgs" font-size="19"><text x="30" y="204">Stairs, squats</text><text x="30" y="274">Twists, sports</text><text x="426" y="262">Running</text><text x="30" y="344">Bending all the way</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>How Dr. McCray treats knees</h3>
+        <table class="vs">
+          <tbody>
+            <tr><td>First</td><td>Rule out a break or tear. X-rays here if needed.</td></tr>
+            <tr><td>Then</td><td>Check how the knee and hip line up and move, and adjust if needed.</td></tr>
+            <tr><td>Then</td><td>Soft tissue work around it, plus rehab so it holds up.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn">
+        <h3>Go to urgent care or the ER if</h3>
+        <ul>
+          <li>You can't put weight on the leg after an injury</li>
+          <li>The knee swelled up fast, locks, or gives way</li>
+          <li>It's hot, red and swollen, especially with a fever, or your calf is swollen and painful</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Typical first visit <strong>$225</strong>. Added therapy, if recommended, <strong>$65</strong> each.</span>
+    </div>
+    
+  <div class="ask" data-title="Knee pain"><h3><span>5</span> Knee pain: your call</h3><ol><li class="q" data-k="knee-1" data-t="y"><p>OK with the four knee spots and the hip-and-foot picture?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r1"><section class="band alt" id="decompression">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>Gravity does the gentle stretching</h2>
+        <p class="lede">On the Protec unit you are held up at the chest and arms while your lower body hangs. <strong>Your own weight gently lengthens your spine</strong>, opening a little more room between the bones so there is less squeeze on the disc and the nerve beside it.</p>
+        <div class="key"><span><i style="background:var(--orange)"></i>Squeezed disc</span><span><i style="background:#DCE6F7;border:2px solid var(--navy)"></i>Disc with room</span><span><i style="background:#F2C14E"></i>Nerve</span></div>
+      </div>
+      <div class="art" role="img" aria-label="Left: a person supported at the chest in a vertical decompression unit, legs hanging. Middle: before, two spine bones squeeze the disc so it bulges against a nerve. Right: during decompression, the bones move apart and the disc sits back with space around the nerve.">
+        <svg viewBox="0 0 680 400" aria-hidden="true">
+          <defs>
+            <marker id="ah-o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B35F00"/></marker>
+            <marker id="ah-n" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#06205C"/></marker>
+            <g id="bone"><rect width="120" height="70" rx="18" fill="#E9EEF7" stroke="#06205C" stroke-width="3"/><path d="M14 14h92" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></g>
+          </defs>
+          <!-- machine -->
+          <rect x="26" y="34" width="190" height="340" rx="18" fill="#F4F6FA"/>
+          <rect x="44" y="52" width="10" height="312" rx="4" fill="#06205C"/>
+          <rect x="188" y="52" width="10" height="312" rx="4" fill="#06205C"/>
+          <rect x="44" y="52" width="154" height="10" rx="4" fill="#06205C"/>
+          <circle cx="121" cy="100" r="21" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <path d="M84 142 Q70 132 58 140 M158 142 Q172 132 184 140" stroke="#06205C" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <rect x="99" y="126" width="44" height="98" rx="20" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <rect x="56" y="134" width="130" height="20" rx="10" fill="#EF8903"/>
+          <rect x="102" y="216" width="17" height="112" rx="8" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <rect x="124" y="216" width="17" height="112" rx="8" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <line x1="70" y1="236" x2="70" y2="312" stroke="#B35F00" stroke-width="5" marker-end="url(#ah-o)"/>
+          <line x1="34" y1="366" x2="208" y2="366" stroke="#B8C3D9" stroke-width="3" stroke-dasharray="6 6"/>
+          <!-- before -->
+          <line x1="350" y1="40" x2="350" y2="78" stroke="#B35F00" stroke-width="5" marker-end="url(#ah-o)"/>
+          <use href="#bone" x="290" y="90"/>
+          <rect x="298" y="164" width="104" height="26" rx="13" fill="#EF8903"/>
+          <ellipse cx="408" cy="177" rx="20" ry="12" fill="#EF8903"/>
+          <use href="#bone" x="290" y="194"/>
+          <line x1="350" y1="318" x2="350" y2="280" stroke="#B35F00" stroke-width="5" marker-end="url(#ah-o)"/>
+          <path d="M452 46 C 434 120, 426 160, 430 177 S 444 250, 452 320" stroke="#F2C14E" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <g class="pulse"><path d="M432 158l14-10M436 177h18M432 196l14 10" stroke="#B35F00" stroke-width="4" stroke-linecap="round"/></g>
+          <!-- during -->
+          <line x1="570" y1="62" x2="570" y2="26" stroke="#06205C" stroke-width="5" marker-end="url(#ah-n)"/>
+          <use href="#bone" x="510" y="70"/>
+          <rect x="520" y="152" width="100" height="36" rx="18" fill="#DCE6F7" stroke="#06205C" stroke-width="3"/>
+          <use href="#bone" x="510" y="200"/>
+          <line x1="570" y1="282" x2="570" y2="318" stroke="#06205C" stroke-width="5" marker-end="url(#ah-n)"/>
+          <path d="M664 46 C 660 120, 656 160, 656 177 S 660 250, 664 320" stroke="#F2C14E" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <text class="svgt" x="350" y="362" text-anchor="middle" font-size="34">BEFORE</text>
+          <text class="svgt" x="570" y="362" text-anchor="middle" font-size="34">DURING</text>
+          <text class="svgs" x="350" y="390" text-anchor="middle" font-size="21">Disc pushed out</text>
+          <text class="svgs" x="570" y="390" text-anchor="middle" font-size="21">Room to settle</text>
+        </svg>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Exam first</b><span>Dr. McCray checks whether your neck or low-back problem is one decompression fits.</span></li>
+      <li><b>Step in, get supported</b><span>Pads hold you at the chest and arms. Your feet come off the floor.</span></li>
+      <li><b>Hang and relax</b><span>Gravity and your own weight do the stretching. No yanking, no straps pulling.</span></li>
+      <li><b>Repeat as planned</b><span>Short sessions over several visits, alongside your adjustments and rehab.</span></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price"><strong>$75</strong> a session, after your first visit (typically <strong>$225</strong>).</span>
+    </div>
+  <div class="ask" data-title="Spinal decompression"><h3><span>6</span> Spinal decompression: your call</h3><ol><li class="q" data-k="decompression-1" data-t="y"><p>On your Protec unit, are patients held at the chest and arms with their feet off the floor, as drawn?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="decompression-2" data-t="t"><p>How long is a decompression session?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="decompression-3" data-t="y"><p>OK with "less squeeze on the disc and the nerve beside it"?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r1"><section class="band" id="hyperbaric">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">What happens in the chamber</div>
+        <h2>More oxygen, carried a new way</h2>
+        <p class="lede">You lie down in our soft-sided chamber and it fills with air to a gentle pressure. <strong>Under pressure, more oxygen dissolves into the liquid part of your blood</strong>, not just the red cells. Patients use it as an add-on for recovery.</p>
+        <div class="key"><span><i style="background:var(--blood)"></i>Red blood cells</span><span><i style="background:var(--navy);border-radius:50%"></i>Oxygen in the blood's liquid</span></div>
+      </div>
+      <div class="art" role="img" aria-label="A soft-sided hyperbaric chamber with a person lying inside and a pressure gauge. Two zoomed circles of a blood vessel: in normal air, a few oxygen dots between the red cells; in the chamber, many more oxygen dots.">
+        <svg viewBox="0 0 680 380" aria-hidden="true">
+          <defs>
+            <clipPath id="c1"><circle cx="590" cy="112" r="68"/></clipPath>
+            <clipPath id="c2"><circle cx="590" cy="290" r="68"/></clipPath>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F6FC"/><stop offset="1" stop-color="#D7E0F0"/></linearGradient>
+            <g id="cell"><ellipse rx="15" ry="9" fill="#C8453C"/><ellipse rx="7" ry="3.5" fill="#A8362F"/></g>
+          </defs>
+          <ellipse cx="236" cy="300" rx="210" ry="14" fill="#06205C" opacity=".08"/>
+          <rect x="30" y="118" width="410" height="168" rx="84" fill="url(#glass)" stroke="#06205C" stroke-width="3"/>
+          <g stroke="#B8C3D9" stroke-width="3"><line x1="118" y1="122" x2="118" y2="282"/><line x1="196" y1="120" x2="196" y2="284"/><line x1="274" y1="120" x2="274" y2="284"/><line x1="352" y1="122" x2="352" y2="282"/></g>
+          <path d="M70 132 H400" stroke="#06205C" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>
+          <rect x="70" y="232" width="330" height="18" rx="9" fill="#C9D3E6"/>
+          <circle cx="100" cy="212" r="19" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <rect x="122" y="200" width="238" height="30" rx="15" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <rect x="356" y="186" width="16" height="30" rx="7" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <path d="M150 204 Q190 190 230 204" stroke="#06205C" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="472" cy="88" r="34" fill="#fff" stroke="#06205C" stroke-width="3"/>
+          <path d="M448 100 A26 26 0 0 1 496 100" stroke="#E3E7F0" stroke-width="6" fill="none"/>
+          <path d="M448 100 A26 26 0 0 1 462 70" stroke="#EF8903" stroke-width="6" fill="none"/>
+          <line x1="472" y1="92" x2="458" y2="74" stroke="#06205C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M440 200 C 470 200, 470 140, 472 122" stroke="#06205C" stroke-width="3" fill="none"/>
+          <path d="M440 200 L522 120 M440 200 L522 290" stroke="#06205C" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>
+          <g clip-path="url(#c1)"><rect x="510" y="30" width="170" height="170" fill="#F6E3E1"/><rect x="510" y="70" width="170" height="84" fill="#F3CFCB"/></g>
+          <g clip-path="url(#c2)"><rect x="510" y="210" width="170" height="170" fill="#F6E3E1"/><rect x="510" y="248" width="170" height="84" fill="#F3CFCB"/></g>
+          <g id="cells1"></g><g id="cells2"></g>
+          <circle cx="590" cy="112" r="68" fill="none" stroke="#06205C" stroke-width="3"/>
+          <circle cx="590" cy="290" r="68" fill="none" stroke="#06205C" stroke-width="3"/>
+          <text class="svgt" x="590" y="30" text-anchor="middle" font-size="27">NORMAL AIR</text>
+          <text class="svgt" x="588" y="208" text-anchor="middle" font-size="23">IN THE CHAMBER</text>
+          <text class="svgt" x="236" y="342" text-anchor="middle" font-size="27">SOFT-SIDED CHAMBER</text>
+        </svg>
+      </div>
+    </div>
+    <ul class="ride" aria-label="A chamber session, start to finish">
+      <li><b>Settle in</b><span>Lie back and get comfortable. Bring a book or music.</span></li>
+      <li><b>Sealed</b><span>Dr. McCray seals the chamber before you start.</span></li>
+      <li><b>Pressure rises</b><span>Slowly. Your ears may pop, like a plane landing.</span></li>
+      <li><b>Relax</b><span>Read, nap or just breathe. It's quiet in there.</span></li>
+      <li><b>Pressure eases</b><span>Slowly back to normal before the chamber opens.</span></li>
+      <li><b>Back to your day</b><span>No downtime. Drive home, go to work.</span></li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price"><strong>$125</strong> a session, as an add-on to your care.</span>
+    </div>
+  <div class="ask" data-title="Hyperbaric chamber"><h3><span>7</span> Hyperbaric chamber: your call</h3><ol><li class="q" data-k="hyperbaric-1" data-t="y"><p>OK with "more oxygen dissolves into the liquid part of your blood"?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="hyperbaric-2" data-t="t"><p>Which chamber model do you have, and how long is a session?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="hyperbaric-3" data-t="y"><p>Can patients keep their clothes on and bring a book or music?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r1"><section class="band alt" id="needling">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Find the knot. Reach it. Let it go.</h2>
+    <p class="lede" style="max-width:68ch">A tight knot in a muscle can stay clenched for weeks. Dr. McCray finds it by touch, then places a very thin needle right into it. <strong>The muscle often gives a quick twitch, then lets go.</strong> He does every treatment himself.</p>
+    <div class="trio">
+      <div class="panel"><svg viewBox="0 0 240 190" id="p1" role="img" aria-label="Muscle fibres bunched into a tight orange knot"></svg><div><b>1. The knot</b><span>A small band of muscle stays tight. It can ache there or send pain somewhere else.</span></div></div>
+      <div class="panel"><svg viewBox="0 0 240 190" id="p2" role="img" aria-label="A thin needle reaching the knot, with small twitch lines"></svg><div><b>2. The needle</b><span>A thin, solid needle goes into the knot. You may feel a quick twitch or a dull ache.</span></div></div>
+      <div class="panel"><svg viewBox="0 0 240 190" id="p3" role="img" aria-label="Muscle fibres lying smooth and even, the knot gone"></svg><div><b>3. The release</b><span>The band relaxes. Some soreness for a day or so, like after a workout.</span></div></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>How thin is the needle?</h3>
+        <div class="thin">
+          <div class="row"><i class="dot" style="width:15px;height:15px;background:var(--navy)"></i><span><b>Dry needle</b>, solid, nothing injected</span><em>about 0.25 mm</em></div>
+          <div class="row"><i class="dot" style="width:30px;height:30px;border:6px solid #9AA6BF"></i><span>Flu-shot needle, hollow</span><em>about 0.5 mm</em></div>
+          <div class="row"><i class="dot" style="width:48px;height:48px;border:9px solid #9AA6BF"></i><span>Blood-draw needle, hollow</span><em>about 0.8 mm</em></div>
+        </div>
+        <p class="fine">Circles drawn to the same scale.</p>
+      </div>
+      <div class="card">
+        <h3>Is it acupuncture?</h3>
+        <div class="scroll"><table class="vs">
+          <thead><tr><th></th><th>Dry needling</th><th>Acupuncture</th></tr></thead>
+          <tbody>
+            <tr><td>Needle</td><td>Thin and solid</td><td>Thin and solid</td></tr>
+            <tr><td>Aims at</td><td>Tight knots Doc can feel in the muscle</td><td>Traditional points along the body</td></tr>
+            <tr><td>Comes from</td><td>Modern muscle and nerve anatomy</td><td>Traditional Chinese medicine</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price"><strong>$60</strong> for the whole appointment, adjustment included.</span>
+    </div>
+    
+  <div class="ask" data-title="Dry needling"><h3><span>8</span> Dry needling: your call</h3><ol><li class="q" data-k="needling-1" data-t="t"><p>What needle size do you usually use? We wrote "about 0.25 mm".</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="needling-2" data-t="y"><p>OK with the dry needling vs acupuncture table?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r2"><section class="band" id="cupping">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>Massage pushes. Cupping lifts.</h2>
+        <p class="lede">Most hands-on work presses down into a tight area. A cup does the opposite. <strong>Gentle suction lifts the skin and the layers under it</strong>, giving stuck, tight tissue room to move. Dr. McCray does every session himself.</p>
+      </div>
+      <div class="art" role="img" aria-label="Two cross-sections of skin, fat, fascia and muscle. Left: a hand presses down and the layers squash together. Right: a clear cup with suction lifts the layers up into a dome, with space opening between them.">
+        <svg viewBox="0 0 680 380" aria-hidden="true">
+          <defs>
+            <marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#06205C"/></marker>
+            <marker id="dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B35F00"/></marker>
+            <clipPath id="cl"><rect x="20" y="40" width="300" height="290" rx="16"/></clipPath>
+            <clipPath id="cr"><rect x="360" y="40" width="300" height="290" rx="16"/></clipPath>
+          </defs>
+          <!-- LEFT: press -->
+          <g clip-path="url(#cl)">
+            <rect x="20" y="40" width="300" height="290" fill="#F4F6FA"/>
+            <path d="M20 190 Q170 214 320 190 V330 H20Z" fill="#B8505A"/>
+            <path d="M20 182 Q170 206 320 182 V196 Q170 220 20 196Z" fill="#F4F6FA" opacity=".9"/>
+            <path d="M20 168 Q170 196 320 168 V184 Q170 210 20 184Z" fill="#F7D99A"/>
+            <path d="M20 152 Q170 184 320 152 V170 Q170 198 20 170Z" fill="#F0C2A8"/>
+            <g stroke="#8F3A44" stroke-width="2.5" opacity=".6" fill="none"><path d="M30 240 Q170 262 310 240"/><path d="M30 270 Q170 292 310 270"/><path d="M30 300 Q170 320 310 300"/></g>
+            <path d="M120 72 h100 q14 0 14 14 v26 q0 20 -20 30 l-22 10 h-44 l-22 -10 q-20 -10 -20 -30 v-26 q0-14 14-14z" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+            <line x1="170" y1="52" x2="170" y2="66" stroke="#B35F00" stroke-width="5" marker-end="url(#dn)"/>
+          </g>
+          <!-- RIGHT: lift -->
+          <g clip-path="url(#cr)">
+            <rect x="360" y="40" width="300" height="290" fill="#F4F6FA"/>
+            <path d="M360 200 Q430 200 450 190 Q510 120 570 190 Q590 200 660 200 V330 H360Z" fill="#B8505A"/>
+            <path d="M360 184 Q430 184 448 172 Q510 92 572 172 Q590 184 660 184 V200 Q590 200 570 190 Q510 120 450 190 Q430 200 360 200Z" fill="#F4F6FA" opacity=".9"/>
+            <path d="M360 168 Q430 168 446 156 Q510 70 574 156 Q590 168 660 168 V184 Q590 184 572 172 Q510 92 448 172 Q430 184 360 184Z" fill="#F7D99A"/>
+            <path d="M360 152 Q430 152 444 140 Q510 50 576 140 Q590 152 660 152 V168 Q590 168 574 156 Q510 70 446 156 Q430 168 360 168Z" fill="#F0C2A8"/>
+            <g stroke="#8F3A44" stroke-width="2.5" opacity=".6" fill="none"><path d="M370 240 H650"/><path d="M370 270 H650"/><path d="M370 300 H650"/></g>
+            <path d="M432 156 V92 Q432 52 510 52 Q588 52 588 92 V156" fill="#E8F0FF" fill-opacity=".45" stroke="#06205C" stroke-width="4"/>
+            <rect x="494" y="40" width="32" height="16" rx="5" fill="#06205C"/>
+            <g stroke="#06205C" stroke-width="3.5" marker-end="url(#up)"><line x1="470" y1="150" x2="476" y2="120"/><line x1="510" y1="136" x2="510" y2="104"/><line x1="550" y1="150" x2="544" y2="120"/></g>
+          </g>
+          <rect x="20" y="40" width="300" height="290" rx="16" fill="none" stroke="#E3E7F0" stroke-width="2"/>
+          <rect x="360" y="40" width="300" height="290" rx="16" fill="none" stroke="#E3E7F0" stroke-width="2"/>
+          <g class="svgs" font-size="19"><text x="34" y="146">Skin</text><text x="34" y="184" fill="#7A5A10">Fat</text><text x="34" y="230" fill="#fff">Muscle</text></g>
+          <text class="svgt" x="170" y="366" text-anchor="middle" font-size="30">PRESS DOWN</text>
+          <text class="svgt" x="510" y="366" text-anchor="middle" font-size="30">LIFT UP</text>
+        </svg>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Exam first</b><span>Dr. McCray checks the area and rules out a break or tear before any soft tissue work.</span></li>
+      <li><b>Cups go on</b><span>He places the cups on the tight spot. The suction feels like a strong, steady pull.</span></li>
+      <li><b>Tissue lets go</b><span>Lifting gives tight layers room to move, often paired with his other hands-on work.</span></li>
+      <li><b>Round marks, sometimes</b><span>Circles can show where the cups sat. They don't usually hurt and fade on their own.</span></li>
+    </ol>
+    <div class="two">
+      <div class="card">
+        <h3>About those round marks</h3>
+        <div class="swatches">
+          <div><i style="background:#F3B6B0"></i>Light pink</div>
+          <div><i style="background:#E0646A"></i>Red</div>
+          <div><i style="background:#8E3B66"></i>Dark purple</div>
+          <div><i style="background:#F6E1C8"></i>Fading</div>
+        </div>
+        <p class="fine" style="margin-bottom:0">Colour varies from person to person and spot to spot. Marks usually fade within about a week or two.</p>
+      </div>
+      <div class="card">
+        <h3>Does it hurt?</h3>
+        <table class="vs">
+          <tbody>
+            <tr><td>During</td><td>A strong pull. Most people find it more odd than painful.</td></tr>
+            <tr><td>After</td><td>Can feel a little tender, like after a deep massage.</td></tr>
+            <tr><td>Time</td><td>A 30-minute session.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price"><strong>$65</strong> for 30 minutes. Monthly-plan members get 10% off.</span>
+    </div>
+  <div class="ask" data-title="Cupping"><h3><span>9</span> Cupping: your call</h3><ol><li class="q" data-k="cupping-1" data-t="t"><p>Do you leave the cups still, glide them, or both?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="cupping-2" data-t="y"><p>OK to say the marks usually fade within about a week or two?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r4"><section class="band alt" id="myo">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>Smooth out the layer around your muscles</h2>
+        <p class="lede">Every muscle is wrapped in a thin layer called fascia, a bit like a snug sleeve. After an injury or a lot of strain, <strong>that sleeve can bunch up and stick</strong>. Dr. McCray works it loose by hand and with tools, so the muscle can slide and stretch again.</p>
+      </div>
+      <div class="art" role="img" aria-label="Two close-ups of a muscle wrapped in a thin sleeve. Left: the sleeve is bunched and puckered around a tight orange spot. Right: after release, the sleeve lies smooth and the fibres underneath run straight.">
+        <svg viewBox="0 0 680 340" aria-hidden="true">
+          <rect x="20" y="20" width="300" height="270" rx="16" fill="#F4F6FA"/>
+          <rect x="360" y="20" width="300" height="270" rx="16" fill="#F4F6FA"/>
+          <rect x="44" y="80" width="252" height="150" rx="56" fill="#E7A493"/>
+          <g id="fibL"></g>
+          <path id="sleeveL" fill="none" stroke="#9AA6BF" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="170" cy="155" r="20" fill="#EF8903" opacity=".85"/>
+          <rect x="384" y="80" width="252" height="150" rx="56" fill="#E7A493"/>
+          <g id="fibR"></g>
+          <rect x="384" y="80" width="252" height="150" rx="56" fill="none" stroke="#9AA6BF" stroke-width="6"/>
+          <text class="svgt" x="170" y="326" text-anchor="middle" font-size="30">BUNCHED AND STUCK</text>
+          <text class="svgt" x="510" y="326" text-anchor="middle" font-size="30">SMOOTH, SLIDES AGAIN</text>
+          <text class="svgs" x="170" y="56" text-anchor="middle" font-size="18">Fascia sleeve</text>
+          <text class="svgs" x="510" y="56" text-anchor="middle" font-size="18">Fascia sleeve</text>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="ph"><img src="photos/doc-softtissue-800.jpg" alt="Dr. McCray doing hands-on soft tissue work on a patient's back" loading="lazy"></div>
+      <div class="card">
+        <h3>The tools he picks from</h3>
+        <table class="vs">
+          <tbody>
+            <tr><td>Trigger point work</td><td>Steady pressure on a tight spot until it lets go</td></tr>
+            <tr><td>Scraping (Graston-style)</td><td>A smooth steel tool glides over the area to find and loosen stuck spots</td></tr>
+            <tr><td>Also in the kit</td><td>Dry needling, cupping, HEIT and kinesio taping, when they fit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Soft tissue work is priced after your exam. First visit typically <strong>$225</strong>.</span>
+    </div>
+  <div class="ask" data-title="Myofascial release"><h3><span>10</span> Myofascial release: your call</h3><ol><li class="q" data-k="myo-1" data-t="y"><p>OK with the "snug sleeve" picture of fascia and the plain description of scraping?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="myo-2" data-t="y"><p>OK to use the photo of you working on someone at the table? (Only if that person has agreed to be shown.)</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r3"><section class="band" id="heit">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>A deep pulse, right through your clothes</h2>
+        <p class="lede">HEIT stands for high-energy inductive therapy. A ring-shaped applicator rests over the sore area and sends <strong>quick magnetic pulses deep into the muscle</strong>. No needles, no gels, and you stay dressed.</p>
+      </div>
+      <div class="art" role="img" aria-label="A ring-shaped applicator held over a cross-section of skin, fat, muscle and bone. Curved field lines from the ring reach down through the skin and fat into the muscle.">
+        <svg viewBox="0 0 680 400" aria-hidden="true">
+          <defs><clipPath id="hc"><rect x="20" y="150" width="640" height="220" rx="16"/></clipPath></defs>
+          <g clip-path="url(#hc)">
+            <rect x="20" y="150" width="640" height="220" fill="#B8505A"/>
+            <rect x="20" y="150" width="640" height="26" fill="#9BA7C6"/>
+            <rect x="20" y="176" width="640" height="24" fill="#F0C2A8"/>
+            <rect x="20" y="200" width="640" height="26" fill="#F7D99A"/>
+            <g stroke="#8F3A44" stroke-width="2.5" opacity=".55" fill="none"><path d="M20 240 H660"/><path d="M20 270 H660"/><path d="M20 300 H660"/></g>
+            <rect x="20" y="322" width="640" height="48" fill="#EDE6D6"/>
+          </g>
+          <rect x="20" y="150" width="640" height="220" rx="16" fill="none" stroke="#E3E7F0" stroke-width="2"/>
+          <g fill="none" stroke="#EF8903" stroke-width="4" stroke-linecap="round">
+            <path class="pulse" d="M270 140 C 250 220, 290 290, 340 300 C 390 290, 430 220, 410 140"/>
+            <path class="pulse" style="animation-delay:.3s" d="M240 140 C 200 250, 270 320, 340 326 C 410 320, 480 250, 440 140"/>
+            <path class="pulse" style="animation-delay:.6s" d="M290 140 C 285 200, 310 260, 340 268 C 370 260, 395 200, 390 140"/>
+          </g>
+          <ellipse cx="340" cy="128" rx="120" ry="26" fill="#06205C"/>
+          <ellipse cx="340" cy="124" rx="78" ry="14" fill="#0E2E78"/>
+          <rect x="420" y="40" width="26" height="90" rx="10" fill="#06205C" transform="rotate(30 433 85)"/>
+          <path d="M470 50 Q 560 40 600 70" stroke="#06205C" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g class="svgs" font-size="18"><text x="36" y="169" fill="#fff">Clothing</text><text x="36" y="194">Skin</text><text x="36" y="219" fill="#7A5A10">Fat</text><text x="36" y="262" fill="#fff">Muscle</text><text x="36" y="352">Bone</text></g>
+          <text class="svgt" x="600" y="140" text-anchor="end" font-size="26">APPLICATOR</text>
+          <text class="svgt" x="530" y="268" font-size="26" fill="#fff">PULSES</text>
+          <text class="svgt" x="530" y="292" font-size="26" fill="#fff">REACH IN</text>
+        </svg>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Exam first</b><span>Dr. McCray checks the sore area and rules out a break or tear.</span></li>
+      <li><b>Stay dressed</b><span>You sit or lie comfortably. The applicator goes right over your clothes.</span></li>
+      <li><b>Feel the tapping</b><span>Most people feel a steady tapping or the muscle gently twitching in time.</span></li>
+      <li><b>Back to your day</b><span>No needles, no marks, no downtime. Often paired with his hands-on work.</span></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Soft tissue care is priced after your exam. First visit typically <strong>$225</strong>.</span>
+    </div>
+  <div class="ask" data-title="HEIT"><h3><span>11</span> HEIT: your call</h3><ol><li class="q" data-k="heit-1" data-t="t"><p>Which HEIT machine do you have, how long is a session, and what does it cost?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="heit-2" data-t="y"><p>OK with "quick magnetic pulses deep into the muscle"?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r3"><section class="band alt" id="taping">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>Tape that moves with you</h2>
+        <p class="lede">Kinesio tape is stretchy, not stiff. Laid on with a little stretch, it <strong>gently lifts the skin as it springs back</strong>, giving support to a sore spot while you keep moving. Dr. McCray uses it alongside his other soft tissue work.</p>
+      </div>
+      <div class="art" role="img" aria-label="Two cross-sections. Left: stiff athletic tape wrapped tight presses the skin flat and holds the joint still. Right: stretchy kinesio tape with small ripples lifts the skin slightly, with tiny upward arrows and a little space opening underneath.">
+        <svg viewBox="0 0 680 360" aria-hidden="true">
+          <defs><marker id="u2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#06205C"/></marker></defs>
+          <rect x="20" y="40" width="300" height="250" rx="16" fill="#F4F6FA"/>
+          <rect x="360" y="40" width="300" height="250" rx="16" fill="#F4F6FA"/>
+          <rect x="20" y="180" width="300" height="110" fill="#B8505A"/><rect x="20" y="160" width="300" height="20" fill="#F7D99A"/><rect x="20" y="146" width="300" height="14" fill="#F0C2A8"/>
+          <rect x="60" y="130" width="220" height="16" rx="3" fill="#FFFFFF" stroke="#9AA6BF" stroke-width="2"/>
+          <g stroke="#9AA6BF" stroke-width="2"><path d="M80 130v16M110 130v16M140 130v16M170 130v16M200 130v16M230 130v16M260 130v16"/></g>
+          <g stroke="#B35F00" stroke-width="4" stroke-linecap="round"><path d="M110 108v14M170 104v18M230 108v14"/></g>
+          <path d="M360 186 H420 Q 510 150 600 186 H660 V290 H360Z" fill="#B8505A"/>
+          <path d="M360 166 H420 Q 510 126 600 166 H660 V186 H600 Q 510 150 420 186 H360Z" fill="#F7D99A"/>
+          <path d="M360 152 H420 Q 510 108 600 152 H660 V166 H600 Q 510 126 420 166 H360Z" fill="#F0C2A8"/>
+          <path d="M420 152 Q 435 140 450 146 T 480 136 T 510 130 T 540 136 T 570 146 T 600 152" fill="none" stroke="#EF8903" stroke-width="14" stroke-linecap="round"/>
+          <g stroke="#06205C" stroke-width="3.5" marker-end="url(#u2)"><line x1="465" y1="182" x2="465" y2="160"/><line x1="510" y1="172" x2="510" y2="148"/><line x1="555" y1="182" x2="555" y2="160"/></g>
+          <rect x="20" y="40" width="300" height="250" rx="16" fill="none" stroke="#E3E7F0" stroke-width="2"/>
+          <rect x="360" y="40" width="300" height="250" rx="16" fill="none" stroke="#E3E7F0" stroke-width="2"/>
+          <text class="svgs" x="170" y="80" text-anchor="middle" font-size="18">Stiff, wrapped tight</text>
+          <text class="svgs" x="510" y="80" text-anchor="middle" font-size="18">Stretchy, springs back</text>
+          <text class="svgt" x="170" y="330" text-anchor="middle" font-size="30">ATHLETIC TAPE</text>
+          <text class="svgt" x="510" y="330" text-anchor="middle" font-size="30">KINESIO TAPE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Where it often goes</h3>
+        <svg viewBox="0 0 440 300" role="img" aria-label="A simple body outline with orange tape strips on the shoulder, elbow, knee and ankle.">
+          <g fill="#E9EEF7" stroke="#06205C" stroke-width="3" stroke-linejoin="round">
+            <circle cx="150" cy="40" r="24"/>
+            <path d="M118 72 H182 Q 196 74 200 90 L 214 170 Q 216 180 206 180 L 196 180 L 186 118 V 170 H 114 V 118 L 104 180 H 94 Q 84 180 86 170 L 100 90 Q 104 74 118 72Z"/>
+            <path d="M114 170 H186 L 182 290 H 156 L 150 206 L 144 290 H 118Z"/>
+          </g>
+          <g fill="#EF8903"><rect x="174" y="78" width="10" height="40" rx="4" transform="rotate(-14 179 98)"/><rect x="194" y="128" width="10" height="34" rx="4" transform="rotate(-10 199 145)"/><rect x="120" y="268" width="24" height="8" rx="4"/><rect x="164" y="228" width="16" height="9" rx="4"/><rect x="164" y="244" width="16" height="9" rx="4"/></g>
+          <g class="svgs" font-size="17"><text x="250" y="96">Shoulder</text><text x="250" y="150">Elbow</text><text x="250" y="276">Ankle</text><text x="250" y="244">Knee</text></g>
+          <g stroke="#B8C3D9" stroke-width="2"><path d="M188 94 H244M206 145 H244M146 272 L244 272M182 238 H244"/></g>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Living with the tape</h3>
+        <table class="vs">
+          <tbody>
+            <tr><td>Feels like</td><td>Light, a little like a second skin.</td></tr>
+            <tr><td>Moving</td><td>Bend, walk, train. It stretches with you.</td></tr>
+            <tr><td>Wear time</td><td>Usually a few days. Dr. McCray tells you how long.</td></tr>
+            <tr><td>Coming off</td><td>Peel slowly, in the direction of hair growth.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Soft tissue care is priced after your exam. First visit typically <strong>$225</strong>.</span>
+    </div>
+  <div class="ask" data-title="Kinesio taping"><h3><span>12</span> Kinesio taping: your call</h3><ol><li class="q" data-k="taping-1" data-t="t"><p>Where do you tape most? We drew shoulder, elbow, knee and ankle.</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="taping-2" data-t="t"><p>How long does the tape usually stay on, and is showering OK?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r3"><section class="band" id="stretching">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Hold. Breathe. Let it lengthen.</h2>
+    <p class="lede" style="max-width:68ch">A tight muscle acts like a short, wound-up spring. <strong>A slow, steady hold lets it ease out a little longer</strong>, so the joint it crosses can move more freely. Dr. McCray picks the stretches that fit your problem and puts them in your Excell app.</p>
+    <div class="trio">
+      <div class="panel"><svg viewBox="0 0 240 150" id="s1" role="img" aria-label="A short, tightly wound spring between two bones"></svg><div><b>1. Tight</b><span>Short and wound up. The joint feels stiff and hits its limit early.</span></div></div>
+      <div class="panel"><svg viewBox="0 0 240 150" id="s2" role="img" aria-label="The same spring being gently pulled, with a steady arrow"></svg><div><b>2. Hold</b><span>Ease in until you feel a pull, not pain. Breathe slowly and hold.</span></div></div>
+      <div class="panel"><svg viewBox="0 0 240 150" id="s3" role="img" aria-label="A longer, relaxed spring between the bones"></svg><div><b>3. Longer</b><span>The muscle lets go a little. Done often, the change adds up.</span></div></div>
+    </div>
+    <div class="two" style="align-items:center">
+      <div class="phone" aria-label="Example of the Excell app with three of Dr. McCray's exercise videos">
+        <div class="screen">
+          <div class="bar">Your exercises <span>From Dr. McCray</span></div>
+          <div class="vid"><img src="photos/ex-calf-stretches.jpg" alt="Dr. McCray demonstrating a seated calf stretch"><div><b>Calf stretches</b><small>Video · follow along</small></div></div>
+          <div class="vid"><img src="photos/ex-back-pain.jpg" alt="Video thumbnail: Fix back pain at home"><div><b>Back pain at home</b><small>Video · follow along</small></div></div>
+          <div class="vid"><img src="photos/ex-foam-roller-lower.jpg" alt="Video thumbnail: How to foam roll"><div><b>How to foam roll</b><small>Video · follow along</small></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Four stretching rules</h3>
+        <ul class="rules">
+          <li><i>1</i><span><b>A pull, not pain.</b> Back off if it hurts.</span></li>
+          <li><i>2</i><span><b>No bouncing.</b> Slow and steady wins.</span></li>
+          <li><i>3</i><span><b>Breathe out</b> as you ease in.</span></li>
+          <li><i>4</i><span><b>Little and often</b> beats one long session.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Rehab is planned after your exam. First visit typically <strong>$225</strong>.</span>
+    </div>
+    
+  <div class="ask" data-title="Stretching"><h3><span>13</span> Stretching: your call</h3><ol><li class="q" data-k="stretching-1" data-t="y"><p>Are these three videos in the Excell app?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="stretching-2" data-t="t"><p>Do you give patients a hold time for stretches?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r3"><section class="band alt" id="allcore">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>The seat tilts. Your core holds you up.</h2>
+        <p class="lede">AllCore 360 is a seat that tilts you to an angle and slowly turns you all the way around. <strong>Your deep core muscles work to keep you upright the whole time</strong>, from every direction, without crunches. It's part of rehab at Excell.</p>
+      </div>
+      <div class="art" role="img" aria-label="A seated person strapped into a ring-shaped trainer, tilted to one side. Around them, small ghosted seats show the same tilt facing four directions as the ring turns a full circle.">
+        <svg viewBox="0 0 680 400" aria-hidden="true">
+          <defs><marker id="rot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EF8903"/></marker>
+            <g id="mini"><circle r="34" fill="none" stroke="#9AA6BF" stroke-width="4"/><circle cy="-18" r="7" fill="#C9D3E6"/><rect x="-8" y="-11" width="16" height="22" rx="6" fill="#C9D3E6"/></g></defs>
+          <ellipse cx="340" cy="210" rx="250" ry="150" fill="none" stroke="#EF8903" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <path d="M520 98 A 250 150 0 0 1 588 186" fill="none" stroke="#EF8903" stroke-width="5" marker-end="url(#rot)"/>
+          <use href="#mini" x="110" y="150" transform="rotate(-22 110 150)"/>
+          <use href="#mini" x="570" y="150" transform="rotate(22 570 150)"/>
+          <use href="#mini" x="150" y="320" transform="rotate(-14 150 320)"/>
+          <use href="#mini" x="530" y="320" transform="rotate(14 530 320)"/>
+          <g transform="rotate(-18 340 220)">
+            <rect x="322" y="300" width="36" height="70" rx="8" fill="#06205C"/>
+            <circle cx="340" cy="210" r="100" fill="none" stroke="#06205C" stroke-width="12"/>
+            <circle cx="340" cy="145" r="22" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+            <rect x="314" y="170" width="52" height="74" rx="20" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+            <rect x="300" y="238" width="80" height="16" rx="8" fill="#EF8903"/>
+            <path d="M322 250 L316 300 M358 250 L364 300" stroke="#C9D3E6" stroke-width="16" stroke-linecap="round"/>
+            <rect x="306" y="196" width="68" height="12" rx="6" fill="#EF8903"/>
+            <path d="M340 172 V 240" stroke="#EF8903" stroke-width="4" stroke-dasharray="5 5"/>
+          </g>
+          <text class="svgt" x="340" y="34" text-anchor="middle" font-size="28">TILT, THEN TURN A FULL CIRCLE</text>
+          <text class="svgs" x="430" y="392" font-size="18">Core keeps you upright</text>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Your core is a can, not a six-pack</h3>
+        <svg viewBox="0 0 440 240" role="img" aria-label="The core drawn as a can: the diaphragm is the lid, the pelvic floor is the base, the stomach muscles wrap the front and sides, and the deep back muscles form the back wall.">
+          <ellipse cx="160" cy="52" rx="100" ry="26" fill="#DCE6F7" stroke="#06205C" stroke-width="3"/>
+          <path d="M60 52 V188 A100 26 0 0 0 260 188 V52" fill="#F0C2A8" stroke="#06205C" stroke-width="3"/>
+          <path d="M60 52 V188 A100 26 0 0 0 160 214 V78 A100 26 0 0 1 60 52Z" fill="#E7A493"/>
+          <ellipse cx="160" cy="188" rx="100" ry="26" fill="none" stroke="#EF8903" stroke-width="5" stroke-dasharray="8 6"/>
+          <path d="M230 64 V180" stroke="#B35F00" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 8" opacity=".75"/>
+          <g class="svgs" font-size="17"><text x="282" y="56">Diaphragm (lid)</text><text x="282" y="124">Stomach wall</text><text x="282" y="144" font-size="15" font-weight="500">front and sides</text><text x="282" y="200">Pelvic floor (base)</text></g>
+          <text class="svgs" x="160" y="236" text-anchor="middle" font-size="15" fill="#B35F00">Dashed: deep back muscles close the back</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Crunches vs AllCore</h3>
+        <table class="vs">
+          <thead><tr><th></th><th>Crunches</th><th>AllCore 360</th></tr></thead>
+          <tbody>
+            <tr><td>Works</td><td>Mostly the front</td><td>All the way around</td></tr>
+            <tr><td>Your back</td><td>Bends and strains</td><td>Stays supported in the seat</td></tr>
+            <tr><td>Set by</td><td>You</td><td>Dr. McCray, after an exam</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Rehab is planned after your exam. First visit typically <strong>$225</strong>.</span>
+    </div>
+  <div class="ask" data-title="AllCore 360"><h3><span>14</span> AllCore 360: your call</h3><ol><li class="q" data-k="allcore-1" data-t="y"><p>Do patients use the AllCore 360 in your office the way it's drawn (tilt, then a full turn)?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li><li class="q" data-k="allcore-2" data-t="y"><p>OK with the crunches vs AllCore table?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r4"><section class="band" id="rehab">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Treatment calms it down. Rehab keeps it from coming back.</h2>
+    <p class="lede" style="max-width:70ch">Feeling better and being stronger are two different finish lines. <strong>Rehab gets you from the first to the second.</strong> Dr. McCray picks your exercises and puts the videos in the Excell app, so you can follow along at home between visits.</p>
+    <div class="hero-ph"><img src="photos/rehab-wall-1600.jpg" alt="The Excell rehab area with the words Be Active. Stay Active. on the wall" loading="lazy" style="object-position:50% 45%"></div>
+    <ol class="path">
+      <li><span class="n">Stage 1</span><b>Calm it down</b><span>Adjustments and soft tissue work ease the pain and get the area moving.</span><div class="bar"><i style="width:33%"></i></div></li>
+      <li><span class="n">Stage 2</span><b>Get it moving</b><span>Stretches and easy exercises bring back your normal range.</span><div class="bar"><i style="width:66%"></i></div></li>
+      <li><span class="n">Stage 3</span><b>Make it strong</b><span>Strength and core work, like AllCore 360, so it holds up to real life.</span><div class="bar"><i style="width:100%"></i></div></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Rehab is planned after your exam. First visit typically <strong>$225</strong>.</span>
+    </div>
+  <div class="ask" data-title="Exercise rehab"><h3><span>15</span> Exercise rehab: your call</h3><ol><li class="q" data-k="rehab-1" data-t="y"><p>OK with the three stages: calm it down, get it moving, make it strong?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+<div class="r2"><section class="band alt" id="orthotics">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">Why your feet matter</div>
+        <h2>Your feet hold up everything above them</h2>
+        <p class="lede">When an arch sinks, it can tip the knee in, then the hip, then the low back. <strong>A custom insert holds the arch where it belongs</strong>, so everything stacked on top lines up. Dr. McCray will tell you at your visit if orthotics make sense for you.</p>
+      </div>
+      <div class="art" role="img" aria-label="Two simple leg-and-hip drawings seen from behind. Left: the arch sinks, the knee turns in, the hips tilt and the low back is marked as strained. Right: with an insert under the arch, the foot, knee, hips and back line up straight.">
+        <svg viewBox="0 0 680 420" aria-hidden="true">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B35F00"/></marker></defs>
+          <!-- left figure: collapsed -->
+          <rect x="20" y="20" width="300" height="352" rx="16" fill="#FFF3E2"/>
+          <path d="M126 70 Q170 54 214 70 L222 118 Q170 132 118 118Z" fill="#C9D3E6" stroke="#06205C" stroke-width="3" transform="rotate(-6 170 94)"/>
+          <rect x="161" y="40" width="18" height="40" rx="8" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <path d="M138 122 L150 210 L132 296" stroke="#C9D3E6" stroke-width="26" stroke-linecap="round" fill="none"/>
+          <path d="M138 122 L150 210 L132 296" stroke="#06205C" stroke-width="3" fill="none" opacity=".35"/>
+          <path d="M204 114 L196 210 L206 296" stroke="#C9D3E6" stroke-width="26" stroke-linecap="round" fill="none"/>
+          <path d="M106 306 Q130 290 150 304 L152 318 H100Z" fill="#06205C"/>
+          <path d="M190 304 Q212 292 236 306 L238 318 H188Z" fill="#06205C"/>
+          <circle cx="150" cy="210" r="15" fill="none" stroke="#EF8903" stroke-width="4"/>
+          <path d="M120 96 L222 82" stroke="#EF8903" stroke-width="4" stroke-dasharray="6 5"/>
+          <circle cx="170" cy="62" r="13" fill="none" stroke="#EF8903" stroke-width="4"/>
+          <path d="M138 318 Q126 300 108 316" stroke="#EF8903" stroke-width="4" fill="none"/>
+          <g class="svgs" font-size="20" fill="#B35F00"><text x="242" y="66">Back</text><text x="242" y="96">Hips tilt</text><text x="40" y="214">Knee in</text><text x="38" y="350">Arch sinks</text></g>
+          <!-- right figure: supported -->
+          <rect x="360" y="20" width="300" height="352" rx="16" fill="#EEF3FB"/>
+          <path d="M466 70 Q510 56 554 70 L560 118 Q510 130 460 118Z" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <rect x="501" y="40" width="18" height="40" rx="8" fill="#C9D3E6" stroke="#06205C" stroke-width="3"/>
+          <path d="M478 122 L476 210 L476 296" stroke="#C9D3E6" stroke-width="26" stroke-linecap="round" fill="none"/>
+          <path d="M542 122 L544 210 L544 296" stroke="#C9D3E6" stroke-width="26" stroke-linecap="round" fill="none"/>
+          <path d="M452 306 Q476 290 498 304 L500 318 H448Z" fill="#06205C"/>
+          <path d="M522 304 Q546 290 568 306 L572 318 H520Z" fill="#06205C"/>
+          <rect x="446" y="318" width="56" height="8" rx="4" fill="#EF8903"/>
+          <rect x="518" y="318" width="56" height="8" rx="4" fill="#EF8903"/>
+          <line x1="476" y1="44" x2="476" y2="320" stroke="#06205C" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <line x1="544" y1="44" x2="544" y2="320" stroke="#06205C" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <path d="M458 96 H562" stroke="#06205C" stroke-width="3"/>
+          <g class="svgs" font-size="20" fill="#06205C"><text x="586" y="100">Level</text><text x="586" y="214">Straight</text><text x="378" y="350">Insert holds the arch</text></g>
+          <text class="svgt" x="170" y="408" text-anchor="middle" font-size="30">ARCH SINKS</text>
+          <text class="svgt" x="510" y="408" text-anchor="middle" font-size="30">ARCH HELD</text>
+        </svg>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Three arches, one foundation</h3>
+        <svg viewBox="0 0 440 210" role="img" aria-label="The underside of a foot with three arches marked: the inner arch along the instep, the outer arch along the outside edge, and the arch that runs across the ball of the foot." style="width:100%;height:auto;display:block">
+          <path d="M70 120 C70 70 120 50 190 54 C270 58 330 52 372 70 C400 82 404 112 392 130 C376 156 330 160 290 156 C230 150 180 168 130 172 C90 176 70 160 70 120Z" fill="#F0C2A8" stroke="#06205C" stroke-width="3"/>
+          <g fill="#F0C2A8" stroke="#06205C" stroke-width="2.5"><circle cx="396" cy="80" r="16"/><circle cx="404" cy="108" r="11"/><circle cx="402" cy="128" r="9"/><circle cx="394" cy="145" r="8"/><circle cx="382" cy="158" r="7"/></g>
+          <path d="M150 62 C210 40 300 46 352 64" stroke="#EF8903" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M150 166 C210 160 270 148 320 152" stroke="#06205C" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M356 70 C368 100 362 130 340 154" stroke="#F2C14E" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <g class="svgs" font-size="15"><text x="168" y="28" fill="#B35F00">Inner arch</text><text x="150" y="198" fill="#06205C">Outer arch</text><text x="420" y="200" text-anchor="end" fill="#8A6A10">Across the ball</text></g>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Store insert or custom?</h3>
+        <table class="vs">
+          <thead><tr><th></th><th>Store insert</th><th>Custom</th></tr></thead>
+          <tbody>
+            <tr><td>Shape</td><td>One shape for many feet</td><td>Made for your feet</td></tr>
+            <tr><td>Chosen by</td><td>Shoe size</td><td>Dr. McCray, after an exam</td></tr>
+            <tr><td>Both feet</td><td>Same insert</td><td>Each foot on its own</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab">Book My First Visit <span aria-hidden="true">→</span></a>
+      <span class="price">Orthotics price: ask at your visit or call <strong>(317) 661-3478</strong>.</span>
+    </div>
+  <div class="ask" data-title="Custom orthotics"><h3><span>16</span> Custom orthotics: your call</h3><ol><li class="q" data-k="orthotics-1" data-t="t"><p>What do custom orthotics cost, and how does the fitting work?</p><textarea rows="2" placeholder="Type your answer" aria-label="Your answer"></textarea></li><li class="q" data-k="orthotics-2" data-t="y"><p>OK with the "arch sinks, knee turns in, hips tilt" picture?</p><div class="yn"><button type="button" data-v="yes">Yes, OK</button><button type="button" data-v="change">Change it</button></div><textarea rows="2" placeholder="What should change?" aria-label="Your answer"></textarea></li></ol></div>
+  </div>
+</section></div>
+</main>
+
+<section class="send" id="send">
+  <div class="in">
+    <h2>Send your answers</h2>
+    <p>Anything else you'd change, add or take out?</p>
+    <textarea id="extra" rows="3" placeholder="Optional" aria-label="Anything else"></textarea>
+    <div class="row">
+      <button type="button" id="copy">Copy my answers</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <p style="margin-top:14px">Then paste them in a text or email to Jimmy. Your answers also stay saved on this device if you come back later.</p>
+    <pre id="out" hidden></pre>
+    <p class="fine">General information, not medical advice. Dr. McCray recommends care only after he examines you.</p>
+  </div>
+</section>
+
+<script>
+
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  // blood vessel zooms: same red cells, more oxygen dots in the chamber
+  const cells = [[540,96],[575,128],[612,100],[648,124],[560,112],[630,140]];
+  const fill = (id, dy, dots, clip) => {
+    const g = document.getElementById(id);
+    g.setAttribute('clip-path', 'url(#' + clip + ')');
+    let h = '';
+    for (const [x, y] of cells) h += '<use href="#cell" x="' + x + '" y="' + (y + dy) + '"/>';
+    for (let i = 0; i < dots; i++) {
+      const x = 528 + rnd() * 124, y = 74 + dy + rnd() * 76;
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6" fill="#06205C"/>';
+    }
+    g.innerHTML = h;
+  };
+  fill('cells1', 0, 7, 'c1');
+  fill('cells2', 178, 34, 'c2');
+
+  // dry needling panels: fibres pinched into a knot, then smooth
+  const cx = 120, cy = 100;
+  const muscle = '<rect x="10" y="38" width="220" height="124" rx="34" fill="#E7A493"/>';
+  const fibres = (pinch) => {
+    let h = '';
+    for (let i = 0; i < 7; i++) {
+      const y = 52 + i * 16, py = cy + (y - cy) * pinch;
+      h += '<path d="M22 ' + y + ' C 70 ' + y + ', 86 ' + py + ', ' + cx + ' ' + py + ' S 170 ' + y + ', 218 ' + y + '" stroke="#C2705E" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    }
+    return h;
+  };
+  const knot = '<circle cx="120" cy="100" r="25" fill="#EF8903"/><circle cx="120" cy="100" r="16" fill="none" stroke="#B35F00" stroke-width="3"/><circle cx="120" cy="100" r="7" fill="#B35F00"/>';
+  const needle = '<rect x="114" y="6" width="12" height="26" rx="4" fill="#06205C"/><line x1="120" y1="32" x2="120" y2="96" stroke="#06205C" stroke-width="2.5"/>';
+  const twitch = '<g class="pulse"><path d="M84 78l-12-8M82 100h-14M84 122l-12 8M156 78l12-8M158 100h14M156 122l12 8" stroke="#06205C" stroke-width="3.5" stroke-linecap="round"/></g>';
+  document.getElementById('p1').innerHTML = muscle + fibres(0.3) + knot;
+  document.getElementById('p2').innerHTML = muscle + fibres(0.3) + knot + needle + twitch;
+  document.getElementById('p3').innerHTML = muscle + fibres(1);
+}
+
+
+{
+  // stretching panels: a muscle spring between two bones, drawn short, held, then long
+  const spring = (x1, x2, coils, amp, col) => {
+    let d = 'M' + x1 + ' 75', n = coils * 2, w = (x2 - x1) / n;
+    for (let i = 0; i < n; i++) d += ' L' + (x1 + w * (i + .5)).toFixed(1) + ' ' + (i % 2 ? 75 + amp : 75 - amp) + ' L' + (x1 + w * (i + 1)).toFixed(1) + ' 75';
+    return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  };
+  const bone = (x) => '<rect x="' + (x - 10) + '" y="30" width="20" height="90" rx="9" fill="#E9EEF7" stroke="#06205C" stroke-width="3"/>';
+  const pull = '<path d="M196 75 H226" stroke="#06205C" stroke-width="4"/><path d="M220 68 L230 75 L220 82" fill="#06205C"/>';
+  document.getElementById('s1').innerHTML = bone(40) + bone(140) + spring(50, 130, 7, 26, '#EF8903');
+  document.getElementById('s2').innerHTML = bone(40) + bone(180) + spring(50, 170, 7, 18, '#C2705E') + pull.replace(/196/, '192');
+  document.getElementById('s3').innerHTML = bone(30) + bone(210) + spring(40, 200, 6, 12, '#06205C');
+}
+
+
+{
+  const use = (x, y, rot) => '<use href="#v" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"/>';
+  const arc = (x, y, r, col, w) => '<path d="M' + (x - r) + ' ' + y + ' A ' + r + ' ' + r + ' 0 0 0 ' + (x + r) + ' ' + y + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" transform="rotate(-90 ' + x + ' ' + y + ')"/>';
+  const ys = [70, 120, 170, 220, 270, 320];
+  let L = '', R = '';
+  ys.forEach((y, i) => {
+    const stuck = i === 2, near = i === 1 || i === 3;
+    if (i < ys.length - 1) { L += '<rect x="114" y="' + (y + 19) + '" width="66" height="12" rx="6" fill="#DCE6F7" stroke="#06205C" stroke-width="2"/>'; R += '<rect x="454" y="' + (y + 19) + '" width="66" height="12" rx="6" fill="#DCE6F7" stroke="#06205C" stroke-width="2"/>'; }
+    L += use(150, y, 0);
+    if (stuck) L += '<rect x="246" y="' + (y - 14) + '" width="22" height="18" rx="4" fill="#06205C"/><path d="M250 ' + (y - 14) + ' v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#06205C" stroke-width="3"/>';
+    else L += arc(250, y, near ? 20 : 10, near ? '#EF8903' : '#9AA6BF', near ? 5 : 3);
+    R += use(490, y, 0) + arc(590, y, 12, '#06205C', 4);
+  });
+  L += '<text class="svgs" x="300" y="44" font-size="16" style="fill:#B35F00" text-anchor="end">Neighbors overwork</text>';
+  document.getElementById('spineL').innerHTML = L;
+  document.getElementById('spineR').innerHTML = R;
+
+  // myofascial fibres + puckered sleeve
+  let fl = '', fr = '';
+  for (let i = 0; i < 6; i++) {
+    const y = 100 + i * 22;
+    const py = 155 + (y - 155) * .35;
+    fl += '<path d="M60 ' + y + ' C 120 ' + y + ', 130 ' + py + ', 170 ' + py + ' S 220 ' + y + ', 280 ' + y + '" fill="none" stroke="#C2705E" stroke-width="3"/>';
+    fr += '<path d="M400 ' + y + ' H620" fill="none" stroke="#C2705E" stroke-width="3"/>';
+  }
+  document.getElementById('fibL').innerHTML = fl;
+  document.getElementById('fibR').innerHTML = fr;
+  let d = 'M100 80', x = 100;
+  while (x < 240) { x += 14; d += ' Q' + (x - 7) + ' ' + (x > 140 && x < 200 ? 64 : 72) + ' ' + x + ' 80'; }
+  d += ' Q296 80 296 155 Q296 230 240 230';
+  x = 240; while (x > 100) { x -= 14; d += ' Q' + (x + 7) + ' ' + (x > 140 && x < 200 ? 246 : 238) + ' ' + x + ' 230'; }
+  d += ' Q44 230 44 155 Q44 80 100 80Z';
+  document.getElementById('sleeveL').setAttribute('d', d);
+}
+
+{
+  const KEY = 'excell-review-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const qs = [...document.querySelectorAll('.q')];
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+  const answered = q => { const a = saved[q.dataset.k] || {}; return q.dataset.t === 'y' ? !!a.v : !!(a.text && a.text.trim()); };
+  const paint = q => {
+    const a = saved[q.dataset.k] || {};
+    q.querySelectorAll('.yn button').forEach(b => b.setAttribute('aria-pressed', String(a.v === b.dataset.v)));
+    q.classList.toggle('chg', a.v === 'change');
+    q.classList.toggle('ok', answered(q));
+    const ta = q.querySelector('textarea'); if (ta.value !== (a.text || '')) ta.value = a.text || '';
+  };
+  const progress = () => {
+    const n = qs.filter(answered).length;
+    document.getElementById('pc').textContent = n + ' of ' + qs.length + ' answered';
+    document.getElementById('pb').style.width = (100 * n / qs.length) + '%';
+    document.querySelectorAll('.ask').forEach(box => {
+      const all = [...box.querySelectorAll('.q')].every(answered);
+      const id = box.closest('section').id;
+      const link = document.querySelector('.toc a[href="#' + id + '"]');
+      if (link) link.classList.toggle('done', all);
+    });
+  };
+  qs.forEach(q => {
+    paint(q);
+    q.querySelectorAll('.yn button').forEach(b => b.addEventListener('click', () => {
+      const a = saved[q.dataset.k] = saved[q.dataset.k] || {};
+      a.v = b.dataset.v; store(); paint(q); progress();
+      if (a.v === 'change') q.querySelector('textarea').focus();
+    }));
+    q.querySelector('textarea').addEventListener('input', e => {
+      const a = saved[q.dataset.k] = saved[q.dataset.k] || {};
+      a.text = e.target.value; store(); q.classList.toggle('ok', answered(q)); progress();
+    });
+  });
+  const extra = document.getElementById('extra');
+  extra.value = saved._extra || '';
+  extra.addEventListener('input', () => { saved._extra = extra.value; store(); });
+  progress();
+
+  const build = () => {
+    let out = "Dr. McCray's answers: picture explainers\n";
+    document.querySelectorAll('.ask').forEach(box => {
+      out += '\n' + box.dataset.title.toUpperCase() + '\n';
+      box.querySelectorAll('.q').forEach(q => {
+        const a = saved[q.dataset.k] || {};
+        const qt = q.querySelector('p').textContent.replace(/ ✓$/, '');
+        let ans = q.dataset.t === 'y' ? (a.v === 'yes' ? 'Yes' : a.v === 'change' ? 'Change: ' + (a.text || '(no note)') : '(skipped)') : ((a.text || '').trim() || '(skipped)');
+        if (q.dataset.t === 'y' && a.v === 'yes' && a.text && a.text.trim()) ans += ' (' + a.text.trim() + ')';
+        out += '- ' + qt + '\n  ' + ans + '\n';
+      });
+    });
+    if ((saved._extra || '').trim()) out += '\nANYTHING ELSE\n' + saved._extra.trim() + '\n';
+    return out;
+  };
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = build(), pre = document.getElementById('out'), msg = document.getElementById('msg');
+    pre.textContent = text; pre.hidden = false;
+    try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied. Paste it in a text to Jimmy.'; }
+    catch (e) { msg.textContent = 'Press and hold the text below to copy it.'; }
+  });
+}
+</script>
+</body>
+</html>
