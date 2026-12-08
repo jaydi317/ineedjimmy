@@ -50,11 +50,11 @@
   <span class="q-num">Q2 of 8</span>
   <h2>Dry Needling pricing ($60 including $75 adjustment)</h2>
   <p>Right now Dry Needling is $60 including an adjustment (less than a $75 adjustment alone). Should we adjust that when we refresh pricing?</p>
-  <div class="opts"><button type="button" class="opt" data-q="Q2" data-val="Yes — raise/separate Dry Needling price">Yes — raise/separate Dry Needling price</button><button type="button" class="opt" data-q="Q2" data-val="Keep $60 as an intentional hook">Keep $60 as an intentional hook</button><button type="button" class="opt" data-q="Q2" data-val="Decide with Daegan after launch">Decide with Daegan after launch</button></div>
+  <div class="opts"><button type="button" class="opt" data-q="Q2" data-val="Yes — raise/separate Dry Needling price">Yes — raise/separate Dry Needling price</button><button type="button" class="opt" data-q="Q2" data-val="Keep $60 as an intentional hook">Keep $60 as an intentional hook</button><button type="button" class="opt" data-q="Q2" data-val="Decide with Jimmy after launch">Decide with Jimmy after launch</button></div>
   <input type="text" class="q-note" data-note="Q2" placeholder="Optional quick note (price, %, room capacity, Android link, etc.)">
 </div><div class="q-card" data-card="Q3">
   <span class="q-num">Q3 of 8</span>
-  <h2>Standing PI settlement floor for Debbie ($148K open pool)</h2>
+  <h2>Standing PI settlement floor for Debbie ([open PI total] open pool)</h2>
   <p>What minimum % of the bill can Debbie accept on open PI cases without waiting on you — and OK to schedule one batch call with the primary law firm?</p>
   <div class="opts"><button type="button" class="opt" data-q="Q3" data-val="70% floor + OK for batch call">70% floor + OK for batch call</button><button type="button" class="opt" data-q="Q3" data-val="75% floor + OK for batch call">75% floor + OK for batch call</button><button type="button" class="opt" data-q="Q3" data-val="80% floor + OK for batch call">80% floor + OK for batch call</button><button type="button" class="opt" data-q="Q3" data-val="I want to review each case myself">I want to review each case myself</button></div>
   <input type="text" class="q-note" data-note="Q3" placeholder="Optional quick note (price, %, room capacity, Android link, etc.)">
@@ -105,7 +105,7 @@
 <script>
 (function(){
   var state = {};
-  var titles = {'Q1': 'Machine staffing & weekly room ceiling', 'Q2': 'Dry Needling pricing ($60 including $75 adjustment)', 'Q3': 'Standing PI settlement floor for Debbie ($148K open pool)', 'Q4': 'Cigna vs. cash visit split', 'Q5': 'ChiroTouch online menu + Excell App details', 'Q6': 'Same-building yoga studio / Invoke Wellness', 'Q7': 'Custom orthotics, retail & megacorecbd.com', 'Q8': 'Nightly Claude reports & HIPAA AI phone budget'};
+  var titles = {'Q1': 'Machine staffing & weekly room ceiling', 'Q2': 'Dry Needling pricing ($60 including $75 adjustment)', 'Q3': 'Standing PI settlement floor for Debbie ([open PI total] open pool)', 'Q4': 'Cigna vs. cash visit split', 'Q5': 'ChiroTouch online menu + Excell App details', 'Q6': 'Same-building yoga studio / Invoke Wellness', 'Q7': 'Custom orthotics, retail & megacorecbd.com', 'Q8': 'Nightly Claude reports & HIPAA AI phone budget'};
   try { state = JSON.parse(localStorage.getItem('excell_doc_8q') || '{}'); } catch(e){}
 
   function save(){ try { localStorage.setItem('excell_doc_8q', JSON.stringify(state)); } catch(e){} render(); }
