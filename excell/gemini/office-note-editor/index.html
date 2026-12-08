@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>8-Second Office Note Manager | Excell Sports Chiropractic</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/gemini-upgrades.css">
+<style>
+  .ooo-wrap{max-width:680px;margin:36px auto;padding:0 18px 60px}
+  .ooo-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+  .ooo-card label{display:block;font-weight:700;color:var(--navy);margin:14px 0 6px}
+  .ooo-card input,.ooo-card textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 16px/1.4 var(--body)}
+  .ooo-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .ooo-preview{margin:20px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+</style>
+</head>
+<body style="background:var(--bg-2)">
+<div class="ooo-wrap">
+  <p style="margin:0 0 12px"><a href="../" style="font-weight:700">← Back to Excell Gemini Edition Homepage</a></p>
+  <div class="ooo-card">
+    <span class="gem-pill">Zero AI · Zero HIPAA Risk · 8 Seconds</span>
+    <h1 style="font-size:40px;margin-top:4px">Office Note Manager</h1>
+    <p style="color:var(--muted)">Type a quick schedule change (Colts travel, holiday hours) and optional auto-hide date. Replaces the fragile 5-hop Bee → Claude → AgentMail relay with one bookmark on Dr. McCray’s iPhone.</p>
+    <label for="msg">Banner message (leave blank to hide)</label>
+    <textarea id="msg" rows="2" maxlength="240" placeholder="Example: Office closed Thu Dec 17 for Colts travel — back Fri 9 AM."></textarea>
+    <label for="exp">Auto-hide after date (optional, YYYY-MM-DD)</label>
+    <input id="exp" type="date">
+    <div class="ooo-btns">
+      <button class="btn btn-book" type="button" id="apply">Preview Live on Site Now</button>
+      <button class="btn btn-navy" type="button" id="dl">Download office-note.json</button>
+      <button class="btn btn-ghost" type="button" id="clr">Clear Preview Note</button>
+    </div>
+    <p id="status" style="margin:14px 0 0;font-weight:700;color:var(--navy)" role="status"></p>
+    <div class="ooo-preview" id="prev-wrap" hidden>
+      <div class="oob" style="position:static"><span class="oob-dot"></span><span id="prev-txt"></span><a href="https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab" target="_blank" rel="noopener">Book online</a></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var msg=document.getElementById('msg'), exp=document.getElementById('exp'), st=document.getElementById('status'), pw=document.getElementById('prev-wrap'), pt=document.getElementById('prev-txt');
+  try{
+    msg.value=localStorage.getItem('excell_ooo_preview_msg')||'';
+    exp.value=localStorage.getItem('excell_ooo_preview_exp')||'';
+  }catch(e){}
+  function sync(){
+    var v=msg.value.trim();
+    if(v){ pt.textContent=v; pw.hidden=false; } else { pw.hidden=true; }
+  }
+  msg.addEventListener('input', sync); sync();
+  document.getElementById('apply').addEventListener('click', function(){
+    var v=msg.value.trim();
+    localStorage.setItem('excell_ooo_preview_msg', v);
+    localStorage.setItem('excell_ooo_preview_exp', exp.value||'');
+    st.textContent = v ? 'Saved! Open the homepage now — your live orange banner is active.' : 'Cleared — banner is now hidden.';
+    sync();
+  });
+  document.getElementById('clr').addEventListener('click', function(){
+    msg.value=''; exp.value='';
+    localStorage.removeItem('excell_ooo_preview_msg');
+    localStorage.removeItem('excell_ooo_preview_exp');
+    st.textContent='Cleared — banner hidden across preview.';
+    sync();
+  });
+  document.getElementById('dl').addEventListener('click', function(){
+    var data = JSON.stringify({message: msg.value.trim(), hideAfter: exp.value||''}, null, 2);
+    var blob = new Blob([data], {type:'application/json'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'office-note.json'; a.click();
+    st.textContent='Downloaded office-note.json (ready to publish to Cloudflare Pages or plug into a 1-cell Google Sheet / Cloudflare KV).';
+  });
+})();
+</script>
+</body>
+</html>

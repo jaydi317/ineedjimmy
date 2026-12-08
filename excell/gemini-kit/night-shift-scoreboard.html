@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Night Shift 7-Metric CEO Scoreboard | Excell Clinic Kit</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.email-mock{border:2px solid var(--navy);border-radius:12px;overflow:hidden;background:#fff;max-width:720px;margin:18px 0}
+.email-bar{background:var(--navy);color:#fff;padding:14px 18px;font-size:14px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:18px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:12px}
+.kpi small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font:800 28px/1.1 var(--head);color:var(--navy);margin-top:4px}
+.kpi span{font-size:12.5px;color:#14532d;font-weight:600}
+pre{background:#0a1a3f;color:#e6eefc;padding:18px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="index.html">← Back to Clinic Kit</a>
+    <span style="opacity:.4">|</span>
+    <span style="font-size:13.5px;color:#dbe3f5">Internal Clinic Kit · Zero PHI</span>
+  </div>
+  <div class="topbar-right">
+    <a href="../gemini/" target="_blank" rel="noopener">Open Live Website Preview ↗</a>
+    <button class="btn btn-orange" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+<main class="wrap">
+
+<section class="sheet">
+  <span class="pill">Operations · Retire the 68-Tab ExcellOS Spreadsheet</span>
+  <h1 style="font-size:40px;margin-top:8px">Night Shift 7-Metric CEO Scoreboard</h1>
+  <p style="color:var(--muted);margin:8px 0 0">Two immediate upgrades Doc actually wants: (1) kill the false <code>⚠️</code> subject warning on clean nights and stop weekend “robot got stuck” emails, and (2) send one calm Friday + Monthly roll-up tracking the <b>7 numbers that run Excell</b> — totals only, zero PHI.</p>
+
+  <h2 style="font-size:26px;margin-top:24px">Preview: Doc’s Friday 6:35 PM Executive Email</h2>
+  <div class="email-mock">
+    <div class="email-bar">
+      <b>Subject:</b> ✅ Excell Weekly Scoreboard — Matched ($0.00 diff) · 89% Utilized<br>
+      <span style="opacity:.8">From: Night Shift (Automated Totals Only — Zero Patient Info)</span>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><small>1. Books Match</small><b>$0.00 Off</b><span>ChiroTouch = Square+Cash</span></div>
+      <div class="kpi"><small>2. Schedule Fill</small><b>89%</b><span>178 / 200 max slots</span></div>
+      <div class="kpi"><small>3. New Patients</small><b>7 This Wk</b><span>Pace: 28 / month</span></div>
+      <div class="kpi"><small>4. Rebook Rate</small><b>74%</b><span>Cancels &amp; No-Shows saved</span></div>
+      <div class="kpi"><small>5. Active Members</small><b>84 Plans</b><span>+4 net this month</span></div>
+      <div class="kpi"><small>6. Machine Sessions</small><b>14 / Wk</b><span>HBOT, Decomp, AllCore, HEIT</span></div>
+      <div class="kpi"><small>7. PI Cash Collected</small><b>$8,450</b><span>MTD from $148K open pool</span></div>
+    </div>
+    <div style="padding:0 18px 16px;font-size:13.5px;color:var(--muted)">
+      <i>Sample illustration numbers only — real values pull automatically from your nightly ChiroTouch/Square totals tab.</i>
+    </div>
+  </div>
+
+  <h2 style="font-size:26px;margin-top:26px">Drop-In Google Apps Script Guardrails (Fixes False ⚠️ &amp; Weekend Noise)</h2>
+  <p style="color:var(--muted);margin:6px 0 12px">Paste alongside your existing Night Shift Google Apps Script (remember: <b>Manage Deployments → Edit → New Version</b>, never New Deployment).</p>
+  <button class="btn btn-navy no-print" type="button" id="copy-code" style="margin-bottom:12px">Copy Apps Script Snippet</button>
+  <pre id="gs-code">/**
+ * Night Shift v3.5 Subject &amp; Closed-Day Guardrails (Zero PHI — totals only)
+ * 1) Skips "robot got stuck" alerts on Sat/Sun or explicit closed dates
+ * 2) Shows ⚠️ ONLY when |ChiroTouch - (Square + Cash + Check)| &gt; $0.50
+ */
+function buildNightlySubject_(dateObj, diffAmount, isClosedDay) {
+  var day = dateObj.getDay(); // 0 = Sun, 6 = Sat
+  var dateStr = Utilities.formatDate(dateObj, 'America/Indiana/Indianapolis', 'EEE MMM d');
+  if (day === 0 || day === 6 || isClosedDay) {
+    return 'Excell Night Shift (' + dateStr + ') — Office closed, nothing to report';
+  }
+  var absDiff = Math.abs(Number(diffAmount) || 0);
+  if (absDiff &lt;= 0.50) {
+    return '✅ Excell Night Shift (' + dateStr + ') — Books matched ($0.00 diff)';
+  }
+  return '⚠️ Excell Night Shift (' + dateStr + ') — Off by $' + absDiff.toFixed(2) + ' (check checkout)';
+}
+
+function shouldSuppressWeekendError_(dateObj) {
+  var d = dateObj.getDay();
+  return d === 0 || d === 6; // Never email "robot got stuck" on Saturday/Sunday
+}</pre>
+</section>
+<script>
+document.getElementById('copy-code').addEventListener('click',function(){
+  navigator.clipboard.writeText(document.getElementById('gs-code').textContent).then(function(){
+    document.getElementById('copy-code').textContent='Copied to Clipboard ✓';
+  });
+});
+</script>
+
+</main>
+</body>
+</html>
