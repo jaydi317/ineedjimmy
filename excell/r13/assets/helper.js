@@ -505,6 +505,7 @@
       return Array.prototype.slice.call(panel.querySelectorAll('a[href],button:not([disabled]),input,[tabindex="0"]')).filter(function (n) { return n.offsetParent !== null || n === document.activeElement; });
     }
     function open() {
+      return; // Preview: AskVoicely owns both Ask controls; retain the existing launcher only.
       lastFocus = document.activeElement; panel.hidden = false; wrap.classList.add('exh-open');
       launcher.setAttribute('aria-expanded', 'true'); start();
       document.addEventListener('keydown', onKey, true);
