@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>60-Minute Operational Fix Checklists | Excell Clinic Kit</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.chk-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.chk-list li{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.chk-list input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
+.chk-list li.done{opacity:.65;text-decoration:line-through}
+.reply-box{background:#f8fafd;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="index.html">← Back to Clinic Kit</a>
+    <span style="opacity:.4">|</span>
+    <span style="font-size:13.5px;color:#dbe3f5">Internal Clinic Kit · Zero PHI</span>
+  </div>
+  <div class="topbar-right">
+    <a href="http://localhost:8765/" target="_blank" rel="noopener">Open Live Website Preview ↗</a>
+    <button class="btn btn-orange" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+<main class="wrap">
+
+<section class="sheet">
+  <span class="pill">Big Idea #2 &amp; #3 · Highest-ROI 60-Minute Fixes</span>
+  <h1 style="font-size:40px;margin-top:8px">Clinic Quick-Fix Operational Checklists</h1>
+  <p style="color:var(--muted);margin:8px 0 0">Your progress saves automatically in this browser (zero external server). Four 15-minute fixes that stop verified leaks immediately.</p>
+</section>
+
+<section class="sheet">
+  <h2 style="font-size:28px">Fix A · Grasshopper Phone Bleed (15 Minutes)</h2>
+  <p style="color:var(--muted);margin:4px 0 0">Oct 4–10 Grasshopper log showed <b>11/11 calls to the “Main” extension hung up</b> and 8 calls/week arrived after 5 PM.</p>
+  <ul class="chk-list">
+    <li><input type="checkbox" id="g1"><label for="g1"><b>Eliminate the dead “Main” prompt:</b> Set inbound calls to ring Debbie’s front-desk line immediately during office hours without forcing callers through an extra menu press.</label></li>
+    <li><input type="checkbox" id="g2"><label for="g2"><b>Upgrade Missed-Call &amp; After-Hours Auto-Text:</b> Include the direct online booking URL (<code>https://practice.chirotouch.com/portal/ExcellSportsChiropracticRehab</code>) and <code>excellsportschiro.com</code> — never ask callers to reply with personal health details over Grasshopper (no BAA).</label></li>
+    <li><input type="checkbox" id="g3"><label for="g3"><b>Verify voicemail greeting:</b> State office hours clearly and tell callers they can book 24/7 online at <code>excellsportschiro.com</code> (tap “Book as Guest” for first visits).</label></li>
+    <li><input type="checkbox" id="g4"><label for="g4"><b>Launch BAA AI Phone Trial (After-Hours + Overflow):</b> Gate any vendor on (1) signed HIPAA BAA, (2) emergency transfer to human, (3) answers pulled strictly from the site’s Truth JSON, and (4) live SMS booking link during the call.</label></li>
+  </ul>
+</section>
+
+<section class="sheet">
+  <h2 style="font-size:28px">Fix B · ChiroTouch Booking Menu &amp; Front-Desk BAMFAM (15 Minutes)</h2>
+  <p style="color:var(--muted);margin:4px 0 0">Mobile QA caught an unlisted <b>$65 / 15-min Consultation</b> sitting beside the $150 New Patient Exam, and ~53% of cancellations never rebook.</p>
+  <ul class="chk-list">
+    <li><input type="checkbox" id="c1"><label for="c1"><b>Clean up ChiroTouch Online Booking Service List:</b> Hide or rename the unlisted $65 / 15-min Consultation so new patients don’t accidentally book the wrong visit type instead of New Patient Exam ($150 + $75 adjustment).</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2"><b>Reorder online booking options:</b> #1 New Patient Exam, #2 Returning Adjustment, #3 Dry Needling (confirm updated price!), #4 Hyperbaric / Decompression / Recovery Session.</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3"><b>Enforce “No Show” tag (not “Canceled”) in ChiroTouch:</b> CT Engage’s automated same-day missed-visit recovery text only fires when Debbie tags a missed slot as <code>No Show</code>.</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4"><b>Install BAMFAM at checkout:</b> Debbie asks every single patient before they walk out: <i>“Want to lock in your next slot right now — or add 30 minutes of Hyperbaric or Decompression next time?”</i></label></li>
+    <li><input type="checkbox" id="c5"><label for="c5"><b>Quarterly 3-Touch Lapsed Recall (CT Engage BAA):</b> Send casual “Checking in from Dr. McCray” note with direct booking link to the remaining 406 lapsed patients (proven 20.8% booking rate even without a link!).</label></li>
+  </ul>
+</section>
+
+<section class="sheet">
+  <h2 style="font-size:28px">Fix C · Duplicate Google Business Profile Audit &amp; HIPAA-Safe Replies (15 Minutes)</h2>
+  <p style="color:var(--muted);margin:4px 0 0">Doc mentioned <b>two Google profiles</b> (Q&amp;A #157) while GBP calls dropped 44% (84 → 47). Consolidating authority fixes local map pack rankings.</p>
+  <ul class="chk-list">
+    <li><input type="checkbox" id="b1"><label for="b1"><b>Audit both listings (`Doc McCray` master vs. `Excell Front Desk`):</b> Confirm which listing holds the ~240 5.0-star reviews (Place ID <code>ChIJlfXOA69Ua4gRnLj7yVpgK3c</code>), verify exact NAP (<code>1315 W 86th St, Ste D, Indianapolis, IN 46260</code>, <code>(317) 661-3478</code>), and merge or properly designate practitioner vs. clinic listing so they stop cannibalizing each other.</label></li>
+    <li><input type="checkbox" id="b2"><label for="b2"><b>Update GBP website &amp; appointment URLs on launch night:</b> Point Website to <code>https://excellsportschiro.com/</code> and Appointment URL to ChiroTouch (or <code>https://excellsportschiro.com/first-visit/</code>).</label></li>
+    <li><input type="checkbox" id="b3"><label for="b3"><b>Keep CT Engage review requests equal for every patient:</b> Zero review gating, zero rewards (Indiana rule). Add checkout QR card.</label></li>
+    <li><input type="checkbox" id="b4"><label for="b4"><b>10-Minute Friday HIPAA-Safe Review Replies:</b> Reply weekly using generic wording that <b>never confirms the reviewer is a patient</b>:</label></li>
+  </ul>
+  <div class="reply-box">
+    <b>Approved HIPAA-Safe Reply Templates (Copy &amp; Rotate):</b><br>
+    • “Thank you for the kind words! Our team on 86th Street works hard to give everyone straight answers and thorough care.”<br>
+    • “We appreciate you taking a minute to share this feedback — Be Active, Stay Active!”<br>
+    • “Thank you for the review! Helping active people in Indianapolis stay moving is what we love doing.”
+  </div>
+</section>
+
+<section class="sheet">
+  <h2 style="font-size:28px;color:#8e1b12">Fix D · Immediate Clinic HIPAA AI Lock-Down (15 Minutes — Critical)</h2>
+  <p style="color:var(--muted);margin:4px 0 0">Your static website holds zero PHI — the real HIPAA risk today is inside the office.</p>
+  <ul class="chk-list">
+    <li><input type="checkbox" id="h1"><label for="h1"><b>Stop uploading/pasting ChiroTouch patient lists into consumer Claude Pro ($20) or ChatGPT ($20):</b> Neither consumer tier signs a HIPAA BAA. Move those nightly counts into de-identified Night Shift totals (or upgrade to a signed-BAA Enterprise/API workspace).</label></li>
+    <li><input type="checkbox" id="h2"><label for="h2"><b>Keep Amazon Bee OFF in treatment rooms and reception:</b> Bee has no HIPAA BAA and records ambient audio. Never use it anywhere patient names or health details could be overheard.</label></li>
+    <li><input type="checkbox" id="h3"><label for="h3"><b>Sign 1-Page Agency BAA + Written Media/Case-Study Release:</b> Execute a clean BAA between 2 Guys and a Genie / iNeedJimmy and Excell Sports Chiropractic before accessing any reporting system, plus written case-study release for Doc’s testimonial.</label></li>
+  </ul>
+</section>
+
+<script>
+document.querySelectorAll('.chk-list input[type=checkbox]').forEach(function(cb){
+  var k='excell_chk_'+cb.id;
+  try{ if(localStorage.getItem(k)==='1'){ cb.checked=true; cb.closest('li').classList.add('done'); } }catch(e){}
+  cb.addEventListener('change',function(){
+    cb.closest('li').classList.toggle('done', cb.checked);
+    try{ localStorage.setItem(k, cb.checked?'1':'0'); }catch(e){}
+  });
+});
+</script>
+
+</main>
+</body>
+</html>
