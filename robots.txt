@@ -4,3 +4,4 @@ Disallow: /council/
 Disallow: /team/
 Disallow: /kasey/
 Disallow: /excell/r12/
+Disallow: /excell/r12-av/
