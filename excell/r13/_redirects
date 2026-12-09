@@ -1,0 +1,13 @@
+# Excell Sports Chiropractic — Cloudflare Pages 301 Redirects
+/services/physical-examination/ /first-visit/ 301
+/services/physical-examination /first-visit/ 301
+/patient-resources/ /patient-resources/faqs/ 301
+/patient-resources /patient-resources/faqs/ 301
+/app.html /app/ 301
+/home/ / 301
+/home / 301
+/about/ /about-us/ 301
+/contact/ /contact-us/ 301
+/faq/ /patient-resources/faqs/ 301
+/faqs/ /patient-resources/faqs/ 301
+/insurance/ /patient-resources/insurance/ 301

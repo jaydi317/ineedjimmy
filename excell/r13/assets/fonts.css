@@ -1,0 +1,8 @@
+/* fonts: served from this site (Open Font License, see assets/fonts/FONTS-LICENSE.txt) */
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800-italic-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-variable-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow Fallback";font-style:normal;font-weight:700 800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");size-adjust:69.7%;ascent-override:143.48%;descent-override:28.7%;line-gap-override:0%}
+@font-face{font-family:"Barlow Fallback";font-style:italic;font-weight:700 800;src:local("Arial Bold Italic"),local("Arial-BoldItalicMT"),local("Arial");size-adjust:69.7%;ascent-override:143.48%;descent-override:28.7%;line-gap-override:0%}
+:root{--head:"Barlow Condensed","Barlow Fallback","Arial Narrow",Arial,sans-serif}

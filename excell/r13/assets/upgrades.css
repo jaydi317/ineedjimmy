@@ -1,0 +1,646 @@
+/* Excell Sports Chiropractic — Gemini Edition Upgrades
+   Built cleanly on top of Doc's approved Pantone #06205C navy, #EF8903 orange,
+   Barlow Condensed headings, and Inter body. Zero external deps, zero tracking. */
+
+/* --- Top Returning-Patient Utility Strip --- */
+.gem-util {
+  background: var(--navy-ink);
+  color: #dbe3f5;
+  font: 500 13.5px/1.35 var(--body);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.gem-util .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.gem-util-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 600;
+}
+.gem-util-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex: none;
+}
+.gem-util-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.gem-util-links a {
+  color: #dbe3f5;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.gem-util-links a:hover,
+.gem-util-links a:focus-visible {
+  color: #fff;
+  border-bottom-color: var(--orange);
+}
+.gem-util-links a.gem-util-hi {
+  color: #ffc878;
+}
+@media (max-width: 760px) {
+  .gem-util .wrap { justify-content: center; text-align: center; gap: 4px 12px; padding-top: 7px; padding-bottom: 7px; }
+  .gem-util-left { display: none; }
+  .gem-util-links { justify-content: center; font-size: 13px; gap: 4px 12px; }
+}
+
+/* --- Hero Dual-Path Polish (override site.css body[class] flex-order rules) --- */
+html body[class] .gem-hero .hero-text {
+  display: block;
+}
+html body[class] .gem-hero .hero-text > *,
+html body[class] .gem-hero h1 {
+  order: 0 !important;
+}
+.gem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange-soft);
+  color: var(--navy);
+  border: 1px solid rgba(239,137,3,.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: 700 13px/1.2 var(--body);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.gem-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: skewX(-18deg);
+}
+html body[class] .gem-hero h1 {
+  max-width: 14ch;
+  font-size: clamp(44px, 10.5vw, 76px);
+  line-height: .94;
+  margin: 0 0 14px;
+}
+.gem-hero-lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 54ch;
+  margin: 16px 0 0;
+}
+.gem-hero-lead a {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: 3px;
+}
+.gem-dual-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 22px;
+}
+.gem-dual-cta .btn-navy-outline {
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  min-height: 60px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.gem-dual-cta .btn-navy-outline:hover {
+  background: var(--bg-2);
+}
+.gem-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font: 600 14.5px/1.35 var(--body);
+  color: var(--navy);
+}
+.gem-trust-strip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.gem-trust-strip li::before {
+  content: "✓";
+  color: var(--orange-dk);
+  font-weight: 800;
+}
+
+/* --- The Excell Standard (3 Pillars — Clinic Brand Equity) --- */
+.gem-standard {
+  background: var(--navy);
+  color: #fff;
+  padding: 36px 0;
+}
+.gem-std-grid {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 820px) {
+  .gem-std-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+.gem-std-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 20px;
+}
+.gem-std-num {
+  font: 800 13px/1 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 6px;
+}
+html body[class] .gem-std-card h3 {
+  color: #fff;
+  font: 800 26px/1.05 var(--head);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.gem-std-card p {
+  margin: 0;
+  color: #d6ddf0;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+/* --- 8-Condition Local SEO Grid --- */
+.gem-cond-grid {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 580px) {
+  .gem-cond-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .gem-cond-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+.gem-cond-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.gem-cond-card a:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(6,32,92,.08);
+}
+.gem-cond-kicker {
+  font: 700 11.5px/1 var(--body);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--orange-dk);
+  margin-bottom: 6px;
+}
+html body[class] .gem-cond-card h3 {
+  font: 800 24px/1.05 var(--head);
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gem-cond-card h3 svg {
+  width: 18px;
+  height: 18px;
+  color: var(--orange-dk);
+  flex: none;
+}
+.gem-cond-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+/* --- Non-Doctor Recovery Spotlight (Big Idea #1 on Homepage) --- */
+.gem-recovery {
+  background: linear-gradient(180deg, #06205C 0%, #0A1A3F 100%);
+  color: #fff;
+  padding: 64px 0;
+}
+html body[class] .gem-recovery h2 {
+  color: #fff;
+}
+html body[class] .gem-recovery .lead {
+  color: #dbe3f5;
+  max-width: 66ch;
+}
+.gem-rec-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+@media (min-width: 720px) {
+  .gem-rec-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1060px) {
+  .gem-rec-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.gem-rec-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.gem-rec-pic {
+  aspect-ratio: 16/10;
+  background: #031640;
+  overflow: hidden;
+}
+.gem-rec-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gem-rec-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.gem-rec-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+html body[class] .gem-rec-card h3 {
+  color: #fff;
+  font: 800 24px/1.05 var(--head);
+  text-transform: uppercase;
+  margin: 0;
+}
+.gem-rec-price {
+  font: 800 22px/1 var(--head);
+  color: var(--orange);
+  white-space: nowrap;
+}
+.gem-rec-member {
+  display: inline-block;
+  font: 700 12px/1.2 var(--body);
+  color: #ffc878;
+  margin-bottom: 10px;
+}
+.gem-rec-body p {
+  color: #d6ddf0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  flex: 1;
+}
+.gem-rec-link {
+  color: #fff;
+  font: 700 14.5px/1.2 var(--body);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid var(--orange);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+.gem-rec-banner {
+  margin-top: 26px;
+  background: rgba(239,137,3,.14);
+  border: 1.5px solid rgba(239,137,3,.5);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.gem-rec-banner strong {
+  display: block;
+  font: 800 24px/1.05 var(--head);
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.gem-rec-banner p {
+  margin: 0;
+  color: #f3f6fc;
+  font-size: 15.5px;
+  max-width: 60ch;
+}
+
+/* --- Tailored Dual CTA Box on Service & Add-On Pages --- */
+.gem-addon-box {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 26px 0;
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .gem-addon-box { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+.gem-addon-col {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  padding: 18px;
+}
+.gem-addon-col.hi {
+  border-color: var(--orange);
+  background: rgba(239,137,3,.13);
+}
+.gem-addon-tag {
+  font: 700 11.5px/1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 6px;
+}
+html body[class] .gem-addon-col h3 {
+  color: #fff;
+  font: 800 24px/1.05 var(--head);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.gem-addon-col p {
+  color: #dbe3f5;
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+.gem-addon-col .btn {
+  min-height: 46px;
+  font-size: 15px;
+  padding: 0 18px;
+}
+
+/* --- Membership Savings & Perks Strip --- */
+.gem-mem-savings {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0 30px;
+}
+@media (min-width: 720px) {
+  .gem-mem-savings { grid-template-columns: repeat(3, 1fr); }
+}
+.gem-sav-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 18px;
+}
+.gem-sav-card b {
+  display: block;
+  font: 800 26px/1.05 var(--head);
+  color: var(--navy);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.gem-sav-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+/* --- Pre-Booking ChiroTouch Guest Micro-Bridge Modal --- */
+.gem-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(6,20,56,.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.gem-modal-bg[hidden] { display: none !important; }
+.gem-modal {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 14px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(3,22,64,.35);
+  border: 1px solid var(--line);
+}
+.gem-modal-head {
+  background: var(--navy);
+  color: #fff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gem-modal-head h2 {
+  color: #fff;
+  font-size: 28px;
+  margin: 0;
+}
+.gem-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.gem-modal-body {
+  padding: 20px;
+}
+.gem-modal-steps {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  counter-reset: mb;
+}
+.gem-modal-steps li {
+  counter-increment: mb;
+  position: relative;
+  padding: 12px 14px 12px 48px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.42;
+}
+.gem-modal-steps li::before {
+  content: counter(mb);
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--navy-ink);
+  font: 800 14px/1 var(--body);
+  display: grid;
+  place-items: center;
+}
+.gem-modal-steps b { color: var(--navy); }
+.gem-modal-actions {
+  display: grid;
+  gap: 10px;
+}
+.gem-modal-actions .btn { width: 100%; }
+.gem-modal-divider {
+  border-top: 1px solid var(--line);
+  margin: 18px 0 14px;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.gem-modal-divider a {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* --- Multi-column dropdown for 8 conditions --- */
+.dd-menu.dd-wide {
+  min-width: 280px;
+}
+@media (min-width: 1060px) {
+  .dd-menu.dd-cols {
+    min-width: 440px;
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 8px;
+  }
+  .dd:hover .dd-menu.dd-cols,
+  .dd:focus-within .dd-menu.dd-cols,
+  .dd.open .dd-menu.dd-cols {
+    display: grid;
+  }
+}
+
+/* --- App Hub Cards --- */
+.gem-app-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+@media (min-width: 760px) {
+  .gem-app-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.gem-app-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.gem-app-card h3 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+.gem-app-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* --- Guided Concierge Category Chips inside Helper --- */
+.exh-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.exh-cat-btn {
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 11px;
+  cursor: pointer;
+  color: var(--navy);
+  font: 700 13.5px/1.25 var(--body);
+  transition: border-color .15s, background .15s;
+}
+.exh-cat-btn:hover,
+.exh-cat-btn:focus-visible {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+.exh-cat-btn small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* --- Clean Draft Callout --- */
+.gem-draft-box {
+  background: #fffbe6;
+  border: 2px dashed #d9a400;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 24px 0;
+  color: #5a4300;
+}
+.gem-draft-box h3 { color: #5a4300; margin-bottom: 8px; }
+
+/* r13: no sideways scroll on small phones (320-400px) */
+.gem-addon-box{grid-template-columns:minmax(0,1fr)}
+.gem-addon-box>*,.gem-addon-col>*{min-width:0}
+@media (min-width:720px){.gem-addon-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:520px){
+  main .btn,section .btn,.gem-addon-col .btn{white-space:normal;max-width:100%;height:auto;min-height:46px;padding-top:10px;padding-bottom:10px;text-align:center;line-height:1.2}
+  main .btn svg,section .btn svg{flex:none}
+}
