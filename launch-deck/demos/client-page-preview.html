@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What It's Like To Be A Client (Sample Client Page, Numbers Hidden)</title>
+  <style>
+    :root {
+      --navy: #1F3A5F;
+      --navy-dark: #162B47;
+      --navy-soft: #EEF3F8;
+      --accent: #B5532A;
+      --accent-dark: #94411E;
+      --accent-soft: #FDF3EE;
+      --white: #FFFFFF;
+      --surface: #F7F9FB;
+      --border: #D9DEE4;
+      --ink: #0F172A;
+      --muted: #475569;
+      --emerald: #047857;
+      --emerald-soft: #ECFDF5;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--surface);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-pill {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+      color: var(--white);
+      border-color: var(--navy-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      color: var(--white);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-back {
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .kbd {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 32px 44px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .hero-copy .subtitle {
+      margin-top: 6px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    /* Portal Shell */
+    .portal-shell {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .portal-head {
+      background: var(--navy);
+      color: var(--white);
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .portal-client-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #FCD6C5;
+    }
+
+    .portal-client-name {
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .privacy-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .toggle-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn:hover { background: var(--navy-soft); }
+
+    .portal-body {
+      padding: 28px 30px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* At a Glance Grid */
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .glance-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .glance-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .glance-val {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .glance-val.masked {
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #E2E8F0;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+
+    .glance-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Active Builds */
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .build-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .build-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .build-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .build-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Ask Your Genie Interactive Box */
+    .genie-box {
+      background: var(--navy-soft);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .genie-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .genie-header h2 {
+      font-family: var(--serif);
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    .genie-header span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .prompt-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .prompt-pill {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-align: left;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prompt-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .prompt-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .pill-num {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .prompt-pill.active .pill-num { color: #FCD6C5; }
+
+    .genie-answer {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 156px;
+      transition: opacity 0.18s ease;
+    }
+
+    .genie-answer.loading { opacity: 0.45; }
+
+    .ans-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ans-q {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .ans-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ans-body {
+      font-size: 16px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ans-quote {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .ans-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .ans-bullets li::before {
+      content: "-> ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .custom-ask {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .custom-input {
+      flex: 1;
+      min-width: 240px;
+      font-family: var(--sans);
+      font-size: 15px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .custom-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    @media (max-width: 960px) {
+      .glance-grid, .builds-grid, .prompt-pills { grid-template-columns: 1fr; }
+      .stage { padding: 20px 18px 32px; }
+      .portal-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-pill">2 Guys and a Genie</span>
+      <span class="brand-sub">Stage Proof Module 04: Private Client Page Preview</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-back" id="backBtn" type="button">
+        Back to Deck <span class="kbd">ESC</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-row">
+      <div class="hero-copy">
+        <div class="eyebrow">Client Experience Preview</div>
+        <h1>What It's Like To Be A Client</h1>
+        <p class="subtitle">One clean private home page for your business. No login maze, no confusing charts, just answers.</p>
+      </div>
+    </section>
+
+    <section class="portal-shell">
+      <div class="portal-head">
+        <div>
+          <div class="portal-client-kicker">Your Business At A Glance</div>
+          <div class="portal-client-name">Fishers Home Services - Sample</div>
+        </div>
+        <div class="privacy-controls">
+          <span class="privacy-badge" id="privacyBadge">Stage Mode: Client Numbers Hidden</span>
+          <button class="toggle-btn" id="toggleNumbersBtn" type="button">Show Sample Numbers</button>
+        </div>
+      </div>
+
+      <div class="portal-body">
+        <!-- SECTION 1: AT A GLANCE -->
+        <div>
+          <div class="section-title">Your Business At A Glance</div>
+          <div class="glance-grid">
+            <div class="glance-card">
+              <div class="glance-label">After-Hours Calls Caught (7 Days)</div>
+              <div class="glance-val masked" data-hidden="Numbers Hidden on Stage" data-sample="11 Calls Caught">Numbers Hidden on Stage</div>
+              <div class="glance-sub">Every caller got a reply in under 15 seconds</div>
+            </div>
+            <div class="glance-card">
+              <div class="glance-label">Booked Jobs From Follow-Up</div>
+              <div class="glance-val masked" data-hidden="Numbers Hidden on Stage" data-sample="9 Jobs Booked">Numbers Hidden on Stage</div>
+              <div class="glance-sub">Booked without the owner returning voicemails at night</div>
+            </div>
+            <div class="glance-card">
+              <div class="glance-label">New 5-Star Google Reviews</div>
+              <div class="glance-val masked" data-hidden="Numbers Hidden on Stage" data-sample="+14 This Month">Numbers Hidden on Stage</div>
+              <div class="glance-sub">Automatic polite follow-up after every completed job</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: ACTIVE BUILDS -->
+        <div>
+          <div class="section-title">Active Builds Running For You</div>
+          <div class="builds-grid">
+            <div class="build-card">
+              <div class="build-top">
+                <div class="build-name">Site Live</div>
+                <span class="live-pill"><span class="live-dot"></span>Live</span>
+              </div>
+              <p class="build-desc">Mobile-first homepage with 3-second clarity, real local photos, and 1-tap booking.</p>
+            </div>
+
+            <div class="build-card">
+              <div class="build-top">
+                <div class="build-name">Genie Answering</div>
+                <span class="live-pill"><span class="live-dot"></span>24/7 Active</span>
+              </div>
+              <p class="build-desc">Answers missed calls and after-hours questions by text in under 15 seconds.</p>
+            </div>
+
+            <div class="build-card">
+              <div class="build-top">
+                <div class="build-name">Review Engine Running</div>
+                <span class="live-pill"><span class="live-dot"></span>Running</span>
+              </div>
+              <p class="build-desc">Sends a friendly 1-tap review invite to happy homeowners right after job completion.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: ASK YOUR GENIE -->
+        <div class="genie-box">
+          <div class="genie-header">
+            <h2>Ask Your Genie</h2>
+            <span>Click any sample owner question below for an instant plain-English answer</span>
+          </div>
+
+          <div class="prompt-pills">
+            <button class="prompt-pill active" data-q="calls" type="button">
+              <span class="pill-num">Sample Question 1</span>
+              <span>"How many calls did we catch after 5 PM this week?"</span>
+            </button>
+            <button class="prompt-pill" data-q="promo" type="button">
+              <span class="pill-num">Sample Question 2</span>
+              <span>"Draft a winter promo text for past customers"</span>
+            </button>
+            <button class="prompt-pill" data-q="fix" type="button">
+              <span class="pill-num">Sample Question 3</span>
+              <span>"What should we fix next?"</span>
+            </button>
+          </div>
+
+          <div class="genie-answer" id="genieAnswer">
+            <div class="ans-head">
+              <span class="ans-q" id="ansQuestion">"How many calls did we catch after 5 PM this week?"</span>
+              <span class="ans-tag">Instant Genie Answer (Sample)</span>
+            </div>
+            <div class="ans-body" id="ansBody">
+              <p><strong>You caught 11 after-hours calls between Monday and Thursday after 5:00 PM.</strong></p>
+              <ul class="ans-bullets">
+                <li>Average first text response time: 13 seconds (before callers dialed a second company).</li>
+                <li>7 homeowners replied right away and shared what they needed.</li>
+                <li>4 booked directly onto the morning dispatch board; 3 are queued for an 8:00 AM callback.</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="custom-ask" id="customForm">
+            <input class="custom-input" id="customInput" type="text" placeholder="Or type any plain-English owner question to test..." />
+            <button class="btn btn-primary" type="submit">Ask Genie -&gt;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Numbers Hidden Toggle
+      let revealed = false;
+      const toggleBtn = document.getElementById('toggleNumbersBtn');
+      const privacyBadge = document.getElementById('privacyBadge');
+      const glanceVals = document.querySelectorAll('.glance-val');
+
+      toggleBtn.addEventListener('click', () => {
+        revealed = !revealed;
+        glanceVals.forEach((el) => {
+          if (revealed) {
+            el.textContent = el.dataset.sample;
+            el.classList.remove('masked');
+          } else {
+            el.textContent = el.dataset.hidden;
+            el.classList.add('masked');
+          }
+        });
+        privacyBadge.textContent = revealed
+          ? 'Stage Mode: Illustrative Sample Numbers'
+          : 'Stage Mode: Client Numbers Hidden';
+        toggleBtn.textContent = revealed ? 'Hide Numbers Again' : 'Show Sample Numbers';
+      });
+
+      // Ask Your Genie interactive answers
+      const responses = {
+        calls: {
+          q: '"How many calls did we catch after 5 PM this week?"',
+          html: '<p><strong>You caught 11 after-hours calls between Monday and Thursday after 5:00 PM.</strong></p>' +
+            '<ul class="ans-bullets">' +
+            '<li>Average first text response time: 13 seconds (before callers dialed a second company).</li>' +
+            '<li>7 homeowners replied right away and shared what they needed.</li>' +
+            '<li>4 booked directly onto the morning dispatch board; 3 are queued for an 8:00 AM callback.</li>' +
+            '</ul>'
+        },
+        promo: {
+          q: '"Draft a winter promo text for past customers"',
+          html: '<p><strong>Ready-to-send plain-English check-in (short, warm, zero hype):</strong></p>' +
+            '<div class="ans-quote">"Hey [First Name], cold weather is rolling into Fishers next week. We opened 8 quick winter tune-up spots for past customers before the freeze hits. Want me to grab one for you? Just reply YES."</div>' +
+            '<ul class="ans-bullets">' +
+            '<li>Best send window: Tuesday at 9:30 AM (highest reply rate).</li>' +
+            '<li>Nothing sends until you say Yes.</li>' +
+            '</ul>'
+        },
+        fix: {
+          q: '"What should we fix next?"',
+          html: '<p><strong>One high-impact move this week: Add a 3-Price Good / Better / Best menu to your winter tune-up quote.</strong></p>' +
+            '<ul class="ans-bullets">' +
+            '<li>Your website and after-hours answering are already catching leads cleanly.</li>' +
+            '<li>Right now, tune-up customers only see one single price, leaving easy upgrades on the table.</li>' +
+            '<li>Adding a Better and Best option typically lifts average ticket without adding a single extra truck roll.</li>' +
+            '</ul>'
+        }
+      };
+
+      const pills = document.querySelectorAll('.prompt-pill');
+      const ansBox = document.getElementById('genieAnswer');
+      const ansQuestion = document.getElementById('ansQuestion');
+      const ansBody = document.getElementById('ansBody');
+
+      function showAnswer(questionText, htmlContent) {
+        ansBox.classList.add('loading');
+        setTimeout(() => {
+          ansQuestion.textContent = questionText;
+          ansBody.innerHTML = htmlContent;
+          ansBox.classList.remove('loading');
+        }, 160);
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          const item = responses[pill.dataset.q];
+          showAnswer(item.q, item.html);
+        });
+      });
+
+      // Custom input support
+      const form = document.getElementById('customForm');
+      const input = document.getElementById('customInput');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        pills.forEach((p) => p.classList.remove('active'));
+        const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        showAnswer(
+          '"' + safeText + '"',
+          '<p><strong>Sample Genie Response:</strong> On a live client page, your Genie checks your actual calls, calendar, reviews, and past customer list to give you a direct plain-English answer in seconds.</p>' +
+          '<ul class="ans-bullets">' +
+          '<li>Zero dashboards to hunt through.</li>' +
+          '<li>Drafts messages for your approval, never sends without your Yes.</li>' +
+          '</ul>'
+        );
+        input.value = '';
+      });
+
+      // Back to Deck + ESC
+      function closeOrBack() {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'close-demo' }, '*');
+        } else if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '../index.html';
+        }
+      }
+
+      document.getElementById('backBtn').addEventListener('click', closeOrBack);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeOrBack();
+      });
+    })();
+  </script>
+</body>
+</html>

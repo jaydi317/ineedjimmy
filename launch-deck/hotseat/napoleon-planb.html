@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hot Seat A: Plan B Lawn &amp; Property Services (Napoleon R)</title>
+  <style>
+    :root {
+      --navy: #1F3A5F;
+      --navy-dark: #152843;
+      --terracotta: #B5532A;
+      --terracotta-hover: #994320;
+      --white: #FFFFFF;
+      --surface: #F7F9FB;
+      --border: #D9DEE4;
+      --emerald: #047857;
+      --emerald-bg: #ECFDF5;
+      --red: #B91C1C;
+      --red-bg: #FEF2F2;
+      --text: #111827;
+      --muted: #4B5563;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 58, 95, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Stage Control Bar */
+    .stage-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--terracotta);
+      padding: 12px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .stage-bar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-hotseat {
+      background: var(--terracotta);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .stage-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      /* instant stage render */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 1; }
+      to { opacity: 1; }
+    }
+
+    /* Section Headers */
+    .stage-header {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow.red {
+      color: var(--red);
+    }
+
+    .eyebrow.emerald {
+      color: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.12;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: clamp(16px, 1.45vw, 20px);
+      color: var(--muted);
+      max-width: 900px;
+    }
+
+    /* View 1: Leak Audit Cards */
+    .leaks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .audit-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .leak-tag {
+      display: inline-block;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #FECACA;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .audit-card h2 {
+      font-size: 21px;
+      line-height: 1.25;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .evidence-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .evidence-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .dummy-quote {
+      background: var(--white);
+      border-left: 3px solid var(--red);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .dummy-quote strong {
+      color: var(--red);
+    }
+
+    .broken-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #1F2937;
+      color: #FCA5A5;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .leak-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .leak-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .x-mark {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red-bg);
+      color: var(--red);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .ai-prompt-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .ai-result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .ai-result-row.missing {
+      background: var(--red-bg);
+      border-color: #FCA5A5;
+      color: var(--red);
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    .impact-note {
+      font-size: 14px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .impact-note strong {
+      color: var(--text);
+    }
+
+    /* Callout Bar */
+    .stage-cta-bar {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-cta-bar p {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-hover);
+      box-shadow: 0 6px 16px rgba(181, 83, 42, 0.28);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--navy);
+    }
+
+    /* View 2: Rebuilt Site Frame */
+    .mockup-frame {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(31, 58, 95, 0.11);
+    }
+
+    .browser-bar {
+      background: #EDF1F5;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .browser-url {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 4px solid var(--emerald);
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .site-nav-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .trust-chip {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      padding: 32px;
+      align-items: start;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(28px, 2.8vw, 40px);
+      line-height: 1.1;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin: 12px 0 14px;
+    }
+
+    .hero-sub {
+      font-size: 19px;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .promise-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .promise-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .promise-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .services-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .service-pill {
+      background: #EEF2F7;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .proof-quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .stars {
+      color: #D97706;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .quote-card p {
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .quote-card footer {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    /* Calculator Card */
+    .calc-card {
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(31, 58, 95, 0.1);
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .calc-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .calc-timer {
+      background: var(--terracotta);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .option-pill {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .option-pill:hover {
+      border-color: var(--navy);
+    }
+
+    .option-pill.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .option-pill.selected span {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 16px;
+    }
+
+    .tier-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 11px;
+      text-align: center;
+    }
+
+    .tier-card.featured {
+      border-color: var(--terracotta);
+      background: #FFF9F6;
+      box-shadow: 0 4px 12px rgba(181, 83, 42, 0.12);
+    }
+
+    .tier-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tier-card.featured .tier-name {
+      color: var(--terracotta);
+    }
+
+    .tier-price {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .tier-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .sms-preview {
+      display: none;
+      margin-top: 16px;
+      background: var(--white);
+      border: 1.5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .sms-preview.visible {
+      display: block;
+      /* instant stage render */
+    }
+
+    .sms-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald);
+      letter-spacing: 0.05em;
+    }
+
+    .sms-bubble {
+      background: var(--emerald-bg);
+      color: #064E3B;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* View 3: Review Reply & Nextdoor */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .reviewer-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .reviewer-btn {
+      flex: 1;
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .reviewer-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .incoming-review {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .incoming-review blockquote {
+      font-size: 17px;
+      color: var(--text);
+      font-weight: 500;
+      margin: 8px 0 12px;
+      line-height: 1.5;
+    }
+
+    .incoming-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .output-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .output-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .output-card.nextdoor {
+      border-left-color: var(--navy);
+    }
+
+    .output-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .output-badge {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .output-badge.emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .output-badge.navy {
+      background: #E8EFF7;
+      color: var(--navy);
+    }
+
+    .output-text {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.6;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .keyword-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .placeholder-state {
+      background: var(--white);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 42px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .placeholder-state strong {
+      display: block;
+      font-size: 19px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .hotkey-hint {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .leaks-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stage-bar {
+        padding: 12px 14px;
+      }
+      .container {
+        padding: 18px 14px 36px;
+      }
+      .hero-grid {
+        padding: 20px 16px;
+      }
+      .promise-grid,
+      .proof-quotes,
+      .pill-row,
+      .tier-grid,
+      .two-col-inputs {
+        grid-template-columns: 1fr;
+      }
+      .tab-btn {
+        font-size: 13px;
+        padding: 8px 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="stage-bar">
+    <div class="stage-bar-inner">
+      <div class="stage-brand">
+        <span class="badge-hotseat">Hot Seat Option A</span>
+        <div>
+          <div class="stage-title">Plan B Lawn &amp; Property Services</div>
+          <div class="stage-sub">Napoleon R | Fishers, IN</div>
+        </div>
+      </div>
+      <nav class="tab-bar" aria-label="Demo Views">
+        <button class="tab-btn active" data-view="leaks" onclick="switchView('leaks')">1. What Fishers Sees Today (The Leaks)</button>
+        <button class="tab-btn" data-view="rebuilt" onclick="switchView('rebuilt')">2. Rebuilt Plan B Fishers + Live 60-Sec Quote Calculator</button>
+        <button class="tab-btn" data-view="reviews" onclick="switchView('reviews')">3. Instant Local-SEO Review Reply</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: THE LEAKS -->
+    <section id="view-leaks" class="view-panel active">
+      <div class="stage-header">
+        <span class="eyebrow red">Live Public Audit | Fishers, IN</span>
+        <h1>49 five-star reviews in the real world. Three silent leaks online.</h1>
+        <p class="lead">Napoleon R built a loyal local crew in Fishers since 2021. Right now, homeowners and AI search engines see two conflicting websites and zero local proof.</p>
+      </div>
+
+      <div class="leaks-grid">
+        <!-- Leak 1 -->
+        <article class="audit-card">
+          <div>
+            <span class="leak-tag">Leak 1: Forgotten Twin Site</span>
+            <h2>Second WordPress site shows fake reviews and broken code</h2>
+            <div class="evidence-box">
+              <div class="evidence-url">planblandscaping.com</div>
+              <div class="dummy-quote">
+                <strong>Dummy Testimonial:</strong> "Michael Johnson / Company Name"
+              </div>
+              <div class="dummy-quote">
+                <strong>Dummy Testimonial:</strong> "Sarah Williams / Company Name"
+              </div>
+              <div class="broken-code">[sureforms id='724']</div>
+            </div>
+          </div>
+          <p class="impact-note"><strong>What it costs:</strong> Fishers homeowners searching for Plan B land on an unfinished template with broken form code instead of Napoleon R's real work.</p>
+        </article>
+
+        <!-- Leak 2 -->
+        <article class="audit-card">
+          <div>
+            <span class="leak-tag">Leak 2: Main Site Lead Gaps</span>
+            <h2>Main quote form misses phone, address, and tracking</h2>
+            <div class="evidence-box">
+              <div class="evidence-url">planblandscapes.com</div>
+              <ul class="leak-list">
+                <li><span class="x-mark">X</span><span>Quote form has <strong>no phone number</strong> field for fast text follow-up.</span></li>
+                <li><span class="x-mark">X</span><span>Quote form has <strong>no property address</strong> field to size the yard.</span></li>
+                <li><span class="x-mark">X</span><span><strong>Zero tracking pixels</strong> installed to retarget visitors who browse and leave.</span></li>
+                <li><span class="x-mark">X</span><span>Zero reviews displayed on the homepage.</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="impact-note"><strong>What it costs:</strong> Ready-to-buy homeowners cannot get a fast ballpark, and every missed visit disappears forever.</p>
+        </article>
+
+        <!-- Leak 3 -->
+        <article class="audit-card">
+          <div>
+            <span class="leak-tag">Leak 3: AI Search Blind Spot</span>
+            <h2>49 five-star reviews, yet AI recommends competitors</h2>
+            <div class="evidence-box">
+              <div class="ai-prompt-box">Gemini Prompt: "Best lawn care near Fishers, Indiana?"</div>
+              <div class="ai-result-row"><span>1. SunBlest Lawn Care</span><span>Recommended</span></div>
+              <div class="ai-result-row"><span>2. A Classic Cut</span><span>Recommended</span></div>
+              <div class="ai-result-row"><span>3. Calvin Landscape</span><span>Recommended</span></div>
+              <div class="ai-result-row missing"><span>Plan B Lawn &amp; Property Services</span><span>Not Mentioned</span></div>
+            </div>
+          </div>
+          <p class="impact-note"><strong>What it costs:</strong> AI tools pull from structured local pages and fresh keyword-rich replies. Right now, competitors collect those calls first.</p>
+        </article>
+      </div>
+
+      <div class="stage-cta-bar">
+        <p>What happens when we fix all three leaks in one clean Fishers homepage?</p>
+        <button class="btn-primary" onclick="switchView('rebuilt')">Show Rebuilt Plan B Site + Live Calculator -&gt;</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: REBUILT PLAN B + 60-SEC CALCULATOR -->
+    <section id="view-rebuilt" class="view-panel">
+      <div class="mockup-frame">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="browser-url">planblandscapes.com - Fishers &amp; Carmel Edition</div>
+          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Mobile + Desktop Ready</span>
+        </div>
+
+        <div class="site-nav">
+          <div class="site-logo">
+            <div class="logo-mark">PB</div>
+            <div class="logo-text">
+              <strong>Plan B Lawn &amp; Property Services</strong>
+              <span>Family-Owned in Fishers | Serving Fishers, Carmel &amp; Noblesville</span>
+            </div>
+          </div>
+          <div class="site-nav-badges">
+            <span class="trust-chip">49 Five-Star Reviews</span>
+            <span class="trust-chip">Serving Fishers Since 2021</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Hero Copy -->
+          <div class="hero-copy">
+            <span class="eyebrow emerald">Your First-Choice Local Crew</span>
+            <h2>Fishers &amp; Carmel's 5-Star Local Crew.</h2>
+            <p class="hero-sub">49 Five-Star Reviews. Your Yard Price in 60 Seconds.</p>
+            <p class="hero-desc">Reliable weekly mowing, clean spring mulch beds, and fall aeration from Napoleon R's dedicated local team. Upfront ballpark pricing before we ever knock on your door.</p>
+
+            <div class="promise-grid">
+              <div class="promise-item">
+                <strong>On-Time Promise</strong>
+                <span>Scheduled day text alert before our crew rolls up.</span>
+              </div>
+              <div class="promise-item">
+                <strong>Background-Checked</strong>
+                <span>Respectful local crew you trust around your yard.</span>
+              </div>
+              <div class="promise-item">
+                <strong>Zero Contracts</strong>
+                <span>Simple recurring service or one-time seasonal projects.</span>
+              </div>
+            </div>
+
+            <div class="services-strip">
+              <span class="service-pill">Weekly Mowing</span>
+              <span class="service-pill">Spring Mulch &amp; Beds</span>
+              <span class="service-pill">Aeration &amp; Overseeding</span>
+              <span class="service-pill">Shrubs &amp; Cleanups</span>
+            </div>
+
+            <div class="proof-quotes">
+              <div class="quote-card">
+                <div class="stars">***** 5.0</div>
+                <p>"Napoleon R and his team are dedicated to beautifying your lawn and offering the best in service."</p>
+                <footer>Tushunia L. - 2+ Year Repeat Client</footer>
+              </div>
+              <div class="quote-card">
+                <div class="stars">***** 5.0</div>
+                <p>"They went above and beyond and are always prompt! Got our new yard looking sharp right away."</p>
+                <footer>Zach D. - Local Homeowner</footer>
+              </div>
+            </div>
+          </div>
+
+          <!-- Working 60-Second Quote Calculator -->
+          <div class="calc-card">
+            <div class="calc-header">
+              <h3>60-Second Yard &amp; Mulch Quote</h3>
+              <span class="calc-timer">Live Instant Estimate</span>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">1. Select Your Lot Size</span>
+              <div class="pill-row" id="lot-pills">
+                <button type="button" class="option-pill selected" data-lot="standard" onclick="selectLot('standard')">Standard<span>Up to 1/4 Acre</span></button>
+                <button type="button" class="option-pill" data-lot="large" onclick="selectLot('large')">Large<span>1/4 to 1/2 Acre</span></button>
+                <button type="button" class="option-pill" data-lot="estate" onclick="selectLot('estate')">Estate<span>1/2 Acre+</span></button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Pick Your Service</span>
+              <div class="pill-row" id="service-pills">
+                <button type="button" class="option-pill selected" data-service="mowing" onclick="selectService('mowing')">Weekly Mowing<span>Mow, Trim, Blow</span></button>
+                <button type="button" class="option-pill" data-service="mulch" onclick="selectService('mulch')">Spring Mulch<span>Beds &amp; Edging</span></button>
+                <button type="button" class="option-pill" data-service="aeration" onclick="selectService('aeration')">Aeration<span>&amp; Yard Cleanup</span></button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. Property City &amp; First Name</span>
+              <div class="two-col-inputs">
+                <select id="planb-city" class="select-input" onchange="updateQuote()">
+                  <option value="Fishers">Fishers</option>
+                  <option value="Carmel">Carmel</option>
+                  <option value="Noblesville">Noblesville</option>
+                  <option value="North Indianapolis">North Indianapolis</option>
+                </select>
+                <input type="text" id="planb-name" class="text-input" placeholder="First Name (e.g. Jordan)" value="Jordan" oninput="updateQuote()">
+              </div>
+            </div>
+
+            <div class="tier-grid" id="planb-tiers">
+              <div class="tier-card">
+                <div class="tier-name">Good</div>
+                <div class="tier-price" id="tier-good-price">$42 - $48</div>
+                <div class="tier-desc" id="tier-good-desc">Weekly mow, string trim, and hard-surface blow off.</div>
+              </div>
+              <div class="tier-card featured">
+                <div class="tier-name">Better (Most Popular)</div>
+                <div class="tier-price" id="tier-better-price">$54 - $62</div>
+                <div class="tier-desc" id="tier-better-desc">Weekly mow plus crisp steel edging and bed weed touch-up.</div>
+              </div>
+              <div class="tier-card">
+                <div class="tier-name">Best</div>
+                <div class="tier-price" id="tier-best-price">$72 - $84</div>
+                <div class="tier-desc" id="tier-best-desc">Complete lawn care, shrub trim, and seasonal priority crew.</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" style="width:100%;" onclick="showSmsConfirmation()">Lock Ballpark Quote &amp; Preview Instant Text Reply</button>
+
+            <div id="sms-box" class="sms-preview">
+              <div class="sms-top">
+                <span>Instant SMS Confirmation Preview</span>
+                <span>Delivered in 14 sec</span>
+              </div>
+              <div class="sms-bubble" id="sms-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: INSTANT LOCAL-SEO REVIEW REPLY -->
+    <section id="view-reviews" class="view-panel">
+      <div class="stage-header">
+        <span class="eyebrow emerald">Local SEO &amp; Neighborhood Trust</span>
+        <h1>One click turns every 5-star review into Fishers Google rankings.</h1>
+        <p class="lead">Instead of a one-line "thanks," Napoleon R can reply in his authentic voice with Fishers and Carmel service keywords, plus share a helpful Nextdoor tip.</p>
+      </div>
+
+      <div class="review-grid">
+        <div class="panel-card">
+          <h2>1. Pick a Real Customer Reputation Theme</h2>
+          <div class="reviewer-tabs">
+            <button type="button" class="reviewer-btn active" id="rev-btn-1" onclick="selectReview(0)">Long-Term Fishers Client</button>
+            <button type="button" class="reviewer-btn" id="rev-btn-2" onclick="selectReview(1)">New Move-In Rescue</button>
+          </div>
+
+          <div class="incoming-review">
+            <div class="stars">***** 5.0 Google Review</div>
+            <blockquote id="review-snippet"></blockquote>
+            <div class="incoming-meta" id="review-author"></div>
+          </div>
+
+          <button type="button" class="btn-primary" style="width:100%;" onclick="generateReviewOutputs()">Generate Local-SEO Google Reply + Nextdoor Tip</button>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px;">Built to match Napoleon R's proud, respectful voice while signaling local services to Google and AI search.</p>
+        </div>
+
+        <div id="review-output-area">
+          <div class="placeholder-state" id="review-placeholder">
+            <strong>Click the button to generate both posts live</strong>
+            <span>Creates a Fishers/Carmel keyword-rich Google review reply + a non-salesy Nextdoor seasonal tip.</span>
+          </div>
+
+          <div class="output-stack" id="review-results" style="display:none;">
+            <div class="output-card">
+              <div class="output-head">
+                <span class="output-badge emerald">Google Business Profile Reply (Local SEO)</span>
+                <button type="button" class="btn-secondary" onclick="copyText('google-reply-text', this)">Copy Reply</button>
+              </div>
+              <div class="output-text" id="google-reply-text"></div>
+              <div class="keyword-strip">
+                <span class="kw-pill">Fishers, IN</span>
+                <span class="kw-pill">Carmel Lawn Care</span>
+                <span class="kw-pill">Weekly Mowing</span>
+                <span class="kw-pill">Spring Mulch &amp; Aeration</span>
+              </div>
+            </div>
+
+            <div class="output-card nextdoor">
+              <div class="output-head">
+                <span class="output-badge navy">Non-Salesy Nextdoor Seasonal Tip</span>
+                <button type="button" class="btn-secondary" onclick="copyText('nextdoor-post-text', this)">Copy Post</button>
+              </div>
+              <div class="output-text" id="nextdoor-post-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hotkey-hint">Stage tip: Press keys 1, 2, or 3 to jump between views instantly.</div>
+  </main>
+
+  <script>
+    let currentLot = 'standard';
+    let currentService = 'mowing';
+    let currentReviewIndex = 0;
+
+    const pricingData = {
+      mowing: {
+        unit: '/ visit',
+        standard: {
+          good: ['$42 - $48', 'Weekly mow, string trim, and hard-surface blow off.'],
+          better: ['$54 - $62', 'Weekly mow plus crisp steel edging and bed weed touch-up.'],
+          best: ['$72 - $84', 'Complete lawn care, shrub trim, and priority weather scheduling.']
+        },
+        large: {
+          good: ['$55 - $65', 'Weekly mow, full fence-line trim, and walkway cleanup.'],
+          better: ['$68 - $78', 'Weekly mow plus crisp steel edging and mulch bed touch-up.'],
+          best: ['$88 - $105', 'Full turf maintenance, shrub shaping, and seasonal priority crew.']
+        },
+        estate: {
+          good: ['$75 - $95', 'Commercial-grade mow, perimeter trim, and clean blow off.'],
+          better: ['$95 - $115', 'Weekly estate mow plus deep edging and bed detail care.'],
+          best: ['$125 - $155', 'All-inclusive estate grounds care with seasonal add-on priority.']
+        }
+      },
+      mulch: {
+        unit: 'project',
+        standard: {
+          good: ['$390 - $490', '3 to 4 yards hardwood mulch installed with light bed tidy.'],
+          better: ['$580 - $720', '5 to 6 yards fresh mulch, deep hand edging, and weed barrier prep.'],
+          best: ['$850 - $1,050', 'Full bed refresh, deep edging, shrub trimming, and full haul-away.']
+        },
+        large: {
+          good: ['$590 - $740', '5 to 6 yards hardwood mulch installed with bed cleanout.'],
+          better: ['$820 - $1,020', '7 to 8 yards fresh mulch, crisp spade edge, and weed prevention.'],
+          best: ['$1,180 - $1,480', 'Complete bed makeover, ornamental pruning, and debris haul-away.']
+        },
+        estate: {
+          good: ['$890 - $1,150', '8 to 10 yards installed across front and side foundation beds.'],
+          better: ['$1,250 - $1,580', '10 to 12 yards installed with deep edging and bed weeding.'],
+          best: ['$1,750 - $2,250', 'Full estate mulch refresh, shrub sculpting, and total cleanup.']
+        }
+      },
+      aeration: {
+        unit: 'project',
+        standard: {
+          good: ['$145 - $185', 'Deep core aeration to relieve Indiana clay compaction.'],
+          better: ['$245 - $295', 'Core aeration plus premium tall fescue overseeding.'],
+          best: ['$365 - $440', 'Aeration, overseeding, starter fertilizer, and full leaf cleanup.']
+        },
+        large: {
+          good: ['$195 - $245', 'Full-yard core aeration across front, back, and side lawns.'],
+          better: ['$325 - $395', 'Core aeration plus thick tall fescue overseeding coverage.'],
+          best: ['$485 - $590', 'Complete aeration, overseeding, starter feed, and seasonal cleanup.']
+        },
+        estate: {
+          good: ['$285 - $360', 'Heavy-duty core aeration for large Hamilton County lots.'],
+          better: ['$465 - $580', 'Full estate aeration plus dense shade and sun fescue seed blend.'],
+          best: ['$695 - $860', 'Aeration, overseeding, starter fertilizer, and full property cleanup.']
+        }
+      }
+    };
+
+    const reviewThemes = [
+      {
+        snippet: '"Napoleon R and his crew have taken care of our yard in Fishers for over two years. Always prompt, neat edges, respectful of our property, and I happily refer neighbors to them."',
+        author: 'Tushunia L. - Verified 2+ Year Homeowner, Fishers, IN',
+        googleReply: 'Thank you so much, Tushunia L., for trusting Plan B Lawn & Property Services with your yard in Fishers for over two years! We take real pride in every lawn we care for, and hearing that our weekly mowing, clean edging, and dependable schedule stand out to you and your neighbors means the world to our family-owned crew. Whenever you need spring mulch, shrub trimming, or fall aeration around Fishers or Carmel, we are always glad to help. Thank you again for your loyalty! - Napoleon R & the Plan B Crew',
+        nextdoorPost: 'Quick neighbor tip for Fishers and Carmel lawns heading into the new season:\n\nWhen your grass wakes up after winter, resist the urge to scalp it short on the first two cuts. Keeping Indiana fescue around 3.5 inches shades out crabgrass naturally and protects the roots during hot weeks.\n\nIf you are planning spring mulch beds, edge the borders before spreading fresh hardwood mulch so heavy spring rain stays inside the beds instead of washing onto the walkway.\n\nHappy to answer any quick yard questions in the comments!\n- Napoleon R, Plan B Lawn & Property Services (Fishers)'
+      },
+      {
+        snippet: '"We just moved into our new house and the yard had gone unmaintained for over a month. Plan B showed up fast, went above and beyond, and got the lawn looking sharp right away."',
+        author: 'Zach D. - New Homeowner, Fishers / Hamilton County',
+        googleReply: 'Welcome to the neighborhood, Zach D., and thank you for taking the time to share this review! Moving into a new home is busy enough without worrying about an overgrown lawn, so our Fishers crew was glad we could get out quickly and get your yard back in shape. Whether you need dependable weekly mowing, fresh mulch beds, or seasonal lawn cleanup in Fishers or Carmel, we appreciate the chance to earn your trust from day one. - Napoleon R, Plan B Lawn & Property Services',
+        nextdoorPost: 'Helpful tip for anyone who just moved into a new home around Fishers or Carmel:\n\nBefore spending money on heavy lawn chemicals, check two simple things first: how compacted the Indiana clay soil is (a quick screwdriver test tells you fast) and whether downspout extensions are washing out your front mulch beds.\n\nA simple seasonal cleanup plus core aeration and overseeding at the right time fixes more patchy yards than anything in a bag.\n\nWelcome to the area, and feel free to drop any yard questions below!\n- Napoleon R, Plan B Lawn & Property Services (Fishers)'
+      }
+    ];
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelector('.tab-btn[data-view="' + viewName + '"]').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectLot(lot) {
+      currentLot = lot;
+      document.querySelectorAll('#lot-pills .option-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.lot === lot);
+      });
+      updateQuote();
+    }
+
+    function selectService(service) {
+      currentService = service;
+      document.querySelectorAll('#service-pills .option-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.service === service);
+      });
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const data = pricingData[currentService][currentLot];
+      const unit = pricingData[currentService].unit;
+      document.getElementById('tier-good-price').textContent = data.good[0] + (unit === '/ visit' ? ' / visit' : '');
+      document.getElementById('tier-good-desc').textContent = data.good[1];
+      document.getElementById('tier-better-price').textContent = data.better[0] + (unit === '/ visit' ? ' / visit' : '');
+      document.getElementById('tier-better-desc').textContent = data.better[1];
+      document.getElementById('tier-best-price').textContent = data.best[0] + (unit === '/ visit' ? ' / visit' : '');
+      document.getElementById('tier-best-desc').textContent = data.best[1];
+
+      if (document.getElementById('sms-box').classList.contains('visible')) {
+        renderSmsMessage();
+      }
+    }
+
+    function renderSmsMessage() {
+      const city = document.getElementById('planb-city').value;
+      const rawName = document.getElementById('planb-name').value.trim();
+      const name = rawName || 'Neighbor';
+      const serviceLabels = {
+        mowing: 'Weekly Mowing',
+        mulch: 'Spring Mulch & Beds',
+        aeration: 'Aeration & Cleanup'
+      };
+      const lotLabels = {
+        standard: 'Standard',
+        large: 'Large',
+        estate: 'Estate'
+      };
+      const betterPrice = pricingData[currentService][currentLot].better[0];
+      const suffix = pricingData[currentService].unit === '/ visit' ? ' per visit' : '';
+      const msg = 'Hi ' + name + '! Thanks for checking Plan B Lawn & Property Services for your ' + lotLabels[currentLot] + ' yard in ' + city + '. Your popular Better-tier ballpark for ' + serviceLabels[currentService] + ' is ' + betterPrice + suffix + '. Napoleon R\'s crew is already in ' + city + ' this week. Reply YES to hold your spot or ask a quick question!';
+      document.getElementById('sms-text').textContent = msg;
+    }
+
+    function showSmsConfirmation() {
+      renderSmsMessage();
+      document.getElementById('sms-box').classList.add('visible');
+    }
+
+    function selectReview(index) {
+      currentReviewIndex = index;
+      document.getElementById('rev-btn-1').classList.toggle('active', index === 0);
+      document.getElementById('rev-btn-2').classList.toggle('active', index === 1);
+      document.getElementById('review-snippet').textContent = reviewThemes[index].snippet;
+      document.getElementById('review-author').textContent = reviewThemes[index].author;
+      if (document.getElementById('review-results').style.display !== 'none') {
+        populateReviewResults();
+      }
+    }
+
+    function populateReviewResults() {
+      const item = reviewThemes[currentReviewIndex];
+      document.getElementById('google-reply-text').textContent = item.googleReply;
+      document.getElementById('nextdoor-post-text').textContent = item.nextdoorPost;
+    }
+
+    function generateReviewOutputs() {
+      populateReviewResults();
+      document.getElementById('review-placeholder').style.display = 'none';
+      document.getElementById('review-results').style.display = 'flex';
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === '1') switchView('leaks');
+      if (e.key === '2') switchView('rebuilt');
+      if (e.key === '3') switchView('reviews');
+    });
+
+    // Initialize defaults
+    updateQuote();
+    selectReview(0);
+  </script>
+</body>
+</html>

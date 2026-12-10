@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dec 10 AI for Business Night - Final Stage Deck (27 Slides)</title>
+<style>
+  :root {
+    --navy: #1F3A5F;
+    --navy-deep: #132540;
+    --terra: #B5532A;
+    --terra-soft: #FFF5F0;
+    --paper: #FFFFFF;
+    --cream: #F7F9FB;
+    --border: #D9DEE4;
+    --ink: #0F172A;
+    --muted: #475569;
+    --green: #047857;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--paper); color: var(--ink); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  #deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; display: none;
+    flex-direction: column; justify-content: center; align-items: center;
+    padding: 50px 68px 74px; background: var(--paper); text-align: center;
+  }
+  .slide.active { display: flex; }
+  .slide.dark { background: var(--navy-deep); color: #FFFFFF; }
+  .slide.dark .sub { color: #CBD5E1; }
+  .slide.dark .kicker { color: #FDBA74; }
+  .slide.dark .card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.16); color: #FFFFFF; }
+  .slide.warm { background: var(--cream); }
+  .slide.opener-slide {
+    background: #040812; color: #FFFFFF; padding: 0 0 46px 0;
+  }
+  .slide.opener-slide img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+  .slide.opener-slide.zoom-pop.active img {
+    animation: openerPop 0.55s ease-out;
+  }
+  @keyframes openerPop {
+    0% { opacity: 0.2; filter: blur(6px) brightness(1.3); }
+    100% { opacity: 1; filter: blur(0) brightness(1); }
+  }
+
+  .kicker { font-size: 14px; font-weight: 800; letter-spacing: 2.2px; color: var(--terra); margin: 0 0 16px; }
+  h1 {
+    font-family: var(--serif); font-size: clamp(38px, 5.4vw, 76px);
+    line-height: 1.08; font-weight: 700; margin: 0 0 20px; max-width: 1120px; letter-spacing: -0.02em;
+  }
+  h2 {
+    font-family: var(--serif); font-size: clamp(30px, 4vw, 54px);
+    line-height: 1.12; font-weight: 700; margin: 0 0 16px; max-width: 1080px;
+  }
+  .sub { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.4; color: var(--muted); max-width: 880px; margin: 0 0 24px; }
+  .giant-num { font-family: var(--serif); font-size: clamp(60px, 9vw, 128px); line-height: 1; font-weight: 700; color: var(--navy); margin: 0; }
+  .dark .giant-num { color: #FFFFFF; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1140px; text-align: left; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; max-width: 1160px; text-align: left; }
+  .card {
+    background: var(--paper); border: 2px solid var(--border); border-radius: 18px;
+    padding: 24px 26px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
+  .card h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 8px; color: var(--navy); }
+  .dark .card h3 { color: #FFFFFF; }
+  .card p { font-size: 17px; line-height: 1.45; margin: 0; color: var(--muted); }
+  .dark .card p { color: #CBD5E1; }
+
+  .prompt-box {
+    background: var(--cream); border: 3px solid var(--navy); border-radius: 22px;
+    padding: 32px 42px; max-width: 1040px; width: 100%;
+    font-family: var(--serif); font-size: clamp(26px, 3.1vw, 42px);
+    line-height: 1.28; color: var(--navy); margin: 10px 0 24px;
+  }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--sans); font-size: 17px; font-weight: 700;
+    padding: 14px 24px; border-radius: 12px; border: 2px solid transparent;
+    cursor: pointer; text-decoration: none;
+  }
+  .btn-primary { background: var(--terra); color: #FFFFFF; border-color: var(--terra); }
+  .btn-navy { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .btn-outline { background: var(--paper); color: var(--navy); border-color: var(--navy); }
+  .dark .btn-outline { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.5); }
+
+  .ba-img {
+    width: 100%; max-height: 300px; object-fit: cover; object-position: top;
+    border-radius: 12px; border: 2px solid var(--border); display: block;
+  }
+  .qr-frame {
+    background: #FFFFFF; padding: 16px; border-radius: 22px; border: 3px solid var(--navy);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .qr-frame img { width: 270px; height: 270px; display: block; }
+  .qr-giant img { width: 330px; height: 330px; display: block; }
+
+  .cohost-pill {
+    display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px;
+    background: #EFF6FF; border: 1px solid #BFDBFE; color: var(--navy); font-size: 13px; font-weight: 700;
+  }
+
+  /* Bottom Chrome */
+  #chrome {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; background: rgba(255,255,255,0.95);
+    border-top: 1px solid var(--border); z-index: 20; font-size: 14px;
+  }
+  body.on-dark #chrome { background: rgba(19,37,64,0.95); border-top-color: rgba(255,255,255,0.14); color: #E2E8F0; }
+  .cue-pill {
+    display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+    background: var(--terra-soft); color: var(--terra); border: 1px solid rgba(181,83,42,0.3);
+    font-weight: 700; font-size: 13px;
+  }
+  body.on-dark .cue-pill { background: rgba(181,83,42,0.25); color: #FDBA74; border-color: rgba(253,186,116,0.35); }
+  .cue-hidden #daegan-cue { display: none; }
+  body.clean-export #chrome, body.clean-export #prog-bar { display: none !important; }
+  body.clean-export .slide { padding: 48px 68px; }
+  body.clean-export .slide.opener-slide { padding: 0; }
+  .nav-controls { display: flex; align-items: center; gap: 8px; }
+  .mini-btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  body.on-dark .mini-btn { border-color: rgba(255,255,255,0.25); }
+  .prog-bar { position: fixed; left: 0; top: 0; height: 4px; background: var(--terra); z-index: 30; transition: width 0.2s ease; }
+
+  /* Fullscreen Demo Modal */
+  #demo-modal { position: fixed; inset: 0; background: #FFFFFF; z-index: 60; display: none; flex-direction: column; }
+  #demo-modal.open { display: flex; }
+  #demo-bar {
+    height: 50px; background: var(--navy); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; font-size: 15px; font-weight: 700; flex-shrink: 0;
+  }
+  #demo-frame { flex: 1; width: 100%; border: 0; background: #FFFFFF; }
+
+  #qr-overlay {
+    position: fixed; inset: 0; background: var(--navy-deep); color: #FFFFFF;
+    z-index: 70; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 40px; text-align: center;
+  }
+  #qr-overlay.open { display: flex; }
+  #blank-overlay { position: fixed; inset: 0; background: #000000; z-index: 80; display: none; }
+  #blank-overlay.open { display: block; }
+  #grid-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 65;
+    display: none; flex-direction: column; padding: 28px 36px; overflow-y: auto;
+  }
+  #grid-overlay.open { display: flex; }
+  .grid-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
+  .grid-tile { background: #FFFFFF; color: var(--ink); border-radius: 12px; padding: 16px; text-align: left; cursor: pointer; border: 3px solid transparent; }
+  .grid-tile.cur { border-color: var(--terra); }
+  .grid-tile .gn { font-size: 12px; font-weight: 800; color: var(--terra); }
+  .grid-tile .gt { font-size: 16px; font-weight: 700; margin-top: 4px; color: var(--navy); }
+  .grid-tile .gc { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  @media (max-width: 900px) {
+    .slide { padding: 24px 20px 70px; overflow-y: auto; justify-content: flex-start; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .qr-frame img, .qr-giant img { width: 210px; height: 210px; }
+  }
+</style>
+</head>
+<body>
+<div class="prog-bar" id="prog-bar"></div>
+
+<div id="deck">
+
+  <!-- SLIDE 1: DOORS OPEN (6:00 - 6:30) -->
+  <section class="slide active" data-title="Doors Open &amp; Phone Hub" data-cue="Daegan: Open Block 0 (Your Grade) at doors">
+    <p class="kicker">2 GUYS AND A GENIE · LAUNCH FISHERS · THU DEC 10</p>
+    <h1>Free AI for Business Night</h1>
+    <p class="sub">Grab pizza, connect to Wi-Fi, and scan to open your personal page on your phone. Everything tonight stays on your phone.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:center;">
+      <div class="qr-frame">
+        <img src="assets/qr-launch.svg" alt="QR Code for Launch Fishers Tonight">
+        <div style="font-size:17px;font-weight:800;color:var(--navy);">2guysandagenie.com/launch</div>
+      </div>
+      <div class="card" style="max-width:420px;text-align:left;">
+        <h3>Before We Start at 6:30</h3>
+        <p style="margin-bottom:10px;">1. Scan to open tonight's page on your phone.</p>
+        <p style="margin-bottom:10px;">2. Check your Grade if yours is already loaded.</p>
+        <p>3. Tell Paul at the door the #1 task eating your week.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDES 2-10: JIMMY'S 9-SLIDE FUNNY OPENER (6:30 - 6:33) -->
+  <section class="slide dark opener-slide" data-title="Opener 1/9: Why Listen To Me" data-cue="6:30 PM: Deadpan comedy opener (Click through 9 fast beats)">
+    <img src="assets/opener/01_why_listen_to_me.jpg" alt="Why You Should Listen To Me">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 2/9: Handsome &amp; Humble" data-cue="Opener 2/9: Trophy room">
+    <img src="assets/opener/02_handsome_and_humble.jpg" alt="Extremely Handsome and Most Humble">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 3/9: Old Ladies Montage" data-cue="Opener 3/9: Walk old ladies across the street">
+    <img src="assets/opener/03_old_ladies_montage.jpg" alt="Walking Old Ladies Across the Street">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 4/9: Real Jumbotron" data-cue="Opener 4/9: Squint at the real Colts Jumbotron">
+    <img src="assets/opener/04_real_jumbotron_callout.jpg" alt="Featured on the Colts Jumbotron">
+  </section>
+  <section class="slide dark opener-slide zoom-pop" data-title="Opener 5/9: Zoom In (Gigachad)" data-cue="Opener 5/9: Let laugh land! (Press X to swap GQ Suit)">
+    <img id="gigachad-img" src="assets/opener/05_alpha_male_gigachad_no_photoshop.jpg" alt="100% Real No Photoshop Used">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 6/9: 66,999 Not On It" data-cue="Opener 6/9: 67,000 fans, 1 on Jumbotron">
+    <img src="assets/opener/06_lucas_oil_not_on_jumbotron.jpg" alt="67,000 Fans, 1 on Jumbotron">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 7/9: 420% Humility Chart" data-cue="Opener 7/9: Peer-reviewed humility">
+    <img src="assets/opener/07_bonus_humility_chart.jpg" alt="Scientifically Measured Humility">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 8/9: The Jumbotron Guy" data-cue="Opener 8/9: A 1.4-Second True Story">
+    <img src="assets/opener/08_bonus_documentary_poster.jpg" alt="The Jumbotron Guy Documentary Poster">
+  </section>
+  <section class="slide dark opener-slide" data-title="Opener 9/9: Now Let's Begin" data-cue="Opener 9/9: Bridge! 'I made all 9 slides in 10 min with AI...'">
+    <img src="assets/opener/09_transition_lets_begin.jpg" alt="Now That We Established My Credentials">
+  </section>
+
+  <!-- SLIDE 11: 5-MINUTE ASSESSMENT WALKAROUND (6:33 - 6:38) -->
+  <section class="slide" data-title="5-Min Assessment Walkaround" data-cue="Daegan: Open Block 0 + Walk the tables for 5 min!">
+    <p class="kicker">6:33 PM · 5-MINUTE ROOM SETUP (NOBODY LEFT BEHIND)</p>
+    <h2>Scan Now &amp; Open Your Personal Page</h2>
+    <p class="sub" style="margin-bottom:20px;">Take the 60-second chat assessment right now so tonight's agenda, your Grade, and every prompt land on your phone automatically.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:42px;flex-wrap:wrap;">
+      <div class="qr-frame">
+        <img src="assets/qr-launch.svg" alt="QR Code for Launch Fishers Tonight">
+        <div style="font-size:17px;font-weight:800;color:var(--navy);">2guysandagenie.com/launch</div>
+      </div>
+      <div class="card" style="max-width:460px;text-align:left;">
+        <h3>Do This Right Now (We Are Walking Around)</h3>
+        <p style="margin-bottom:10px;"><strong>1. Scan the QR</strong> to open tonight's page.</p>
+        <p style="margin-bottom:10px;"><strong>2. Finish the 60-second chat</strong> + enter your email to open your private page.</p>
+        <p><strong>3. Stuck? Raise your hand!</strong> Jimmy, Daegan, and Paul are walking every table right now.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: THE 3 OUTCOMES (6:38) -->
+  <section class="slide warm" data-title="The Three Outcomes" data-cue="Daegan: Open Block 1 (Intro)">
+    <p class="kicker">ACT 1 · IGNORE 95% OF THE AI NOISE</p>
+    <h1>AI Only Has Three Jobs.</h1>
+    <p class="sub">If a tool does not land in one of these three buckets, skip it.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="kicker" style="margin-bottom:6px;">01 · EFFECTIVENESS</div>
+        <h3>Make More Money</h3>
+        <p>Catch missed leads, raise average tickets, and bring old customers back.</p>
+      </div>
+      <div class="card">
+        <div class="kicker" style="margin-bottom:6px;">02 · EFFICIENCY</div>
+        <h3>Save Real Time</h3>
+        <p>Cut repetitive admin, manual quotes, and endless follow-up chasing.</p>
+      </div>
+      <div class="card">
+        <div class="kicker" style="margin-bottom:6px;">03 · QUALITY</div>
+        <h3>Serve Better</h3>
+        <p>Every call answered in seconds, upfront pricing, zero clients left waiting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: THE ROOM WAKE-UP STAT (6:33) -->
+  <section class="slide dark" data-title="What We Found In This Room" data-cue="Daegan: Stay on Block 1">
+    <p class="kicker">PUBLIC CHECK OF TONIGHT'S ROOM (ZERO NAMES)</p>
+    <div class="grid-2" style="max-width:1020px;text-align:center;margin:8px 0 24px;">
+      <div class="card" style="text-align:center;padding:36px 26px;">
+        <div class="giant-num" style="color:#FDBA74;">11+</div>
+        <h3 style="margin-top:12px;">Live Websites Leaking Trust</h3>
+        <p>Broken buttons, under-construction signs, fake placeholder reviews, or missing phone fields right now.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:36px 26px;">
+        <div class="giant-num" style="color:#FDBA74;">10 of 11</div>
+        <h3 style="margin-top:12px;">Invisible to AI Search</h3>
+        <p>Did not appear when we asked AI "Who is the best near their town, Indiana?"</p>
+      </div>
+    </div>
+    <p class="sub" style="margin:0;">Most owners do not have a "tool problem." They have silent leaks nobody told them about.</p>
+  </section>
+
+  <!-- SLIDE 4: FIX FIRST, AUTOMATE SECOND (6:35) -->
+  <section class="slide" data-title="Fix First, Automate Second" data-cue="Daegan: Stay on Block 1">
+    <p class="kicker">WHY MOST DIY AI FLOPS</p>
+    <h1>Fix First. Automate Second.</h1>
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="card">
+        <div class="kicker">STEP 01</div>
+        <h3>Audit</h3>
+        <p>Find where calls, leads, and trust are leaking today.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">STEP 02</div>
+        <h3>Fix</h3>
+        <p>Tighten the offer, the page, and the message so buyers say yes.</p>
+      </div>
+      <div class="card" style="border-color:var(--terra);background:var(--terra-soft);">
+        <div class="kicker">STEP 03</div>
+        <h3>Automate</h3>
+        <p>Now let AI run it 24/7 while you stay with customers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HOW JIMMY USES HIS WRIST (CLEAR, ZERO CONFUSION!) -->
+  <section class="slide dark" data-title="Talk To Your Wrist (Amazon Bee)" data-cue="Daegan: Stay on Block 1 (No 40-min timer needed)">
+    <p class="kicker">HOW JIMMY ACTUALLY WORKS WITHOUT A KEYBOARD</p>
+    <h1>Talk To Your Wrist.<br>Your AI Builds It.</h1>
+    <p class="sub">No typing prompts. Jimmy speaks for 2 to 3 minutes into his wrist recorder while driving. Our AI reads the transcript and builds research, ads, and mockups automatically.</p>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="openDemo('hotseat/prabhu-bayleaf-wrist.html', 'Example: What One Voice Memo Builds (Prabhu K - Bayleaf Muncie)')">See Real Output Example (Bayleaf Muncie Ads + Catering)</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: PHONE WIN #1 (6:40) -->
+  <section class="slide warm" data-title="Phone Win #1: AI Search Test" data-cue="Daegan: Open Block 2 (The Basics)">
+    <p class="kicker">ACT 2 · PULL OUT YOUR PHONE (NO PASSWORDS NEEDED)</p>
+    <h2>Open Any AI App &amp; Tap The Mic</h2>
+    <div class="prompt-box">
+      "Who are the best [what you do] near [your town], Indiana?"
+    </div>
+    <p class="sub">Run it right now. Raise your hand if your business showed up.</p>
+  </section>
+
+  <!-- SLIDE 7: PHONE WIN #2 (6:45) -->
+  <section class="slide" data-title="Phone Win #2: Ask Me 5 Questions" data-cue="Daegan: Stay on Block 2 (Gmail/Cal are Take-Home Bonus)">
+    <p class="kicker">THE ONE HABIT THAT FIXES GENERIC AI ANSWERS</p>
+    <h2>Add This Line To Everything You Ask</h2>
+    <div class="prompt-box">
+      "Before you suggest anything, ask me five questions first."
+    </div>
+    <p class="sub">Speak your #1 bottleneck + that one line. (Your Gmail, Calendar, and Explainer prompts are saved on your phone page for tomorrow morning.)</p>
+    <div class="actions">
+      <a class="btn btn-outline" href="https://daegansmith.me/books/children-of-time/" target="_blank" rel="noopener">See Daegan's Example</a>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: JAMON / GOTTA CALL JACK (CONVERSION FIRST!) -->
+  <section class="slide warm" data-title="Story 1: Jamon (Conversion First)" data-cue="Daegan: Open Block 3 (Co-Host Split-Test Riff!)">
+    <p class="kicker">ACT 3 · PROOF CASCADE · STORY 1 OF 4</p>
+    <h1>Jamon: $15K/mo to $50K+/mo</h1>
+    <p class="sub">We did NOT start by buying more ads. We fixed conversions on the calls they were ALREADY getting: Missed-Call Text-Back, One Organized Inbox, Automated Google Reviews, and 3 Clear Prices.</p>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="openDemo('demos/jamon-interactive.html', 'Jamon: Conversion First + Good/Better/Best + Safe Back-Office')">Launch Interactive 3-Step &amp; Back-Office Demo</button>
+      <a class="btn btn-navy" href="https://2guysandagenie.com/assets/jamon-testimonial.mp4" target="_blank" rel="noopener">Play Jamon Video</a>
+      <a class="btn btn-outline" href="https://2guysandagenie.com/jamon/" target="_blank" rel="noopener">Open Jamon Story</a>
+    </div>
+    <div class="cohost-pill">Co-Host Cue: Daegan jumps in on split-testing &amp; conversion lens!</div>
+  </section>
+
+  <!-- SLIDE 9: DR. MCCRAY #1 - RE-ENGAGEMENT (173 / 36) -->
+  <section class="slide dark" data-title="Story 2A: Dr. McCray (173 / 36)" data-cue="Daegan: Stay on Block 3">
+    <p class="kicker">STORY 2 OF 4 · ONE MESSAGE TO PAST CLIENTS</p>
+    <div class="grid-3" style="text-align:center;margin:8px 0 24px;">
+      <div class="card" style="text-align:center;">
+        <div class="giant-num">1</div>
+        <h3 style="margin-top:10px;">Simple Message</h3>
+        <p>Sent to past patients who had not been in lately. Zero ad spend.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="giant-num" style="color:#FDBA74;">173</div>
+        <h3 style="margin-top:10px;">Replies</h3>
+        <p>Real people raising their hands and starting conversations.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="giant-num" style="color:#6EE7B7;">36</div>
+        <h3 style="margin-top:10px;">Bookings</h3>
+        <p>Right onto the calendar from a list he already owned.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="openDemo('demos/doc-gauntlet.html#funnel', 'Dr. McCray: 1 Message -> 173 Replies -> 36 Bookings')">Open Funnel Card</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: DR. MCCRAY #2 - THE GAUNTLET LOOP & R14 LIVE -->
+  <section class="slide" data-title="Story 2B: Gauntlet Loop and R14" data-cue="Daegan: Stay on Block 3 (Real R14 Live!)">
+    <p class="kicker">LEVEL 4 AI · 14 ROUNDS OF BUILD -> ATTACK -> FIX</p>
+    <h2>The Gauntlet Loop: Doc's Old Site vs. R14</h2>
+    <div class="grid-2" style="max-width:1040px;margin-bottom:16px;">
+      <div class="card" style="padding:14px;">
+        <div class="kicker" style="margin-bottom:6px;">BEFORE · excellsportschiro.com (Still shows Nov 26 closure!)</div>
+        <img class="ba-img" src="assets/img/excell-old-live.png" alt="Excell Old Site">
+      </div>
+      <div class="card" style="padding:14px;border-color:var(--green);">
+        <div class="kicker" style="margin-bottom:6px;color:var(--green);">AFTER 14 ROUNDS · ineedjimmy.com/excell/r14/ (33 Pages)</div>
+        <img class="ba-img" src="assets/img/excell-r14-live.png" alt="Excell R14 New Site">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="openDemo('demos/doc-gauntlet.html#levels', 'Dr. McCray: 4 Levels + Gauntlet Animation + 33-Page R14 Value Stack')">Launch Gauntlet Animation &amp; R14 Stack</button>
+      <a class="btn btn-navy" href="https://ineedjimmy.com/excell/r14/" target="_blank" rel="noopener">Open Live R14 Website -></a>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: DR. MCCRAY #3 - MORNING NUMBERS -->
+  <section class="slide warm" data-title="Story 2C: Morning Numbers" data-cue="Daegan: Stay on Block 3 (Keep internal pricing page off screen)">
+    <p class="kicker">60-SECOND GLIMPSE · STOP FIGHTING OFFICE FIRES</p>
+    <h1>Every Number.<br>Every Morning.</h1>
+    <p class="sub">One clean snapshot before the first customer walks in, so the owner sees what matters without getting dragged into daily office chaos.</p>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="openDemo('demos/doc-morning-numbers.html', 'Morning Numbers: Screen-Safe Executive View')">Open Screen-Safe Morning Numbers</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: BRUCE BARKER & BUSINESS INSIDE A BUSINESS -->
+  <section class="slide" data-title="Story 3: Bruce Barker &amp; Ian" data-cue="Daegan: Stay on Block 3">
+    <p class="kicker">STORY 3 OF 4 · BUILT AROUND REAL OWNERS</p>
+    <h2>Your Site Should Look Like YOU</h2>
+    <div class="grid-2" style="max-width:1060px;margin-bottom:14px;">
+      <div class="card" style="padding:16px;">
+        <div class="kicker" style="margin-bottom:6px;">BRUCE BARKER BAND · LIVE NOW</div>
+        <img class="ba-img" src="assets/img/bruce-live-new.png" alt="Bruce Barker Live Site">
+        <div class="actions" style="justify-content:flex-start;margin-top:12px;">
+          <a class="btn btn-navy" style="font-size:15px;padding:10px 18px;" href="https://brucebarkerband.com/" target="_blank" rel="noopener">Open brucebarkerband.com -></a>
+        </div>
+      </div>
+      <div class="card" style="padding:16px;">
+        <div class="kicker" style="margin-bottom:6px;">BUSINESS INSIDE A BUSINESS · IAN &amp; GOTTA CALL JACK</div>
+        <img class="ba-img" src="assets/img/jack-before-after.jpg" alt="Gotta Call Jack Before After">
+        <div class="actions" style="justify-content:flex-start;margin-top:12px;">
+          <a class="btn btn-outline" style="font-size:15px;padding:10px 16px;" href="https://ineedjimmy.com/ianb/c.html" target="_blank" rel="noopener">Open Ian's Story</a>
+          <a class="btn btn-outline" style="font-size:15px;padding:10px 16px;" href="https://2guysandagenie.com/stories/gotta-call-jack/" target="_blank" rel="noopener">Gotta Call Jack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: MAESTRO'S PIZZA (CLEAN, NO CONFUSING RETELL CLIPS) -->
+  <section class="slide warm" data-title="Story 4A: Maestro's Pizza" data-cue="Daegan: Stay on Block 3">
+    <p class="kicker">STORY 4 OF 4 · EVERY MISSED CALL CALLS THE NEXT GUY</p>
+    <h1>Maestro's Pizza Demo</h1>
+    <p class="sub">A busy kitchen cannot pick up the phone during the Friday dinner rush. We built a Phone Genie that answers on ring two and takes the order cleanly.</p>
+    <div class="actions">
+      <a class="btn btn-navy" href="https://2guysandagenie.com/stories/maestros/" target="_blank" rel="noopener">Open Maestro's Story Page -></a>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: CALL THE GENIE LIVE (PURE STEVE JOBS CLEAN!) -->
+  <section class="slide dark" data-title="Story 4B: Call The Genie Live" data-cue="Daegan: Stay on Block 3 (Phones have Genie number too)">
+    <p class="kicker">LIVE SPEAKERPHONE DEMO</p>
+    <h1>Call The Genie Right Now.</h1>
+    <div class="giant-num" style="color:#FDBA74;margin:8px 0 18px;">(317) 751-2693</div>
+    <p class="sub" style="margin:0;">Try saying: <strong>"What do you guys do?"</strong> or <strong>"I'm already a client, I have a question."</strong><br><span style="font-size:18px;opacity:0.85;">For regulated fields (Medicare, healthcare, CPA): locked strictly to warm intake and booking.</span></p>
+  </section>
+
+  <!-- SLIDE 15: THE HOT SEAT (LIVE FIX) -->
+  <section class="slide warm" data-title="Live Hot Seat" data-cue="Daegan: Open Block 4 (The Hot Seat)">
+    <p class="kicker">ACT 4 · LIVE ON THE BIG SCREEN · 9 MINUTES</p>
+    <h1>The Hot Seat</h1>
+    <p class="sub">One real business in the room: what a stranger sees today, what local buyers want, and the live upgrade.</p>
+    <div class="grid-3" style="max-width:1140px;margin-bottom:16px;">
+      <div class="card">
+        <div class="kicker" style="margin-bottom:6px;">OPTION A · FISHERS LAWN</div>
+        <h3>Napoleon R - Plan B</h3>
+        <p style="margin-bottom:14px;">49 five-star reviews, hidden twin site, rebuilt with 60-sec yard quote calculator.</p>
+        <button class="btn btn-primary" style="font-size:15px;padding:11px 16px;" onclick="openDemo('hotseat/napoleon-planb.html', 'Hot Seat: Napoleon R - Plan B Lawn')">Launch Plan B</button>
+      </div>
+      <div class="card">
+        <div class="kicker" style="margin-bottom:6px;">OPTION B · OFFICE B2B</div>
+        <h3>Kathryn M - KTM Office</h3>
+        <p style="margin-bottom:14px;">11-year dealer behind an under-construction banner, rebuilt with 60-sec quote tool.</p>
+        <button class="btn btn-navy" style="font-size:15px;padding:11px 16px;" onclick="openDemo('hotseat/kathryn-ktm.html', 'Hot Seat: Kathryn M - KTM Office Furniture')">Launch KTM</button>
+      </div>
+      <div class="card">
+        <div class="kicker" style="margin-bottom:6px;">OPTION C · MUNCIE FOOD</div>
+        <h3>Prabhu K - Bayleaf</h3>
+        <p style="margin-bottom:14px;">3 ready-to-run local Muncie/Ball State ads, video script, and live catering calculator.</p>
+        <button class="btn btn-outline" style="font-size:15px;padding:11px 16px;" onclick="openDemo('hotseat/prabhu-bayleaf-wrist.html', 'Bayleaf Muncie: Local Ads + Catering Calculator')">Launch Bayleaf</button>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-outline" style="font-size:15px;padding:10px 18px;" href="https://2guysandagenie.com/admin/night/" target="_blank" rel="noopener">Open Daegan's /admin/night/ (Live Reports)</a>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: 45-SECOND QR CLOSE AT PEAK ENERGY (7:28) -->
+  <section class="slide dark" data-title="7:28 PM: Giant QR Close" data-cue="Daegan: KEEP QR UP UNTIL 8:00 PM (60 sec silence!)">
+    <p class="kicker">NO PITCH · NOTHING FOR SALE TONIGHT</p>
+    <h1>Free 30-Minute Call With Jimmy</h1>
+    <p class="sub" style="margin-bottom:20px;">We pull up your business together, spot the #1 fix worth the most money first, and hand you the plan.</p>
+    <div class="qr-frame qr-giant">
+      <img src="assets/qr-client-c.svg" alt="QR Code to Your Client Page &amp; Free 30-Minute Call">
+      <div style="font-size:20px;font-weight:800;color:var(--navy);">2guysandagenie.com/c</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: 1-ON-1 TABLE HELP & WRAP (7:30 - 8:00) -->
+  <section class="slide" data-title="1-on-1 Table Help &amp; Wrap" data-cue="Daegan: Open Block 5 (One-On-One Help) on phones">
+    <p class="kicker">ACT 6 · 7:30 TO 8:00 PM · WE WALK THE TABLES</p>
+    <div class="grid-2" style="max-width:1100px;align-items:center;">
+      <div style="text-align:left;">
+        <h2 style="text-align:left;margin-bottom:14px;">Pick ONE Prompt On Your Phone.</h2>
+        <div class="card" style="padding:20px;margin-bottom:16px;">
+          <p style="margin-bottom:8px;"><strong>1. Stranger's Eyes:</strong> Snap your truck, card, or homepage.</p>
+          <p style="margin-bottom:8px;"><strong>2. What Your Site Never Says:</strong> Spot hidden proof.</p>
+          <p style="margin-bottom:8px;"><strong>3. What Customers Love:</strong> Your reviews or your #1 rival's.</p>
+          <p style="margin-bottom:8px;"><strong>4. Your Numbers:</strong> 5 questions -> where money leaks.</p>
+          <p><strong>5. Ten Ways in 30 Days:</strong> Fast, zero-cost wins.</p>
+        </div>
+        <div style="font-size:20px;font-weight:700;color:var(--terra);">7:57 Wrap Question: "What will you do differently tomorrow?"</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div class="qr-frame">
+          <img src="assets/qr-client-c.svg" alt="QR Code to Your Client Page &amp; Free 30-Minute Call">
+          <div style="font-size:17px;font-weight:800;color:var(--navy);">Your Page &amp; Free 30 Min: /c</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bottom Stage Chrome -->
+<div id="chrome">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <strong id="slide-counter" style="font-variant-numeric:tabular-nums;">1 / 27</strong>
+    <span id="daegan-cue" class="cue-pill">Daegan: Open Block 0 (Your Grade) at doors</span>
+  </div>
+  <div class="nav-controls">
+    <button class="mini-btn" onclick="prevSlide()">Prev</button>
+    <button class="mini-btn" onclick="nextSlide()">Next</button>
+    <button class="mini-btn" onclick="toggleGrid()">Grid (G)</button>
+    <button class="mini-btn" onclick="toggleQR()" style="background:var(--terra);color:#fff;border-color:var(--terra);">QR (Q)</button>
+    <button class="mini-btn" onclick="toggleBlank()">Blank (B)</button>
+    <button class="mini-btn" onclick="toggleCue()">Cue (C)</button>
+  </div>
+</div>
+
+<!-- Fullscreen Embedded Demo Modal -->
+<div id="demo-modal">
+  <div id="demo-bar">
+    <span id="demo-title">Live Interactive Demo</span>
+    <button class="btn btn-primary" style="padding:7px 16px;font-size:14px;" onclick="closeDemo()">Back to Slide (ESC)</button>
+  </div>
+  <iframe id="demo-frame" src="about:blank"></iframe>
+</div>
+
+<!-- Instant Giant QR Overlay (Q) -->
+<div id="qr-overlay">
+  <p class="kicker" style="color:#FDBA74;">2 GUYS AND A GENIE · FREE 30-MINUTE CALL</p>
+  <h1 style="color:#FFFFFF;margin-bottom:14px;">Scan To Grab Your 30 Minutes</h1>
+  <p class="sub" style="color:#CBD5E1;margin-bottom:24px;">No pitch. We look at your business together and pick the #1 fix worth doing first.</p>
+  <div class="qr-frame qr-giant">
+    <img src="assets/qr-client-c.svg" alt="Client Page &amp; Book Call QR">
+    <div style="font-size:22px;font-weight:800;color:var(--navy);">2guysandagenie.com/c</div>
+  </div>
+  <button class="btn btn-outline" style="margin-top:26px;" onclick="toggleQR()">Close QR (Q or ESC)</button>
+</div>
+
+<!-- Blank Screen Overlay (B) -->
+<div id="blank-overlay" onclick="toggleBlank()"></div>
+
+<!-- Slide Grid Overlay (G) -->
+<div id="grid-overlay">
+  <div style="display:flex;align-items:center;justify-content:space-between;color:#FFFFFF;">
+    <div style="font-size:22px;font-weight:800;">Jump To Any Slide (27 Slides)</div>
+    <button class="btn btn-primary" style="padding:8px 18px;font-size:15px;" onclick="toggleGrid()">Close (ESC)</button>
+  </div>
+  <div class="grid-items" id="grid-items"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function showSlide(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    cur = idx;
+    const s = slides[cur];
+    document.body.classList.toggle('on-dark', s.classList.contains('dark'));
+    document.getElementById('slide-counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('daegan-cue').textContent = s.dataset.cue || '';
+    document.getElementById('prog-bar').style.width = (((cur + 1) / slides.length) * 100) + '%';
+  }
+  function nextSlide() { showSlide(cur + 1); }
+  function prevSlide() { showSlide(cur - 1); }
+
+  function openDemo(src, title) {
+    document.getElementById('demo-title').textContent = title || 'Interactive Demo';
+    document.getElementById('demo-frame').src = src;
+    document.getElementById('demo-modal').classList.add('open');
+  }
+  function closeDemo() {
+    document.getElementById('demo-modal').classList.remove('open');
+    document.getElementById('demo-frame').src = 'about:blank';
+  }
+  function toggleQR() { document.getElementById('qr-overlay').classList.toggle('open'); }
+  function toggleBlank() { document.getElementById('blank-overlay').classList.toggle('open'); }
+  function toggleCue() { document.body.classList.toggle('cue-hidden'); }
+
+  function toggleGrid() {
+    const g = document.getElementById('grid-overlay');
+    if (!g.classList.contains('open')) {
+      const box = document.getElementById('grid-items');
+      box.innerHTML = '';
+      slides.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'grid-tile' + (i === cur ? ' cur' : '');
+        div.innerHTML = '<div class="gn">SLIDE ' + (i + 1) + '</div><div class="gt">' + (s.dataset.title || '') + '</div><div class="gc">' + (s.dataset.cue || '') + '</div>';
+        div.onclick = () => { showSlide(i); g.classList.remove('open'); };
+        box.appendChild(div);
+      });
+    }
+    g.classList.toggle('open');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'close-demo') closeDemo();
+    if (e.data && e.data.type === 'goto-slide' && typeof e.data.index === 'number') {
+      closeDemo();
+      showSlide(e.data.index);
+    }
+  });
+
+  let useGigachad = true;
+  function toggleGigachad() {
+    useGigachad = !useGigachad;
+    const im = document.getElementById('gigachad-img');
+    if (im) im.src = useGigachad ? 'assets/opener/05_alpha_male_gigachad_no_photoshop.jpg' : 'assets/opener/05b_alpha_male_gq_no_photoshop.jpg';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDemo();
+      document.getElementById('qr-overlay').classList.remove('open');
+      document.getElementById('blank-overlay').classList.remove('open');
+      document.getElementById('grid-overlay').classList.remove('open');
+      return;
+    }
+    if (document.getElementById('demo-modal').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'q' || e.key === 'Q') toggleQR();
+    else if (e.key === 'b' || e.key === 'B') toggleBlank();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'c' || e.key === 'C') toggleCue();
+    else if (e.key === 'x' || e.key === 'X') toggleGigachad();
+  });
+
+  if (location.search.includes('clean=1')) document.body.classList.add('clean-export');
+  const initHash = parseInt((location.hash || '').replace('#', ''), 10);
+  showSlide(!isNaN(initHash) && initHash >= 1 ? initHash - 1 : 0);
+</script>
+</body>
+</html>

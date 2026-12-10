@@ -1,0 +1,236 @@
+{
+  "generated_at": "2026-12-10",
+  "event": "2 Guys and a Genie Live Night at Launch Fishers (Dec 10, 2026)",
+  "public_demo_phone": "(317) 751-2693",
+  "live_links": [
+    {
+      "url": "https://2guysandagenie.com/call/",
+      "status": 200,
+      "title": "2 Guys and a Genie · Tell Us The One Job You Hate Doing",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://2guysandagenie.com/tonight/agenda/",
+      "status": 200,
+      "title": "Tonight's Agenda · 2 Guys and a Genie",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://2guysandagenie.com/tonight/",
+      "status": 200,
+      "title": "Tonight · 2 Guys and a Genie",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://2guysandagenie.com/stories/maestros/",
+      "status": 200,
+      "title": "Maestro's: The Pizza Guy Who Couldn't Answer His Own Phone · 2 Guys and a Genie",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://2guysandagenie.com/jamon/",
+      "status": 200,
+      "title": "Jamon's Story · Free AI for Business Night in Fishers",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://2guysandagenie.com/assets/jamon-testimonial.mp4",
+      "status": 200,
+      "title": "Jamon Testimonial Video (MP4, 23.65 MB)",
+      "content_type": "video/mp4"
+    },
+    {
+      "url": "https://daegansmith.me/dr-mccray/",
+      "status": 200,
+      "title": "Dr. McCray: The Game Plan | Daegan Smith",
+      "content_type": "text/html; charset=utf-8",
+      "stage_note": "Internal planning link only; do not project deal pricing on stage."
+    },
+    {
+      "url": "https://brucebarkerband.com/",
+      "status": 200,
+      "title": "The Bruce Barker Band · Time travel through the 80s & 90s",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://ineedjimmy.com/ianb/c.html",
+      "status": 200,
+      "title": "Ian Borgerhoff · Twenty",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://2guysandagenie.com/stories/gotta-call-jack/",
+      "status": 200,
+      "title": "Gotta Call Jack: From Chasing Work To Booked Six Months Out · 2 Guys and a Genie",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://daegansmith.me/books/children-of-time/",
+      "status": 200,
+      "title": "The Blur: Seeing the Worlds of Children of Time | Daegan Smith",
+      "content_type": "text/html; charset=utf-8"
+    }
+  ],
+  "qr_codes": {
+    "book_call": {
+      "url": "https://2guysandagenie.com/call/",
+      "svg_path": "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/2026-12-10-stage-deck/assets/qr-book-call.svg",
+      "verified_decode": true
+    },
+    "tonight_agenda": {
+      "url": "https://2guysandagenie.com/tonight/agenda/",
+      "svg_path": "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/2026-12-10-stage-deck/assets/qr-tonight-agenda.svg",
+      "verified_decode": true
+    }
+  },
+  "local_assets": {
+    "excell_dir": "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/2026-12-10-stage-deck/assets/excell",
+    "excell_mockups_v2": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v2-Excell-Mockups/01-athletic-dossier.html",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v2-Excell-Mockups/02-inside-86th-street.html",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v2-Excell-Mockups/03-straight-answer-clinic.html",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v2-Excell-Mockups/04-excell-v4-champion.html"
+    ],
+    "excell_mockups_v3_three_worlds": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v3-Three-Worlds/A-kinetic-performance-lab.html",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v3-Three-Worlds/B-clean-clinical-luxury.html",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v3-Three-Worlds/C-direct-response-closer.html"
+    ],
+    "excell_images_and_video": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v2-Excell-Mockups/assets/headshot.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Gemini-v2-Excell-Mockups/assets/logo_cropped.png",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/excell-before.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/excell-after.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Doodle Engine/jobs/2026-12-01-excell-welcome-video/clips/c1.mp4",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Doodle Engine/jobs/2026-12-01-excell-welcome-video/clips/c2.mp4",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Doodle Engine/jobs/2026-12-01-excell-welcome-video/clips/c3.mp4"
+    ],
+    "jamon_and_gotta_call_jack": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/jack-before-after.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-12-10-room-research/stories/jamon-matrix.png",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Nov 9 Event Kit/08-present/video/trust.mp4",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Nov 9 Event Kit/08-present/video/ferrari.mp4",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/Nov 9 Event Kit/08-present/video/text-response.mp4",
+      "/Volumes/AI-Workspace/Mac Overflow/Downloads (older)/2026-10-05 - Jamon Storybook - Full Story (widescreen).mp4",
+      "/Volumes/AI-Workspace/Mac Overflow/Downloads (older)/2026-10-05 - Jamon Case File - Registration Ad (vertical).mp4",
+      "/Volumes/AI-Workspace/Bruce Barker/2026-11-17 visit/edit/options2/show/Short pieces to show/5 - Jamon says its hard to explain (0m40).mp4"
+    ],
+    "maestros_and_phone_genie": {
+      "maestros_audio_local_found": false,
+      "note": "No local Maestro's audio recording was found on disk. Use the live public demo line (317) 751-2693 or the Phone Genie sample voice clips below.",
+      "maestros_visual_assets": [
+        "/Users/bizschool/Documents/2-Guys-and-a-Genie/Nov 9 Event Kit/08-present/slides-png/082-maestro-s-pizza-0-48-speaker.png",
+        "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-19-group-grill/web/mockup_maestros-v4.html"
+      ],
+      "phone_genie_voice_clips": [
+        "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/phone-genie/voice-clips/retell-Chloe.mp3",
+        "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/phone-genie/voice-clips/retell-Cimo.mp3",
+        "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/phone-genie/voice-clips/retell-Leland.mp3",
+        "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/phone-genie/voice-clips/retell-Nico.mp3"
+      ]
+    },
+    "bruce_barker": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/bruce-before.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/bruce-after.jpg",
+      "/Volumes/AI-Workspace/Bruce Barker/2026-11-17 visit/edit/options2/show/1 - Its Hard to Explain (1m58).mp4",
+      "/Volumes/AI-Workspace/Bruce Barker/2026-11-17 visit/edit/options2/show/Short pieces to show/1 - He sees what AI made (1m40).mp4",
+      "/Volumes/AI-Workspace/Bruce Barker/2026-11-17 visit/edit/options2/show/Short pieces to show/3 - How does it do that (0m41).mp4",
+      "/Volumes/AI-Workspace/Bruce Barker/2026-11-17 visit/edit/options2/show/Short pieces to show/4 - Would you give him a house key (0m37).mp4"
+    ],
+    "ian_borgerhoff": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/ian-before.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/research/2026-11-04-before-after/img/ian-after.jpg",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/kits/findings-film/01 How the Ian video was made.md"
+    ],
+    "general_stage_videos": [
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/videos/2026-11-01 - Your next brick (explainer).mp4",
+      "/Users/bizschool/Documents/2-Guys-and-a-Genie/videos/2026-11-01 - Your next brick (phone copy).mp4"
+    ]
+  },
+  "screen_safe_proof": {
+    "jamon_and_gotta_call_jack": {
+      "label": "Jamon J. and Chase (GottaCallJack.com)",
+      "status": "CONFIRMED",
+      "bullets": [
+        "Retired Indianapolis police officer running sales for his son Chase's handyman and home services business.",
+        "Renamed from TJOAT.net (The Jack of All Trades) on the side of a van to GottaCallJack.com: easy to say, easy to remember.",
+        "Built a new website plus automated missed-call text-back, job thank-you messages, and review and referral follow-up.",
+        "Public story result: went from chasing work to booked six months out, and paused ads while building systems to keep up.",
+        "Verbatim quote (Sept 10): \"Now, I'm a retired cop. I don't trust you. But Jimmy was very kind to our business.\"",
+        "Verbatim quote (Sept 10): \"My son's business is so busy right now. We have to literally grow.\"",
+        "Verbatim quote (Sept 10): \"I don't even have to give them my number. Just gottacalljack.com.\"",
+        "Dec 4 kitchen audit (screen-safe no-dollar version): four AI agents read a 90-minute talk and found 12 already-built pieces that were never switched on, proving week one is turning on what you already have."
+      ],
+      "stage_guardrails": [
+        "Never credit Jimmy with TV commercials, radio spots, or the jingle (Jamon and Chase did those on their own).",
+        "Do not show any revenue, monthly sales, or quote dollar figures on stage without Jamon's explicit OK."
+      ]
+    },
+    "dr_mccray": {
+      "label": "Dr. Marcus McCray, D.C. (Excell Sports Chiropractic & Rehab)",
+      "status": "CONFIRMED",
+      "bullets": [
+        "Indianapolis sports chiropractor; plain-text credential only: Team Chiropractor, Indianapolis Colts (no logo, no implied endorsement).",
+        "Stage result headline (strict rule): 173 messages and 36 bookings.",
+        "Audit found review requests, recall texts, and missed-visit texts were switched off inside software he already paid for.",
+        "First win required zero new software: switched those three automated schedules back on and rewrote 10 Google review reply templates to privacy-safe wording.",
+        "Built Night Shift, a local office automation that runs his end-of-day summary at 6:30 PM, reads totals only (zero patient data leaves the office), cross-checks card totals, and emails one clean nightly report.",
+        "Built three distinct website directions (World A Kinetic Performance Lab, World B Clean Clinical Luxury, World C Direct-Response Closer) so referred patients can book online at 3 AM.",
+        "Verbatim quote (Oct 14): \"I do like the idea. I mean, it... Slightly scared of it at the same time, too.\"",
+        "Verbatim quote (Oct 22): \"I still have to do stuff manually because chat was limited, said it was limited as far as being able to do it.\""
+      ],
+      "stage_guardrails": [
+        "STRICT: Always state the result as 173 messages and 36 bookings. Never display any dollar figure or private practice financials.",
+        "Use exact plain-text wording 'Team Chiropractor, Indianapolis Colts' with no team logo.",
+        "Never show patient names, health details, staff pay, or internal deal terms."
+      ]
+    },
+    "maestros": {
+      "label": "Local Pizza Shop AI Phone Demo (Maestro's)",
+      "status": "CONFIRMED",
+      "bullets": [
+        "Built as a live phone demo after Jimmy kept hitting voicemail when calling a busy neighborhood pizza shop where the owner worked the counter solo.",
+        "AI voice agent read the shop's menu and specials and answered calls like an extra team member in about 5 minutes of setup.",
+        "Demonstrates the missed-call problem every local owner feels: callers who hit voicemail call the next place on the list.",
+        "Call the public 2 Guys and a Genie demo line (317) 751-2693 on speaker so the room hears AI answer live."
+      ],
+      "stage_guardrails": [
+        "Present Maestro's accurately as a demo built for a local pizza shop, not an installed live client phone line.",
+        "Do not quote unmeasured missed-call ratios or private owner sales figures."
+      ]
+    },
+    "bruce_barker": {
+      "label": "Bruce Barker (The Bruce Barker Band, brucebarkerband.com)",
+      "status": "CONFIRMED",
+      "bullets": [
+        "Indiana piano-bar and 80s/90s band entertainer with roughly 3,280 career shows who had no working website.",
+        "Nov 17 kitchen visit: Jimmy walked in at 12:40 PM with a wearable recorder, listened to Bruce talk about his band, and sent the recording to AI at 2:08 PM.",
+        "In 27 minutes (2:08 PM to 2:35 PM), parallel AI agents downloaded 26 old band videos, cut a 60-second hype video from a 95-second kitchen clip, fact-checked every band member, and put three live website looks on screen.",
+        "Full live site at brucebarkerband.com launched Dec 10, including the interactive 'Pick your senior year' feature Bruce loved.",
+        "Verbatim quote (Nov 17): \"I thought it was a search engine... it's a Picasso of creation.\"",
+        "Verbatim quote (Oct 4 text): \"HOLY COW! I'm blown away, Jimmy! I know AI is an amazing tool, and I've been out of the website game for a while, but what you put together TODAY is UNREAL!\""
+      ],
+      "stage_guardrails": [
+        "Never show Bruce's fees, income, personal stories, or GoHighLevel fan/booking contacts.",
+        "If demoing his live show-dates sheet, never type YES in the announce column (it emails real fans).",
+        "If playing the fixed Clinton Central promo, disclose that the corrected school name used AI-recreated voice."
+      ]
+    },
+    "ian_borgerhoff": {
+      "label": "Ian B. (Ian Borgerhoff Photography, ineedjimmy.com/ianb/c.html)",
+      "status": "CONFIRMED",
+      "bullets": [
+        "Indianapolis wedding and corporate photographer with 700+ weddings shot who now accepts 20 weddings a year (4.9 of 5 across 23 WeddingWire reviews).",
+        "In one 4-hour working session, Jimmy ran three parallel AI projects for him, moving from asking 'What is Claude?' at 2:00 PM to a live site and wedding rebrand mockups by 3:24 PM.",
+        "Live editorial wedding mockup at ineedjimmy.com/ianb/c.html built straight from his own words and career proof.",
+        "Verbatim quote (Oct 2): \"It's like AI is as smart as the questions you ask it. Most people don't ask it.\"",
+        "Verbatim quote (Oct 2): \"I don't know how you're doing this yourself.\"",
+        "Verbatim quote (Oct 2): \"When I do my shots, people know it's them. I do my AI editing to clean them up.\""
+      ],
+      "stage_guardrails": [
+        "Keep his day-job employer details off stage unless cleared by the employer.",
+        "Do not display his wedding or headshot prices, personal email, or phone number on slides."
+      ]
+    }
+  }
+}

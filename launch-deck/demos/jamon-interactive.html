@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamon / Gotta Call Jack - Conversion First, Then Scale</title>
+<style>
+  :root {
+    --navy: #1F3A5F;
+    --navy-deep: #132540;
+    --terra: #B5532A;
+    --terra-soft: #FFF5F0;
+    --paper: #FFFFFF;
+    --cream: #F7F9FB;
+    --border: #D9DEE4;
+    --ink: #0F172A;
+    --muted: #475569;
+    --green: #047857;
+    --green-soft: #ECFDF5;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--navy); color: #FFFFFF; padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn {
+    padding: 9px 15px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08); color: #E2E8F0; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: #FFFFFF; color: var(--navy); border-color: #FFFFFF; }
+  .back-btn { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--terra); color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 26px 24px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.8px; color: var(--terra); margin: 0 0 8px; }
+  h1 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 44px); color: var(--navy); margin: 0 0 8px; line-height: 1.1; }
+  .lead { font-size: 17px; color: var(--muted); margin: 0 0 22px; max-width: 860px; line-height: 1.45; }
+
+  .stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .step-pill {
+    background: #FFFFFF; border: 2px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    text-align: left; cursor: pointer;
+  }
+  .step-pill.active { border-color: var(--navy); background: #FFFFFF; box-shadow: 0 8px 22px rgba(31,58,95,0.1); }
+  .step-pill .sp-n { font-size: 12px; font-weight: 800; color: var(--terra); letter-spacing: 1px; }
+  .step-pill .sp-t { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--navy); margin-top: 4px; }
+
+  .stage-box { background: #FFFFFF; border: 2px solid var(--border); border-radius: 18px; padding: 26px 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .card { background: var(--cream); border: 2px solid var(--border); border-radius: 14px; padding: 20px; }
+  .card.hi { background: var(--terra-soft); border-color: var(--terra); }
+  .card.win { background: var(--green-soft); border-color: var(--green); }
+  .card h3 { font-family: var(--serif); font-size: 21px; color: var(--navy); margin: 0 0 8px; }
+  .card p { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  .cohost-note {
+    margin-top: 18px; padding: 14px 18px; border-radius: 12px;
+    background: #EFF6FF; border: 2px solid #BFDBFE; color: var(--navy); font-size: 14px;
+  }
+
+  /* Price Cards */
+  .price-card { background: #FFFFFF; border: 2px solid var(--border); border-radius: 16px; padding: 22px; cursor: pointer; }
+  .price-card.sel { border-color: var(--terra); background: var(--terra-soft); box-shadow: 0 10px 24px rgba(181,83,42,0.12); }
+  .price-amt { font-family: var(--serif); font-size: 36px; font-weight: 700; color: var(--navy); margin: 8px 0; }
+
+  /* Safe Back-Office Pipeline */
+  .pipe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .pipe-col { background: var(--cream); border: 2px solid var(--border); border-radius: 14px; padding: 16px; min-height: 190px; }
+  .pipe-col.lit { border-color: var(--green); background: var(--green-soft); }
+  .pipe-head { font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: 1px; margin-bottom: 10px; }
+  .sms-bubble {
+    background: var(--navy); color: #FFFFFF; border-radius: 14px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.45; margin-top: 12px;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; border: 2px solid transparent;
+  }
+  .btn-primary { background: var(--terra); color: #FFFFFF; border-color: var(--terra); }
+  .btn-navy { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--navy); }
+
+  @media (max-width: 900px) {
+    .stepper, .grid-3, .grid-2, .pipe-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div style="font-weight:800;font-size:14px;letter-spacing:1px;">2 GUYS AND A GENIE · JAMON &amp; GOTTA CALL JACK</div>
+  <div class="tabs">
+    <button class="tab-btn active" data-view="steps">1. The 3 Steps (Conversion First)</button>
+    <button class="tab-btn" data-view="backoffice">2. Safe Back-Office Flow (No Login Needed)</button>
+  </div>
+  <button class="back-btn" id="backBtn">Back to Slide (ESC)</button>
+</div>
+
+<div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;">
+    <div>
+      <p class="kicker">FIX CONVERSION BEFORE BUYING MORE ADS</p>
+      <h1>Jamon: $15,000/mo to Over $50,000/mo</h1>
+      <p class="lead" style="margin-bottom:0;">Most owners think "we need more money, so buy more ads." We fixed the leads they were ALREADY getting first.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <a class="btn btn-primary" href="https://2guysandagenie.com/assets/jamon-testimonial.mp4" target="_blank" rel="noopener">Play Jamon Video -></a>
+      <a class="btn btn-outline" href="https://2guysandagenie.com/jamon/" target="_blank" rel="noopener">Open Story Page</a>
+    </div>
+  </div>
+
+  <!-- VIEW 1: 3 STEPS -->
+  <section class="panel active" id="view-steps">
+    <div class="stepper">
+      <button class="step-pill active" data-step="1">
+        <div class="sp-n">STEP 1 · STOP THE LEAKS FIRST</div>
+        <div class="sp-t">Convert What You Already Get</div>
+      </button>
+      <button class="step-pill" data-step="2">
+        <div class="sp-n">STEP 2 · LIFT EVERY TICKET</div>
+        <div class="sp-t">1 Price Becomes 3 Prices</div>
+      </button>
+      <button class="step-pill" data-step="3">
+        <div class="sp-n">STEP 3 · POUR FUEL ON IT</div>
+        <div class="sp-t">GottaCallJack.com + Ads</div>
+      </button>
+    </div>
+
+    <div class="stage-box" id="step-1-box">
+      <div class="kicker">ZERO EXTRA AD SPEND · HIGHEST MONEY IMPACT</div>
+      <h2 style="font-family:var(--serif);font-size:30px;color:var(--navy);margin:0 0 8px;">What Actually Made The Biggest Jump First</h2>
+      <p style="font-size:16px;color:var(--muted);margin:0;">Before: someone called, Chase was on a job, it went to voicemail, and the homeowner called the next guy. We fixed four things immediately:</p>
+      <div class="grid-2">
+        <div class="card hi">
+          <h3>1. Instant Missed-Call Text-Back</h3>
+          <p>The second a call goes unanswered, the caller gets a warm text within 15 seconds. Lead stays locked in instead of dialing a competitor.</p>
+        </div>
+        <div class="card">
+          <h3>2. All Conversations in One Inbox</h3>
+          <p>Every call, text, and inquiry organized in one GoHighLevel inbox so zero warm leads fall through the cracks.</p>
+        </div>
+        <div class="card win">
+          <h3>3. Automated Google Reviews</h3>
+          <p>Finished jobs automatically trigger review requests, stacking real 5-star proof that lifts every future close rate.</p>
+        </div>
+        <div class="card">
+          <h3>4. Past Customers Brought Back</h3>
+          <p>Simple check-in messages to past buyers turned existing trust into immediate repeat bookings.</p>
+        </div>
+      </div>
+      <div class="cohost-note">
+        <strong>Co-Host Riff Cue (Daegan):</strong> Share your split-testing lens here (millions tested across order forms, like using an authentic trust video testimonial right where people buy). That is the difference between "playing with AI" and real conversion systems.
+      </div>
+    </div>
+
+    <div class="stage-box" id="step-2-box" style="display:none;">
+      <div class="kicker">MORE FROM EVERY SALE · CLICK ANY TIER</div>
+      <h2 style="font-family:var(--serif);font-size:30px;color:var(--navy);margin:0 0 8px;">One Price Became Three: Good / Better / Best</h2>
+      <p style="font-size:16px;color:var(--muted);margin:0;">When you give one number, the customer asks "Yes or No?" When you give three clear tiers, they ask "Which one fits us?"</p>
+      <div class="grid-3">
+        <div class="price-card" onclick="pickTier(this, 'Good: Basic fix gets them in the door without discounting your top work.')">
+          <div class="kicker">GOOD</div>
+          <h3>Essential Package</h3>
+          <div class="price-amt">1x Base</div>
+          <p style="font-size:14px;color:var(--muted);">Solves the immediate problem cleanly with transparent scope.</p>
+        </div>
+        <div class="price-card sel" onclick="pickTier(this, 'Better (Most Popular): 60%+ of buyers choose the middle option, lifting average ticket automatically.')">
+          <div class="kicker">BETTER · MOST POPULAR</div>
+          <h3>Complete Package</h3>
+          <div class="price-amt">1.6x Ticket</div>
+          <p style="font-size:14px;color:var(--muted);">Full scope + priority scheduling + warranty protection.</p>
+        </div>
+        <div class="price-card" onclick="pickTier(this, 'Best (Anchor): High-value buyers happily pay for top-shelf speed and white-glove service.')">
+          <div class="kicker">BEST · ANCHOR</div>
+          <h3>White-Glove Package</h3>
+          <div class="price-amt">2.4x Ticket</div>
+          <p style="font-size:14px;color:var(--muted);">Everything handled end-to-end with fastest turnaround and annual check-in.</p>
+        </div>
+      </div>
+      <div id="tier-note" style="margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--cream);font-weight:700;color:var(--navy);">
+        Better (Most Popular): 60%+ of buyers choose the middle option, lifting average ticket automatically.
+      </div>
+    </div>
+
+    <div class="stage-box" id="step-3-box" style="display:none;">
+      <div class="kicker">ONLY AFTER STEPS 1 &amp; 2 ARE LOCKED</div>
+      <h2 style="font-family:var(--serif);font-size:30px;color:var(--navy);margin:0 0 8px;">Now Pour Fuel On It: GottaCallJack.com + Ads</h2>
+      <p style="font-size:16px;color:var(--muted);margin:0 0 18px;">Because every call gets caught, every lead stays organized, and every job has 3 clear tiers, turning on traffic booked them 6 months out.</p>
+      <img src="../assets/img/jack-before-after.jpg" alt="Gotta Call Jack Before and After" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;border:2px solid var(--border);display:block;margin-bottom:16px;">
+      <a class="btn btn-navy" href="https://2guysandagenie.com/stories/gotta-call-jack/" target="_blank" rel="noopener">Open Full Gotta Call Jack Story -></a>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SAFE BACK-OFFICE VIEW -->
+  <section class="panel" id="view-backoffice">
+    <div class="stage-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div class="kicker">SANITIZED GOHIGHLEVEL PIPELINE · ZERO PRIVATE CLIENT DATA</div>
+          <h2 style="font-family:var(--serif);font-size:28px;color:var(--navy);margin:0;">How Missed-Call Text-Back &amp; Review Automation Run Automatically</h2>
+        </div>
+        <button class="btn btn-primary" id="simBtn">Simulate Missed Call -> Watch It Run</button>
+      </div>
+
+      <div class="pipe-grid">
+        <div class="pipe-col lit" id="p1">
+          <div class="pipe-head">0:00 · MISSED CALL</div>
+          <div style="font-weight:700;font-size:16px;color:var(--navy);">Homeowner Calls While Crew Is On A Job</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Old way: dead voicemail, homeowner calls next company on Google.</p>
+        </div>
+        <div class="pipe-col" id="p2">
+          <div class="pipe-head">0:15 · AUTO TEXT-BACK</div>
+          <div style="font-weight:700;font-size:16px;color:var(--navy);">Instant Text Sent</div>
+          <div class="sms-bubble">"Hey! Sorry we missed your call, we are with a customer right now. How can we help today?"</div>
+        </div>
+        <div class="pipe-col" id="p3">
+          <div class="pipe-head">1:30 · ORGANIZED INBOX</div>
+          <div style="font-weight:700;font-size:16px;color:var(--navy);">Booked Into Calendar</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Conversation logged in one inbox, 3-tier quote link sent, job booked without phone tag.</p>
+        </div>
+        <div class="pipe-col" id="p4">
+          <div class="pipe-head">AFTER JOB · REVIEWS</div>
+          <div style="font-weight:700;font-size:16px;color:var(--navy);">5-Star Google Review</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Automated review link fires after completion, feeding Google Maps and AI search.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // View toggle
+  const vTabs = document.querySelectorAll('.tab-btn');
+  vTabs.forEach(b => b.addEventListener('click', () => {
+    vTabs.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('view-steps').classList.toggle('active', b.dataset.view === 'steps');
+    document.getElementById('view-backoffice').classList.toggle('active', b.dataset.view === 'backoffice');
+  }));
+
+  // Stepper
+  const pills = document.querySelectorAll('.step-pill');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    [1,2,3].forEach(n => {
+      document.getElementById('step-' + n + '-box').style.display = (String(n) === p.dataset.step) ? 'block' : 'none';
+    });
+  }));
+
+  function pickTier(el, msg) {
+    document.querySelectorAll('.price-card').forEach(c => c.classList.remove('sel'));
+    el.classList.add('sel');
+    document.getElementById('tier-note').textContent = msg;
+  }
+
+  // Pipeline simulation
+  let simTimer = null;
+  document.getElementById('simBtn').addEventListener('click', () => {
+    if (simTimer) clearInterval(simTimer);
+    const cols = [1,2,3,4].map(i => document.getElementById('p' + i));
+    cols.forEach(c => c.classList.remove('lit'));
+    let k = 0;
+    function go() {
+      cols[k].classList.add('lit');
+      k++;
+      if (k >= 4) { clearInterval(simTimer); simTimer = null; }
+    }
+    go();
+    simTimer = setInterval(go, 700);
+  });
+
+  function closeOrBack() {
+    if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'close-demo' }, '*');
+    else window.location.href = '../index.html';
+  }
+  document.getElementById('backBtn').addEventListener('click', closeOrBack);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOrBack(); });
+</script>
+</body>
+</html>

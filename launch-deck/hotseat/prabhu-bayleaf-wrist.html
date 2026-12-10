@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wrist-Recorder Reveal: Bayleaf Indian Restaurant (Prabhu K)</title>
+  <style>
+    :root {
+      --navy: #1F3A5F;
+      --navy-dark: #152843;
+      --terracotta: #B5532A;
+      --terracotta-hover: #994320;
+      --white: #FFFFFF;
+      --surface: #F7F9FB;
+      --border: #D9DEE4;
+      --emerald: #047857;
+      --emerald-bg: #ECFDF5;
+      --red: #B91C1C;
+      --text: #111827;
+      --muted: #4B5563;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 58, 95, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Stage Control Bar */
+    .stage-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--terracotta);
+      padding: 12px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .stage-bar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-wrist {
+      background: var(--terracotta);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .stage-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+
+    /* Wrist Reveal Hero Banner */
+    .wrist-banner {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .wrist-banner-left h2 {
+      font-size: clamp(19px, 1.8vw, 24px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .wrist-banner-left p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .proof-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .proof-badge {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      /* instant stage render */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 1; }
+      to { opacity: 1; }
+    }
+
+    .stage-header {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow.emerald {
+      color: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.12;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: clamp(15px, 1.35vw, 19px);
+      color: var(--muted);
+      max-width: 920px;
+    }
+
+    /* Tab 1: 3 Facebook Ads */
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .ad-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ad-top-strip {
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .ad-audience {
+      color: #FCD34D;
+    }
+
+    .ad-body-wrap {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fb-page-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fb-meta strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .fb-meta span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ad-hook-box {
+      background: #FFF9F6;
+      border: 1px solid #F2CFC0;
+      border-left: 4px solid var(--terracotta);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .ad-hook-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .ad-hook-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .ad-copy {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .ad-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ad-cta-pill {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--navy);
+      background: #EEF2F7;
+    }
+
+    /* Tab 2: 30-Second Vertical Video Script */
+    .script-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .script-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .script-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .script-toolbar h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .beat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .beat-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 11px;
+      padding: 16px 18px;
+    }
+
+    .beat-row.hook {
+      border-left-color: var(--terracotta);
+      background: #FFF9F6;
+    }
+
+    .beat-row.cta {
+      border-left-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .beat-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+    }
+
+    .beat-cue {
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .beat-line {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .script-card.large-prompt .beat-line {
+      font-size: 24px;
+      line-height: 1.42;
+    }
+
+    .tips-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .tips-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tips-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 15px;
+    }
+
+    .check-dot {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 900;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .pop-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pop-note strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Catering Calculator */
+    .catering-grid {
+      display: grid;
+      grid-template-columns: 0.98fr 1.12fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-panel h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+    }
+
+    .guest-readout {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--terracotta);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--terracotta);
+      height: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .mix-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .option-pill {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .option-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .option-pill.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .option-pill.selected span {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .addon-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .addon-toggle {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .addon-toggle.active {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Catering Results Column */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tier-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .tier-card.featured {
+      border-color: var(--terracotta);
+      background: #FFF9F6;
+    }
+
+    .tier-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .tier-card.featured .tier-label {
+      color: var(--terracotta);
+    }
+
+    .tier-per-person {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .tier-per-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tier-total {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .tier-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .margin-card {
+      background: var(--emerald-bg);
+      border: 2px solid var(--emerald);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .margin-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #064E3B;
+      margin-bottom: 4px;
+    }
+
+    .margin-card p {
+      font-size: 14px;
+      color: #065F46;
+    }
+
+    .margin-figure {
+      background: var(--white);
+      border: 1px solid #A7F3D0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .margin-figure strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+
+    .margin-figure span {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .direct-cta-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .direct-cta-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 3px;
+    }
+
+    .direct-cta-card span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-hover);
+    }
+
+    .direct-confirm {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .direct-confirm.visible {
+      display: block;
+      /* instant stage render */
+    }
+
+    .direct-confirm strong {
+      color: var(--emerald);
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+
+    .hotkey-hint {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1060px) {
+      .ads-grid,
+      .script-layout,
+      .catering-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stage-bar {
+        padding: 12px 14px;
+      }
+      .container {
+        padding: 16px 14px 36px;
+      }
+      .tier-grid,
+      .mix-row,
+      .addon-stack {
+        grid-template-columns: 1fr;
+      }
+      .preset-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="stage-bar">
+    <div class="stage-bar-inner">
+      <div class="stage-brand">
+        <span class="badge-wrist">Wrist-Recorder Reveal</span>
+        <div>
+          <div class="stage-title">Bayleaf Indian Restaurant</div>
+          <div class="stage-sub">Prabhu K | The Village, Muncie, IN</div>
+        </div>
+      </div>
+      <nav class="tab-bar" aria-label="Wrist Reveal Tabs">
+        <button class="tab-btn active" data-view="ads" onclick="switchView('ads')">1. Three Local Facebook Ads</button>
+        <button class="tab-btn" data-view="script" onclick="switchView('script')">2. 30-Sec Dining Room Video Script</button>
+        <button class="tab-btn" data-view="catering" onclick="switchView('catering')">3. Live Catering Quote Calculator</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Persistent Framing Banner -->
+    <div class="wrist-banner">
+      <div class="wrist-banner-left">
+        <h2>Built Hands-Free From Jimmy's Wrist Recorder in 40 Minutes</h2>
+        <p>From one voice conversation to 3 local ad campaigns, a camera-ready dining room video script, and a commission-free catering estimator for Prabhu K.</p>
+      </div>
+      <div class="proof-badges">
+        <span class="proof-badge">#1 on Gemini in Muncie</span>
+        <span class="proof-badge">Featured on Pop of Culture</span>
+        <span class="proof-badge">The Village at Ball State</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: 3 READY-TO-RUN LOCAL FACEBOOK AD HOOKS -->
+    <section id="view-ads" class="view-panel active">
+      <div class="stage-header">
+        <span class="eyebrow">Tab 1 | Ready-to-Run Local Campaigns</span>
+        <h1>Three high-intent Muncie &amp; Delaware County Facebook ads.</h1>
+        <p class="lead">Built around Bayleaf's three biggest revenue drivers: Ball State lunch traffic, regional weekend diners, and high-ticket campus catering.</p>
+      </div>
+
+      <div class="ads-grid">
+        <!-- Ad 1 -->
+        <article class="ad-card">
+          <div class="ad-top-strip">
+            <span>Ad Hook 01: Lunch Rush</span>
+            <span class="ad-audience">Ball State / 2-Mi Radius</span>
+          </div>
+          <div class="ad-body-wrap">
+            <div class="fb-page-row">
+              <div class="fb-avatar">BL</div>
+              <div class="fb-meta">
+                <strong>Bayleaf Indian Restaurant</strong>
+                <span>Sponsored | Muncie, IN</span>
+              </div>
+            </div>
+            <div class="ad-hook-box">
+              <div class="ad-hook-label">Ball State $13 to $16 Lunch Specials</div>
+              <div class="ad-hook-title">"Skip the drive-thru between classes in The Village"</div>
+            </div>
+            <div class="ad-copy" id="ad-copy-1">Skip the drive-thru between classes in The Village.
+
+For $13 to $16, grab a hot North Indian lunch plate or fresh kathi roll right next to Ball State, with portions big enough to save half for dinner.
+
+Choose your exact spice level from mild to bold, plus plenty of fresh vegetarian and vegan favorites made to order.
+
+Order direct for fast pickup between classes at Bayleaf Indian Restaurant.</div>
+          </div>
+          <div class="ad-footer">
+            <span class="ad-cta-pill">Order Direct for Pickup</span>
+            <button type="button" class="btn-copy" onclick="copyText('ad-copy-1', this)">Copy Ad Copy</button>
+          </div>
+        </article>
+
+        <!-- Ad 2 -->
+        <article class="ad-card">
+          <div class="ad-top-strip">
+            <span>Ad Hook 02: Weekend Dinner</span>
+            <span class="ad-audience">Anderson &amp; Delaware Co.</span>
+          </div>
+          <div class="ad-body-wrap">
+            <div class="fb-page-row">
+              <div class="fb-avatar">BL</div>
+              <div class="fb-meta">
+                <strong>Bayleaf Indian Restaurant</strong>
+                <span>Sponsored | East Central IN</span>
+              </div>
+            </div>
+            <div class="ad-hook-box">
+              <div class="ad-hook-label">Anderson &amp; Delaware County Weekend Biryani</div>
+              <div class="ad-hook-title">"Stop driving 40 minutes to Fishers for real Indian food"</div>
+            </div>
+            <div class="ad-copy" id="ad-copy-2">Stop driving 40 minutes to Fishers for real Indian food.
+
+Right next to Ball State, Bayleaf brings slow-cooked biryani, creamy butter chicken, sizzling tandoor plates, and warm garlic naan right to Muncie.
+
+Bring your family or make it date night this weekend without the highway drive.
+
+Tap below to see our full menu and order direct.</div>
+          </div>
+          <div class="ad-footer">
+            <span class="ad-cta-pill">See Weekend Menu</span>
+            <button type="button" class="btn-copy" onclick="copyText('ad-copy-2', this)">Copy Ad Copy</button>
+          </div>
+        </article>
+
+        <!-- Ad 3 -->
+        <article class="ad-card">
+          <div class="ad-top-strip">
+            <span>Ad Hook 03: High-Ticket Catering</span>
+            <span class="ad-audience">BSU Faculty &amp; Local Offices</span>
+          </div>
+          <div class="ad-body-wrap">
+            <div class="fb-page-row">
+              <div class="fb-avatar">BL</div>
+              <div class="fb-meta">
+                <strong>Bayleaf Indian Restaurant</strong>
+                <span>Sponsored | Muncie Catering</span>
+              </div>
+            </div>
+            <div class="ad-hook-box">
+              <div class="ad-hook-label">Ball State Faculty &amp; Campus Catering</div>
+              <div class="ad-hook-title">"Hot biryani, curry trays, and vegan options delivered to your department"</div>
+            </div>
+            <div class="ad-copy" id="ad-copy-3">Hot biryani, curry trays, and vegan options delivered to your department.
+
+Tired of the same cold sandwich trays for faculty meetings, student organization events, and campus luncheons?
+
+Bayleaf caters hot, generous North Indian spreads for 20 to 200 guests, clearly labeled for mild, medium, vegetarian, and vegan diets.
+
+Price your event in 60 seconds and order direct with zero delivery-app markup.</div>
+          </div>
+          <div class="ad-footer">
+            <span class="ad-cta-pill">Price Catering in 60 Sec</span>
+            <button type="button" class="btn-copy" onclick="copyText('ad-copy-3', this)">Copy Ad Copy</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: 30-SECOND VERTICAL VIDEO SCRIPT -->
+    <section id="view-script" class="view-panel">
+      <div class="stage-header">
+        <span class="eyebrow">Tab 2 | 2-Take Dining Room Reel</span>
+        <h1>A warm 30-second vertical video script ready for one phone.</h1>
+        <p class="lead">Written in Prabhu K's natural, welcoming voice, matching his easy on-camera presence from his April 2026 <em>Pop of Culture</em> feature.</p>
+      </div>
+
+      <div class="script-layout">
+        <div class="script-card" id="teleprompter-card">
+          <div class="script-toolbar">
+            <h2>30-Second Vertical Video Script (Reels / TikTok / Facebook)</h2>
+            <div class="toolbar-actions">
+              <button type="button" class="btn-copy" id="size-toggle-btn" onclick="togglePromptSize()">Teleprompter: Large Text</button>
+              <button type="button" class="btn-copy" onclick="copyFullScript(this)">Copy Full Script</button>
+            </div>
+          </div>
+
+          <div class="beat-list" id="full-script-source">
+            <div class="beat-row hook">
+              <div class="beat-meta">
+                <span>0:00 - 0:05 | Visual Hook</span>
+                <span class="beat-cue">Hold steaming plate of biryani or fresh garlic naan near camera</span>
+              </div>
+              <div class="beat-line">"Still driving 40 minutes to Fishers when you crave real Indian food? Stop right here in The Village."</div>
+            </div>
+
+            <div class="beat-row">
+              <div class="beat-meta">
+                <span>0:05 - 0:14 | Warm Welcome &amp; Local Proof</span>
+                <span class="beat-cue">Smile naturally in the dining room</span>
+              </div>
+              <div class="beat-line">"I am Prabhu K, owner of Bayleaf Indian Restaurant right next to Ball State. You voted us runner-up in all of Delaware County, and my promise has stayed the same since day one: not one guest leaves disappointed."</div>
+            </div>
+
+            <div class="beat-row">
+              <div class="beat-meta">
+                <span>0:14 - 0:23 | Lunch Specials &amp; Catering</span>
+                <span class="beat-cue">Gesture to a fresh lunch plate and a hot catering tray</span>
+              </div>
+              <div class="beat-line">"Between classes, grab our $13 to $16 lunch specials with portions big enough for dinner too. Feeding a Ball State department or family event? We cater hot trays from 20 to 200 guests, from mild to bold, with fresh vegan dishes included."</div>
+            </div>
+
+            <div class="beat-row cta">
+              <div class="beat-meta">
+                <span>0:23 - 0:30 | Direct Order CTA</span>
+                <span class="beat-cue">Warm smile, point down to button/link</span>
+              </div>
+              <div class="beat-line">"Tap the link below to order direct or price out your catering in 60 seconds. Come hungry, we will take care of you."</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tips-card">
+          <h3>How to Shoot This in 2 Takes</h3>
+          <ul class="tips-list">
+            <li><span class="check-dot">1</span><span><strong>Stand by the front window</strong> before lunch rush opens for bright, natural light.</span></li>
+            <li><span class="check-dot">2</span><span><strong>Hold the phone vertical</strong> at eye level. Keep one hot, colorful dish visible in the first 3 seconds.</span></li>
+            <li><span class="check-dot">3</span><span><strong>Talk like a guest just walked in.</strong> Warm, unhurried, and genuine beats a rehearsed commercial every time.</span></li>
+            <li><span class="check-dot">4</span><span><strong>Record twice</strong> and post the warmer take straight to Facebook, Instagram Reels, and Google updates.</span></li>
+          </ul>
+          <div class="pop-note">
+            <strong>Why this fits Prabhu K naturally:</strong>
+            He already showed natural camera warmth during his April 2026 <em>Pop of Culture</em> spot. No actors, no agency crew, just the owner welcoming Muncie into his dining room.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE CATERING QUOTE CALCULATOR -->
+    <section id="view-catering" class="view-panel">
+      <div class="stage-header">
+        <span class="eyebrow emerald">Tab 3 | Direct Catering Revenue Engine</span>
+        <h1>60-Second Catering Quote Calculator (0% Delivery-App Fees).</h1>
+        <p class="lead">Lets Ball State departments, Muncie offices, and local families price a 20 to 200 guest spread in seconds, then order direct so Bayleaf keeps 20% to 30% in-house.</p>
+      </div>
+
+      <div class="catering-grid">
+        <!-- Controls -->
+        <div class="calc-panel">
+          <h2>Build Your Bayleaf Catering Spread</h2>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">1. Number of Guests (20 to 200)</span>
+              <span class="guest-readout" id="guest-count-label">60 Guests</span>
+            </div>
+            <input type="range" id="guest-slider" class="range-slider" min="20" max="200" step="5" value="60" oninput="setGuests(this.value)">
+            <div class="preset-row" id="guest-presets">
+              <button type="button" class="preset-btn" data-g="25" onclick="setGuests(25)">25</button>
+              <button type="button" class="preset-btn active" data-g="60" onclick="setGuests(60)">60</button>
+              <button type="button" class="preset-btn" data-g="100" onclick="setGuests(100)">100</button>
+              <button type="button" class="preset-btn" data-g="150" onclick="setGuests(150)">150</button>
+              <button type="button" class="preset-btn" data-g="200" onclick="setGuests(200)">200</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">2. Entree Menu Mix</span>
+            </div>
+            <div class="mix-row" id="mix-pills">
+              <button type="button" class="option-pill" data-mix="veg" onclick="selectMix('veg')">Vegetarian<span>Veg &amp; Vegan Favorites</span></button>
+              <button type="button" class="option-pill selected" data-mix="chicken" onclick="selectMix('chicken')">Chicken<span>Chicken + Veg Mix</span></button>
+              <button type="button" class="option-pill" data-mix="lamb" onclick="selectMix('lamb')">Lamb &amp; Seafood<span>Signature Feast</span></button>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:0;">
+            <div class="field-label-row">
+              <span class="field-label">3. Popular Tray Add-Ons</span>
+            </div>
+            <div class="addon-stack">
+              <button type="button" class="addon-toggle active" id="add-naan-chai" onclick="toggleCateringAddon('naanChai')">[x] Add Fresh Naan &amp; Masala Chai (+$3/guest)</button>
+              <button type="button" class="addon-toggle" id="add-samosa" onclick="toggleCateringAddon('samosa')">[ ] Add Samosa Appetizer Trays (+$2.50/guest)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-panel">
+          <div class="tier-grid">
+            <div class="tier-card">
+              <div class="tier-label">Good: Campus Drop-Off</div>
+              <div class="tier-per-person" id="cat-good-pp">$18 - $20</div>
+              <div class="tier-per-sub">per person</div>
+              <div class="tier-total" id="cat-good-total">Est. $1,080 - $1,200</div>
+              <div class="tier-desc">2 hot entrees, basmati rice, mild/medium labels, ready to serve.</div>
+            </div>
+            <div class="tier-card featured">
+              <div class="tier-label">Better: Most Popular</div>
+              <div class="tier-per-person" id="cat-better-pp">$21 - $24</div>
+              <div class="tier-per-sub">per person</div>
+              <div class="tier-total" id="cat-better-total">Est. $1,260 - $1,440</div>
+              <div class="tier-desc">3 hot entrees, biryani tray, raita, chutney, plus selected add-ons.</div>
+            </div>
+            <div class="tier-card">
+              <div class="tier-label">Best: Executive Feast</div>
+              <div class="tier-per-person" id="cat-best-pp">$26 - $30</div>
+              <div class="tier-per-sub">per person</div>
+              <div class="tier-total" id="cat-best-total">Est. $1,560 - $1,800</div>
+              <div class="tier-desc">Full tandoor + curry spread, biryani, warm naan, dessert &amp; setup.</div>
+            </div>
+          </div>
+
+          <!-- DoorDash Fee Savings Spotlight -->
+          <div class="margin-card">
+            <div>
+              <h3>Direct Order Profit Kept In-House</h3>
+              <p>Ordering direct keeps 20% to 30% DoorDash commissions in Bayleaf's pocket on every catering order.</p>
+            </div>
+            <div class="margin-figure">
+              <strong id="fee-savings-range">$270 - $405</strong>
+              <span>Saved on This 1 Order</span>
+            </div>
+          </div>
+
+          <div class="direct-cta-card">
+            <div>
+              <strong>Direct Order Link CTA (0% Third-Party Commission)</strong>
+              <span>Sends your exact guest count and menu mix directly to Prabhu K's kitchen.</span>
+            </div>
+            <button type="button" class="btn-primary" onclick="confirmDirectOrder()">Lock Direct Catering Quote -&gt;</button>
+          </div>
+
+          <div id="direct-confirm-box" class="direct-confirm">
+            <strong>Direct Catering Inquiry Ready for Bayleaf Muncie!</strong>
+            <span id="direct-confirm-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hotkey-hint">Stage tip: Press keys 1, 2, or 3 to move cleanly through the wrist-recorder reveal.</div>
+  </main>
+
+  <script>
+    let guestCount = 60;
+    let selectedMix = 'chicken';
+    const cateringAddons = {
+      naanChai: true,
+      samosa: false
+    };
+
+    const mixRates = {
+      veg: { label: 'Vegetarian & Vegan', good: [14, 16], better: [17, 19], best: [21, 24] },
+      chicken: { label: 'Chicken & Veg Classic', good: [16, 18], better: [19, 22], best: [24, 27] },
+      lamb: { label: 'Lamb, Seafood & Grand Feast', good: [20, 23], better: [24, 27], best: [29, 34] }
+    };
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelector('.tab-btn[data-view="' + viewName + '"]').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setGuests(val) {
+      guestCount = parseInt(val, 10);
+      document.getElementById('guest-slider').value = guestCount;
+      document.getElementById('guest-count-label').textContent = guestCount + ' Guests';
+      document.querySelectorAll('#guest-presets .preset-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.g, 10) === guestCount);
+      });
+      updateCatering();
+    }
+
+    function selectMix(mix) {
+      selectedMix = mix;
+      document.querySelectorAll('#mix-pills .option-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.mix === mix);
+      });
+      updateCatering();
+    }
+
+    function toggleCateringAddon(key) {
+      cateringAddons[key] = !cateringAddons[key];
+      const naanBtn = document.getElementById('add-naan-chai');
+      const samBtn = document.getElementById('add-samosa');
+      naanBtn.classList.toggle('active', cateringAddons.naanChai);
+      naanBtn.textContent = (cateringAddons.naanChai ? '[x] ' : '[ ] ') + 'Add Fresh Naan & Masala Chai (+$3/guest)';
+      samBtn.classList.toggle('active', cateringAddons.samosa);
+      samBtn.textContent = (cateringAddons.samosa ? '[x] ' : '[ ] ') + 'Add Samosa Appetizer Trays (+$2.50/guest)';
+      updateCatering();
+    }
+
+    function fmtMoney(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function fmtPerPerson(n) {
+      return Number.isInteger(n) ? '$' + n : '$' + n.toFixed(2);
+    }
+
+    function updateCatering() {
+      const base = mixRates[selectedMix];
+      const extra = (cateringAddons.naanChai ? 3 : 0) + (cateringAddons.samosa ? 2.5 : 0);
+
+      // Volume discount for 120+ guests
+      const disc = guestCount >= 120 ? 0.92 : 1.0;
+
+      const goodLo = Math.round((base.good[0] + extra) * disc * 2) / 2;
+      const goodHi = Math.round((base.good[1] + extra) * disc * 2) / 2;
+      const betLo = Math.round((base.better[0] + extra) * disc * 2) / 2;
+      const betHi = Math.round((base.better[1] + extra) * disc * 2) / 2;
+      const bestLo = Math.round((base.best[0] + extra) * disc * 2) / 2;
+      const bestHi = Math.round((base.best[1] + extra) * disc * 2) / 2;
+
+      document.getElementById('cat-good-pp').textContent = fmtPerPerson(goodLo) + ' - ' + fmtPerPerson(goodHi);
+      document.getElementById('cat-good-total').textContent = 'Est. ' + fmtMoney(goodLo * guestCount) + ' - ' + fmtMoney(goodHi * guestCount);
+
+      document.getElementById('cat-better-pp').textContent = fmtPerPerson(betLo) + ' - ' + fmtPerPerson(betHi);
+      document.getElementById('cat-better-total').textContent = 'Est. ' + fmtMoney(betLo * guestCount) + ' - ' + fmtMoney(betHi * guestCount);
+
+      document.getElementById('cat-best-pp').textContent = fmtPerPerson(bestLo) + ' - ' + fmtPerPerson(bestHi);
+      document.getElementById('cat-best-total').textContent = 'Est. ' + fmtMoney(bestLo * guestCount) + ' - ' + fmtMoney(bestHi * guestCount);
+
+      // Commission savings on the popular Better tier midpoint (20% to 30% kept in-house)
+      const betterMidTotal = ((betLo + betHi) / 2) * guestCount;
+      const saveLow = betterMidTotal * 0.20;
+      const saveHigh = betterMidTotal * 0.30;
+      document.getElementById('fee-savings-range').textContent = fmtMoney(saveLow) + ' - ' + fmtMoney(saveHigh);
+
+      if (document.getElementById('direct-confirm-box').classList.contains('visible')) {
+        populateDirectConfirm(betLo, betHi, saveLow, saveHigh);
+      }
+    }
+
+    function populateDirectConfirm(betLo, betHi, saveLow, saveHigh) {
+      const extras = [];
+      if (cateringAddons.naanChai) extras.push('Fresh Naan & Masala Chai');
+      if (cateringAddons.samosa) extras.push('Samosa Appetizer Trays');
+      const extraText = extras.length ? ' with ' + extras.join(' + ') : '';
+      document.getElementById('direct-confirm-text').textContent =
+        'Summary locked for ' + guestCount + ' guests (' + mixRates[selectedMix].label + extraText + '). Popular Better-tier ballpark: ' +
+        fmtMoney(betLo * guestCount) + ' to ' + fmtMoney(betHi * guestCount) +
+        '. Direct order keeps ' + fmtMoney(saveLow) + ' to ' + fmtMoney(saveHigh) + ' in Bayleaf\'s pocket instead of third-party app fees.';
+    }
+
+    function confirmDirectOrder() {
+      const base = mixRates[selectedMix];
+      const extra = (cateringAddons.naanChai ? 3 : 0) + (cateringAddons.samosa ? 2.5 : 0);
+      const disc = guestCount >= 120 ? 0.92 : 1.0;
+      const betLo = Math.round((base.better[0] + extra) * disc * 2) / 2;
+      const betHi = Math.round((base.better[1] + extra) * disc * 2) / 2;
+      const betterMidTotal = ((betLo + betHi) / 2) * guestCount;
+      populateDirectConfirm(betLo, betHi, betterMidTotal * 0.20, betterMidTotal * 0.30);
+      document.getElementById('direct-confirm-box').classList.add('visible');
+    }
+
+    function togglePromptSize() {
+      const card = document.getElementById('teleprompter-card');
+      const btn = document.getElementById('size-toggle-btn');
+      const isLarge = card.classList.toggle('large-prompt');
+      btn.textContent = isLarge ? 'Teleprompter: Standard Text' : 'Teleprompter: Large Text';
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+    }
+
+    function copyFullScript(btn) {
+      const lines = Array.from(document.querySelectorAll('#full-script-source .beat-line')).map(el => el.textContent.trim()).join('\n\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Script Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === '1') switchView('ads');
+      if (e.key === '2') switchView('script');
+      if (e.key === '3') switchView('catering');
+    });
+
+    updateCatering();
+  </script>
+</body>
+</html>
