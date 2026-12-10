@@ -1,0 +1,8 @@
+Fonts served from this site (downloaded Nov 27, 2026 from Google Fonts, latin subset, woff2):
+
+- Barlow Condensed 700, 800, 800 italic: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+- Inter (variable, weights 400 to 700): Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+The OFL allows using, embedding and redistributing these fonts on a website, including commercial sites.
+The font files are unmodified.
