@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Why You Should Listen To Me</title>
+<meta property="og:title" content="Why You Should Listen To Me" />
+<meta property="og:description" content="A completely objective summary of my qualifications." />
+<meta property="og:image" content="https://ineedjimmy.com/opener/og.jpg" />
+<meta property="og:url" content="https://ineedjimmy.com/opener/" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #040812; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage { position: relative; width: 100vw; height: 100vh; height: 100dvh; background: #040812; }
+  .slide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.985);
+  }
+  .slide.active { opacity: 1; transform: scale(1); }
+  .slide.zoom-reveal.active { animation: csiZoom 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes csiZoom {
+    0% { opacity: 0; transform: scale(0.45); filter: blur(8px) brightness(1.4); }
+    60% { opacity: 1; transform: scale(1.03); filter: blur(0) brightness(1.05); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+  }
+  .hud {
+    position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+    border-radius: 999px; background: rgba(8, 14, 28, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px);
+    font-size: 13px; opacity: 0.25; transition: opacity 0.25s ease; z-index: 20; white-space: nowrap;
+  }
+  .hud:hover { opacity: 1; }
+  .hud button {
+    background: rgba(255, 255, 255, 0.1); color: #fff; border: none; border-radius: 999px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .hud button:hover { background: rgba(255, 215, 0, 0.9); color: #091224; }
+  .counter { font-variant-numeric: tabular-nums; color: #ffd700; font-weight: 700; min-width: 48px; text-align: center; }
+  .hint { color: rgba(255, 255, 255, 0.55); font-size: 12px; margin-left: 4px; }
+  @media (hover: none), (max-width: 760px) {
+    .hud { opacity: 0.85; }
+    .hint, #fsBtn { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage"></div>
+  <div class="hud" id="hud">
+    <button id="prevBtn" aria-label="Previous slide">&larr;</button>
+    <span class="counter" id="counter">1 / 9</span>
+    <button id="nextBtn" aria-label="Next slide">&rarr;</button>
+    <button id="toggleAlpha" title="Switch slide 5 between the two versions">Slide 5: Gigachad</button>
+    <button id="fsBtn">Fullscreen (F)</button>
+    <span class="hint">&larr; / &rarr; / Space &middot; F full screen &middot; G swap slide 5</span>
+  </div>
+
+<script>
+  const slides = [
+    { src: "slides/01_why_listen_to_me.jpg" },
+    { src: "slides/02_handsome_and_humble.jpg" },
+    { src: "slides/03_old_ladies_montage.jpg" },
+    { src: "slides/04_real_jumbotron_callout.jpg" },
+    { src: "slides/05_alpha_male_gigachad_no_photoshop.jpg", alt: "slides/05b_alpha_male_gq_no_photoshop.jpg", zoom: true },
+    { src: "slides/06_lucas_oil_not_on_jumbotron.jpg" },
+    { src: "slides/07_bonus_humility_chart.jpg" },
+    { src: "slides/08_bonus_documentary_poster.jpg" },
+    { src: "slides/09_transition_lets_begin.jpg" },
+  ];
+  // Warm the cache for the swap version so it shows instantly.
+  new Image().src = slides[4].alt;
+
+  const stage = document.getElementById("stage");
+  const counter = document.getElementById("counter");
+  const toggleBtn = document.getElementById("toggleAlpha");
+  let idx = 0, useGigachad = true;
+
+  const imgs = slides.map((s, i) => {
+    const img = document.createElement("img");
+    img.src = s.src;
+    img.alt = "Slide " + (i + 1);
+    img.decoding = "async";
+    img.className = "slide" + (s.zoom ? " zoom-reveal" : "") + (i === 0 ? " active" : "");
+    stage.appendChild(img);
+    return img;
+  });
+
+  function render() {
+    imgs.forEach((im, i) => im.classList.toggle("active", i === idx));
+    counter.textContent = (idx + 1) + " / " + imgs.length;
+  }
+  function next() { if (idx < imgs.length - 1) { idx++; render(); } }
+  function prev() { if (idx > 0) { idx--; render(); } }
+  function toggleAlphaMode() {
+    useGigachad = !useGigachad;
+    imgs[4].src = useGigachad ? slides[4].src : slides[4].alt;
+    toggleBtn.textContent = useGigachad ? "Slide 5: Gigachad" : "Slide 5: GQ Suit";
+  }
+  function toggleFullscreen() {
+    const el = document.documentElement;
+    if (!document.fullscreenElement) { (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el); }
+    else { document.exitFullscreen(); }
+  }
+
+  document.getElementById("prevBtn").onclick = (e) => { e.stopPropagation(); prev(); };
+  document.getElementById("nextBtn").onclick = (e) => { e.stopPropagation(); next(); };
+  toggleBtn.onclick = (e) => { e.stopPropagation(); toggleAlphaMode(); };
+  document.getElementById("fsBtn").onclick = (e) => { e.stopPropagation(); toggleFullscreen(); };
+  document.getElementById("hud").addEventListener("click", (e) => e.stopPropagation());
+
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", " ", "Enter", "PageDown", "ArrowDown"].includes(e.key)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "Backspace", "PageUp", "ArrowUp"].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key.toLowerCase() === "f") { toggleFullscreen(); }
+    else if (e.key.toLowerCase() === "g") { toggleAlphaMode(); }
+  });
+
+  // Click/tap: left quarter goes back, anywhere else goes forward.
+  stage.addEventListener("click", (e) => {
+    if (e.clientX < window.innerWidth * 0.25) prev(); else next();
+  });
+
+  // Swipe on phones.
+  let sx = null, sy = null;
+  stage.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      e.preventDefault();
+      dx < 0 ? next() : prev();
+    }
+    sx = sy = null;
+  });
+</script>
+</body>
+</html>
