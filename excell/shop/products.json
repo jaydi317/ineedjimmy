@@ -473,7 +473,9 @@
       }
     ],
     "options": [],
-    "httpStatus": 200
+    "httpStatus": 200,
+    "availableOnSquare": false,
+    "availabilityEvidence": "sources/bath-rendered.txt: product URL HTTP 200 but renders Not Available and $0.00; catalog price retained at $12.00"
   },
   {
     "id": "110",
