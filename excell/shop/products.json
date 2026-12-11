@@ -1,0 +1,506 @@
+[
+  {
+    "id": "10",
+    "name": "Vitamin D3 & K2",
+    "price": "$34.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/vitamin-d3-k2/10",
+    "description": "*Supports healthy bone composition\n\n*Promotes cellular support for breast and prostate tissue\n\n*Made with hypoallergenic, vegetarian ingredients",
+    "descriptionHtml": "<p>*Supports healthy bone composition</p><p><br/></p><p>*Promotes cellular support for breast and prostate tissue</p><p><br/></p><p>*Made with hypoallergenic, vegetarian ingredients</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/HQLKVHFINVD7LQXS2EPE5FHR.jpeg",
+    "image": "images/product-10.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$34.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": false,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "9",
+    "name": "Athletic Nutrients",
+    "price": "$74.20",
+    "buyUrl": "https://excellsportschiro.square.site/product/athletic-nutrients/9",
+    "description": "*Multivitamin/mineral support for athletes\n\n*Promotes healthy tendons, ligaments and joints for optimal performance\n\n*Made with hypoallergenic ingredients",
+    "descriptionHtml": "<p>*Multivitamin/mineral support for athletes</p><p>*Promotes healthy tendons, ligaments and joints for optimal performance</p><p>*Made with hypoallergenic ingredients</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/KA47E7V5KMRRZTWSLSK6HNAH.jpeg",
+    "image": "images/product-9.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$74.20",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "7",
+    "name": "EFA Essentials",
+    "price": "$77.20",
+    "buyUrl": "https://excellsportschiro.square.site/product/efa-essentials/7",
+    "description": "*Supports joint, skin and eye health\n\n*Made with cold-pressed borage seed and triglyceride from fish oil",
+    "descriptionHtml": "<p>*Supports joint, skin and eye health</p><p>*Made with cold-pressed borage seed and triglyceride from fish oil</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/6BVR72MOUMVYTGBZ7P62CY5M.jpeg",
+    "image": "images/product-7.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$77.20",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": false,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "60",
+    "name": "MegaCore™ CBD Tincture (Natural Flavor)",
+    "price": "$119.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-cbd-tincture-natural-flavor-/60",
+    "description": "*MEGACORE™ is strictly tested and controlled in a third-party lab for high quality control of its pure CBD hemp oil for consumption. In liquid form it’s meant to dissolve under your tongue or drop into your favorite drink.\n\n*1000mg CBD oil per bottle\n\n-33mg CBD per serving\n\n-For oral use",
+    "descriptionHtml": "<p>*MEGACORE™ is strictly tested and controlled in a third-party lab for high quality control of its pure CBD hemp oil for consumption. In liquid form it’s meant to dissolve under your tongue or drop into your favorite drink.</p><p>*1000mg CBD oil per bottle</p><p>-33mg CBD per serving</p><p>-For oral use</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/3QMZ3AMRIN5L7I7HALISMKIV.jpeg",
+    "image": "images/product-60.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$119.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "59",
+    "name": "MegaCore™ CBD Tincture (Vanilla Flavor)",
+    "price": "$119.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-cbd-tincture-vanilla-flavor-/59",
+    "description": "*MEGACORE™ is strictly tested and controlled in a third-party lab for high quality control of its pure CBD hemp oil for consumption. In liquid form it’s meant to dissolve under your tongue or drop into your favorite drink.\n\n*1000mg CBD oil per bottle\n\n-33mg CBD per serving\n\n-For oral use",
+    "descriptionHtml": "<p>*MEGACORE™ is strictly tested and controlled in a third-party lab for high quality control of its pure CBD hemp oil for consumption. In liquid form it’s meant to dissolve under your tongue or drop into your favorite drink.</p><p>*1000mg CBD oil per bottle</p><p>-33mg CBD per serving</p><p>-For oral use</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/7D65ARIQ5VPNNLGC2VZTZLAA.jpeg",
+    "image": "images/product-59.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$119.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "58",
+    "name": "MegaCore™ CBD 500 mg Lotion",
+    "price": "$85.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-cbd-500-mg-lotion/58",
+    "description": "-500 mg CBD lotion\n-Topical use only",
+    "descriptionHtml": "-500 mg CBD lotion\n-Topical use only",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/4KR4NTH4SF72WBRLGXENPSLG.jpeg",
+    "image": "images/product-58.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$85.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "57",
+    "name": "MegaCore™ CBD Warm Therapy Pain Stick",
+    "price": "$90.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-cbd-warm-therapy-pain-stick/57",
+    "description": "*With the MEGA CORE™ commitment to methodical quality control and organically sourced CBD, every product in our line is consistent and health driven.\n\n*500 mg CBD rolling stick- Highly concentrated -Mild Warming effect -For topical use only",
+    "descriptionHtml": "<p>*With the MEGA CORE™ commitment to methodical quality control and organically sourced CBD, every product in our line is consistent and health driven.</p><p>*500 mg CBD rolling stick- Highly concentrated -Mild Warming effect -For topical use only</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/QWL44SHB3HQ52QFOL3EBISOG.jpeg",
+    "image": "images/product-57.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$90.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "56",
+    "name": "MegaCore CBD Roll-on Muscle Balm",
+    "price": "$90.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-cbd-roll-on-muscle-balm/56",
+    "description": "500 mg CBD roll on stick\n\nNon-warming effect\n\nTopical use only",
+    "descriptionHtml": "<p>500 mg CBD roll on stick</p><p>Non-warming effect</p><p>Topical use only</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/4JACAMAWAKEVJKF7E7K5LBMX.jpeg",
+    "image": "images/product-56.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$90.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "55",
+    "name": "Ascorbic Acid",
+    "price": "$20.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/ascorbic-acid/55",
+    "description": "*Helps enhance immune and vascular system health-Provides antioxidant support-1,000 mg of  vitamin C per capsule-Made with hypoallergenic, vegan ingredients. *Ascorbic Acid is a dietary supplement to help individuals meet their daily vitamin C requirements.  *Vitamin C is a potent antioxidant that supports the body's immune system as well as vascular health.",
+    "descriptionHtml": "<p>*Helps enhance immune and vascular system health-Provides antioxidant support-1,000 mg of  vitamin C per capsule-Made with hypoallergenic, vegan ingredients. *Ascorbic Acid is a dietary supplement to help individuals meet their daily vitamin C requirements.  *Vitamin C is a potent antioxidant that supports the body&#39;s immune system as well as vascular health.</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/2TJYCMRGNHKG5ZCQ57VQTUOJ.jpeg",
+    "image": "images/product-55.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$20.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "54",
+    "name": "Zinc",
+    "price": "$15.60",
+    "buyUrl": "https://excellsportschiro.square.site/product/zinc/54",
+    "description": "*Supports immune system function-Promotes reproductive health-Made with hypoallergenic, vegan ingredients",
+    "descriptionHtml": "<p>*Supports immune system function-Promotes reproductive health-Made with hypoallergenic, vegan ingredients</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/XJS2CDMG6LV66NO7DV4KK3AU.jpeg",
+    "image": "images/product-54.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$15.60",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "2",
+    "name": "BioFreeze",
+    "price": "$15.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/biofreeze/2",
+    "description": "*Unique cooling menthol formula is backed by science and\n\nresearch-proven to deliver fast-acting, long-lasting and\n\ndeep, penetrating pain relief for sore muscles, backaches,\n\nsore joints, and arthritis",
+    "descriptionHtml": "<p>*Unique cooling menthol formula is backed by science and</p><p>research-proven to deliver fast-acting, long-lasting and</p><p>deep, penetrating pain relief for sore muscles, backaches,</p><p>sore joints, and arthritis</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/J6VOOUZ7BGB2XVDGFLV5WBWU.jpeg",
+    "image": "images/product-2.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$15.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "111",
+    "name": "Powerstep Control 3/4",
+    "price": "$54.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/powerstep-control-3-4/111",
+    "description": "Non-custom 3/4 length shoe insert",
+    "descriptionHtml": "<p>Non-custom 3/4 length shoe insert </p>",
+    "imageSource": null,
+    "image": null,
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$54.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "108",
+    "name": "MegaCore™ CBD 1000 mg Lotion",
+    "price": "$125.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-cbd-1000-mg-lotion/108",
+    "description": "500 mg CBD Lotion - for Topical use only",
+    "descriptionHtml": "<p>500 mg CBD Lotion - for Topical use only </p>",
+    "imageSource": null,
+    "image": null,
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$125.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "105",
+    "name": "NAC",
+    "price": "$36.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/nac/105",
+    "description": "",
+    "descriptionHtml": "",
+    "imageSource": null,
+    "image": null,
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$36.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "104",
+    "name": "Ultra Magnesium",
+    "price": "$43.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/ultra-magnesium/104",
+    "description": "",
+    "descriptionHtml": "",
+    "imageSource": null,
+    "image": null,
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$43.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "1",
+    "name": "Foam Roller",
+    "price": "$45.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/foam-roller/1",
+    "description": "*The GRID® Foam Roller, the original hollow core roller, features a patented multi-density foam  surface that delivers firm compression like a sports massage while channeling blood and  oxygen needed to repair muscles. *The GRID® Foam Roller is the 'go-to' roller to release muscle pain and tightness, improve mobility, increase circulation, and is recommended by sports doctors, chiropractors, and  physical therapists.",
+    "descriptionHtml": "<p>*The GRID® Foam Roller, the original hollow core roller, features a patented multi-density foam  surface that delivers firm compression like a sports massage while channeling blood and  oxygen needed to repair muscles. *The GRID® Foam Roller is the &#39;go-to&#39; roller to release muscle pain and tightness, improve mobility, increase circulation, and is recommended by sports doctors, chiropractors, and  physical therapists.</p>",
+    "imageSource": "https://131726208.cdn6.editmysite.com/uploads/1/3/1/7/131726208/6YX26ZEZBREFRKRV3MUXJMIK.jpeg",
+    "image": "images/product-1.jpeg",
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$45.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "77",
+    "name": "MegaCore™ Bath Bomb Distributor",
+    "price": "$12.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/megacore-bath-bomb-distributor/77",
+    "description": "",
+    "descriptionHtml": "",
+    "imageSource": null,
+    "image": null,
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$12.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  },
+  {
+    "id": "110",
+    "name": "Powerstep Control Met - Full",
+    "price": "$60.00",
+    "buyUrl": "https://excellsportschiro.square.site/product/powerstep-control-met-full/110",
+    "description": "Non-custom full length shoe insert",
+    "descriptionHtml": "<p>Non-custom full length shoe insert</p>",
+    "imageSource": null,
+    "image": null,
+    "variants": [
+      {
+        "name": "Regular",
+        "price": "$60.00",
+        "fulfillment": {
+          "shipping": true,
+          "pickup": true,
+          "delivery": false,
+          "dine_in": false,
+          "manual": false,
+          "download": false
+        },
+        "soldOut": false,
+        "choices": []
+      }
+    ],
+    "options": [],
+    "httpStatus": 200
+  }
+]
