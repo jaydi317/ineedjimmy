@@ -5,3 +5,7 @@ Disallow: /team/
 Disallow: /kasey/
 Disallow: /excell/r12/
 Disallow: /excell/r12-av/
+
+# Unlisted Excell visual aids preview
+User-agent: *
+Disallow: /excell/gemini-visuals/
