@@ -1,0 +1,11 @@
+@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-700-latin.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-800-latin.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/montserrat-900-latin.woff2) format("woff2")}
+/* fonts: served from this site (Open Font License, see assets/fonts/FONTS-LICENSE.txt) */
+
+
+
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-variable-latin.woff2) format("woff2")}
+
+
+:root{--head:Montserrat,Arial,sans-serif}

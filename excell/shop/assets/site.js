@@ -5,7 +5,6 @@
 (function(){
   var C = window.EXCELL_CONFIG || {};
   var ROOT = document.body.getAttribute('data-root') || '';
-  var DRAFT = /[?&]draft=1\b/.test(location.search);
 
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function isSet(v){ return typeof v === 'string' && v.trim() !== '' && !/_HERE$/.test(v.trim()); }
@@ -18,17 +17,6 @@
       if(/^(https?:|mailto:|tel:|#)/.test(h)) return;
       var parts = h.split('#');
       if(/\/$/.test(parts[0])) a.setAttribute('href', parts[0] + 'index.html' + (parts[1] ? '#' + parts[1] : ''));
-    });
-  }
-
-  /* ---------- draft mode (?draft=1): show the [DOC TO CONFIRM] tags and Jimmy's placeholders ---------- */
-  if(DRAFT){
-    document.documentElement.classList.add('is-draft');
-    document.querySelectorAll('[data-draft]').forEach(function(el){ el.hidden = false; });
-    document.querySelectorAll('a[href]').forEach(function(a){
-      var h = a.getAttribute('href');
-      if(/^(https?:|mailto:|tel:|#)/.test(h) || h.indexOf('draft=1') > -1) return;
-      var p = h.split('#'); a.setAttribute('href', p[0] + (p[0].indexOf('?') > -1 ? '&' : '?') + 'draft=1' + (p[1] ? '#' + p[1] : ''));
     });
   }
 
@@ -168,7 +156,6 @@
     revBox.hidden = false;
     var sec2 = document.getElementById('reviews'); if(sec2) sec2.hidden = false;
   }
-  if(DRAFT){ var rs = document.getElementById('reviews'); if(rs) rs.hidden = false; }
 
   /* ---------- Hello video: the player appears only once a real file is set ---------- */
   var hv = document.getElementById('hello-video');

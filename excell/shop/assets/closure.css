@@ -1,0 +1,1 @@
+.excell-closure{position:sticky;top:0;z-index:51;background:var(--navy,#06205C);color:#fff;padding:10px 18px;text-align:center;font:600 16px/1.4 var(--body,system-ui);overflow-wrap:anywhere}html.has-excell-closure body[class] .top{position:sticky;top:var(--closure-height,0px)}html.has-excell-closure{scroll-padding-top:calc(var(--closure-height,0px) + 90px)}

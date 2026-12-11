@@ -625,17 +625,6 @@ html body[class] .gem-addon-col h3 {
   margin-top: 3px;
 }
 
-/* --- Clean Draft Callout --- */
-.gem-draft-box {
-  background: #fffbe6;
-  border: 2px dashed #d9a400;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 24px 0;
-  color: #5a4300;
-}
-.gem-draft-box h3 { color: #5a4300; margin-bottom: 8px; }
-
 /* r13: no sideways scroll on small phones (320-400px) */
 .gem-addon-box{grid-template-columns:minmax(0,1fr)}
 .gem-addon-box>*,.gem-addon-col>*{min-width:0}
