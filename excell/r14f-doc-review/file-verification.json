@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-12-14T17:54:49.216797+00:00",
+  "request_id": "f9a4fef47b83856deac3",
+  "source_root": "/Users/bizschool/Documents/AI-Inbox/2026-12-12 - Excell r14f Doc Updates (Handoff for Claude)",
+  "qa_png_count": 9,
+  "template_site_exists": true,
+  "template_site_vs_production": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "production_vs_unzipped_r14f": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "production_file_count": 159,
+  "attachments": [
+    {
+      "name": "06-doc-questions-draft.md",
+      "path": "/Users/bizschool/tincan-codex/r14f-review-copy/06-doc-questions-draft.md",
+      "bytes": 1927,
+      "sha256": "fca5e193653d6acd67aa9cd72eb01b3bdd9e42ec43efced59f119a0be1c5785e"
+    },
+    {
+      "name": "06-qa-proof-9-pngs.zip",
+      "path": "/Users/bizschool/tincan-codex/r14f-review-copy/06-qa-proof-9-pngs.zip",
+      "bytes": 2322618,
+      "sha256": "cd03f10388200f5d0873e741ea288729afe46ccfd43b3962b6c27fd2b5469ce5"
+    },
+    {
+      "name": "07-doc-github-repo-template-without-site.zip",
+      "path": "/Users/bizschool/tincan-codex/r14f-review-copy/07-doc-github-repo-template-without-site.zip",
+      "bytes": 10900,
+      "sha256": "2c26bfb2bebff51b51dfb0df94f5e9f2b8f8e72888f626e2d1ee3d80704a3343"
+    },
+    {
+      "name": "PHOTO-SWAP-SPECS.md",
+      "path": "/Users/bizschool/tincan-codex/r14f-review-copy/PHOTO-SWAP-SPECS.md",
+      "bytes": 2838,
+      "sha256": "2202f74062d0f1c53210bd3b6f62e5f81b9654be439afa9a376d748c2e5f7dce"
+    },
+    {
+      "name": "excell-r14e-production-final-shop.zip",
+      "path": "/Users/bizschool/tincan-codex/r14f-review-copy/excell-r14e-production-final-shop.zip",
+      "bytes": 5179521,
+      "sha256": "6e5efa1d600ed284d5b53df5cc29159d89efb9054cc13ce546721f67dbf4ee50"
+    },
+    {
+      "name": "excell-r14f-production.zip",
+      "path": "/Users/bizschool/tincan-codex/r14f-review-copy/excell-r14f-production.zip",
+      "bytes": 5904528,
+      "sha256": "319defec33e926932296a17edae5c0fee6245dd897f1cc8f25764e1b711982c4"
+    }
+  ],
+  "baseline_zip_vs_local_folder": {
+    "zip_file_count": 151,
+    "payload_mismatches": [],
+    "local_only_files": [
+      ".wrangler/cache/pages.json"
+    ]
+  }
+}

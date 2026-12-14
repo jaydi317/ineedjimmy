@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-12-14T17:55:29.533845+00:00",
+  "scope": "Seven representative asset byte checks; not Cloudflare deployment history or full-site equality",
+  "checks": [
+    {
+      "path": "assets/site.css",
+      "local_sha256": "0b542f3ea7045cb2cc8b9ddfe78b82cc6a5c79371ddda753ce60b3473587b9af",
+      "production": {
+        "status": 200,
+        "sha256": "0b542f3ea7045cb2cc8b9ddfe78b82cc6a5c79371ddda753ce60b3473587b9af",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "0b542f3ea7045cb2cc8b9ddfe78b82cc6a5c79371ddda753ce60b3473587b9af",
+        "matches_local": true
+      }
+    },
+    {
+      "path": "assets/upgrades.css",
+      "local_sha256": "89c1119adc65f4ede513701039d30829e78a12ba9a0613fe03a874b8d47555ff",
+      "production": {
+        "status": 200,
+        "sha256": "89c1119adc65f4ede513701039d30829e78a12ba9a0613fe03a874b8d47555ff",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "89c1119adc65f4ede513701039d30829e78a12ba9a0613fe03a874b8d47555ff",
+        "matches_local": true
+      }
+    },
+    {
+      "path": "assets/helper.js",
+      "local_sha256": "8c45efaae2bd7aa5f8aecc5cab5a17f92282b9b46c2eb535fe64178df944fbce",
+      "production": {
+        "status": 200,
+        "sha256": "8c45efaae2bd7aa5f8aecc5cab5a17f92282b9b46c2eb535fe64178df944fbce",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "8c45efaae2bd7aa5f8aecc5cab5a17f92282b9b46c2eb535fe64178df944fbce",
+        "matches_local": true
+      }
+    },
+    {
+      "path": "assets/faq.js",
+      "local_sha256": "7835c586ce2c1538e823e80d91a5d2c9cdc52bd81b27ae7466c769f96689c26e",
+      "production": {
+        "status": 200,
+        "sha256": "7835c586ce2c1538e823e80d91a5d2c9cdc52bd81b27ae7466c769f96689c26e",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "7835c586ce2c1538e823e80d91a5d2c9cdc52bd81b27ae7466c769f96689c26e",
+        "matches_local": true
+      }
+    },
+    {
+      "path": "assets/faq.json",
+      "local_sha256": "a9bf78c240aab272ca988dde105f09895eb5af8e706d62256410205447c9da75",
+      "production": {
+        "status": 200,
+        "sha256": "a9bf78c240aab272ca988dde105f09895eb5af8e706d62256410205447c9da75",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "a9bf78c240aab272ca988dde105f09895eb5af8e706d62256410205447c9da75",
+        "matches_local": true
+      }
+    },
+    {
+      "path": "config.js",
+      "local_sha256": "b30b755cb8fc50796dfdba6bc01034fc64d1a977b012b8ac0da98bac2dd02b59",
+      "production": {
+        "status": 200,
+        "sha256": "b30b755cb8fc50796dfdba6bc01034fc64d1a977b012b8ac0da98bac2dd02b59",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "b30b755cb8fc50796dfdba6bc01034fc64d1a977b012b8ac0da98bac2dd02b59",
+        "matches_local": true
+      }
+    },
+    {
+      "path": "images/photos/doc-hero-960.jpg",
+      "local_sha256": "cbf40ecd24dc5d9f54adedc0657ee8ebfdc0844ebabf34a696ea2368c9b89187",
+      "production": {
+        "status": 200,
+        "sha256": "cbf40ecd24dc5d9f54adedc0657ee8ebfdc0844ebabf34a696ea2368c9b89187",
+        "matches_local": true
+      },
+      "deployment_1466abd4": {
+        "status": 200,
+        "sha256": "cbf40ecd24dc5d9f54adedc0657ee8ebfdc0844ebabf34a696ea2368c9b89187",
+        "matches_local": true
+      }
+    }
+  ]
+}
