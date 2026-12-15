@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Claude to edit your website</title>
+<meta name="claude:search" content="A step-by-step setup checklist a clinic owner follows on his own so his Claude can change his website. Seven numbered steps with tick boxes, what you should see after each one, and a short how-to for making changes later. Navy and gold, phone friendly.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1226);--ink:light-dark(#111827,#eef2fb);--navy:#0a1a3f;--gold:#e8a100;--soft:light-dark(#4b5568,#aab5cc);--card:light-dark(#f4f6fa,#121d3a);--rule:light-dark(#d6ddf0,#24325a);--done:light-dark(#e9f7ee,#10301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(23px,4vw,30px);margin-top:1.4em}h3{font-size:19px}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:#fff;padding:34px 0 28px}
+header p{margin:.4em 0 0;font-size:18px;color:#dfe6f7}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.flow span{background:#fff;color:var(--navy);font-weight:700;border-radius:999px;padding:7px 14px;font-size:15px}
+.flow b{color:var(--gold);align-self:center}
+.need{background:var(--card);border-bottom:1px solid var(--rule);padding:18px 0}
+.need ul{margin:.3em 0 0;padding-left:1.2em}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px 0}
+.bar .w{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:10px;background:var(--card);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.bar small{font-weight:700;white-space:nowrap}
+ol.steps{list-style:none;padding:0;margin:14px 0}
+.step{border:1px solid var(--rule);border-radius:14px;padding:16px 16px 14px;margin:14px 0;background:var(--bg)}
+.step.on{background:var(--done);border-color:#2e9b5a}
+.top{display:flex;gap:12px;align-items:flex-start}
+.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px Montserrat,sans-serif;display:grid;place-items:center}
+:root[data-theme=dark] .n{background:var(--gold);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .n{background:var(--gold);color:var(--navy)}}
+.step h3{margin:6px 0 4px}
+.step ol{padding-left:1.25em;margin:.4em 0}.step li{margin:.35em 0}
+.see{border-left:4px solid var(--gold);background:var(--card);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0 6px}
+.see b{display:block;font-size:14px;color:var(--soft)}
+.tip{font-size:15px;color:var(--soft);margin:.4em 0}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer;margin-top:6px}
+label.chk input{width:24px;height:24px;accent-color:#2e9b5a}
+.pause{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin:14px 0}
+.pause b{color:var(--gold)}
+code,.t{font-weight:700;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.say{background:var(--card);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:17px}
+.say button{float:right;margin:-4px -4px 4px 8px;min-height:36px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 12px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+a{color:light-dark(#0b2e7a,#ffc94d);font-weight:600}
+.stuck{background:var(--gold);color:var(--navy);padding:20px 0;margin-top:30px}
+.stuck p{margin:0;font-size:18px;font-weight:600}
+.rules li{margin:.3em 0}
+footer{padding:24px 0 50px;color:var(--soft);font-size:14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style></head><body>
+<header><div class="w">
+<h1>Set up your Claude to change your website</h1>
+<p>About 15 minutes, one time. After this, you tell Claude what to change, look at a private preview on your phone, and say "ship it."</p>
+<div class="flow"><span>You ask Claude</span><b>→</b><span>Private preview</span><b>→</b><span>"Ship it"</span><b>→</b><span>Live</span></div>
+</div></header>
+
+<section class="need"><div class="w">
+<h3>Before you start</h3>
+<ul>
+<li>Use your <b>laptop or desktop</b> (easier than the phone for setup).</li>
+<li>Keep your <b>phone</b> next to you. GitHub may text you a sign-in code.</li>
+<li>Jimmy is on the phone with you. Tick each box as you go.</li>
+<li><b>Your live website does not change today.</b> Everything here is practice until Jimmy switches it over tonight.</li>
+</ul>
+</div></section>
+
+<div class="bar"><div class="w"><div class="track"><i id="fill"></i></div><small id="count">0 of 7 done</small></div></div>
+
+<main class="w">
+<ol class="steps">
+
+<li class="step" data-s="1"><div class="top"><div class="n">1</div><div>
+<h3>Check your Claude plan</h3>
+<ol>
+<li>Go to <a href="https://claude.ai/settings/billing">claude.ai/settings/billing</a> and sign in.</li>
+<li>Look at the plan name.</li>
+</ol>
+<div class="see"><b>You should see</b>Pro or Max. Either one works.</div>
+<p class="tip">If it says Free, click Upgrade and pick Pro (about $20 a month). Claude Code, the part that edits websites, only comes with Pro or Max.</p>
+<label class="chk"><input type="checkbox"> My plan is Pro or Max</label>
+</div></div></li>
+
+<li class="step" data-s="2"><div class="top"><div class="n">2</div><div>
+<h3>Make a private home for your website on GitHub</h3>
+<ol>
+<li>Go to <a href="https://github.com/new">github.com/new</a> and sign in with your GitHub account. (Forgot the password? Click "Forgot password" and reset it by email.)</li>
+<li>Repository name: type <span class="t">excell-website</span></li>
+<li>Choose <b>Private</b>.</li>
+<li>Leave everything else alone. Don't tick "Add a README."</li>
+<li>Click the green <b>Create repository</b> button.</li>
+</ol>
+<div class="see"><b>You should see</b>A page titled "Quick setup" with a lot of code on it. That's normal. You won't need any of it.</div>
+<label class="chk"><input type="checkbox"> I made excell-website (Private)</label>
+</div></div></li>
+
+<li class="step" data-s="3"><div class="top"><div class="n">3</div><div>
+<h3>Add Jimmy so he can load your site into it</h3>
+<ol>
+<li>On that same page, click <b>Settings</b> (top row, far right).</li>
+<li>On the left, click <b>Collaborators</b>. GitHub may ask for your password or a code from your phone.</li>
+<li>Click <b>Add people</b>, type <span class="t">jaydi317</span>, click Jimmy's name, then <b>Add to this repository</b>.</li>
+<li>Tell Jimmy: <b>"Added you."</b> Also tell him your GitHub username (top right picture → it's the bold name).</li>
+</ol>
+<div class="see"><b>You should see</b>jaydi317 listed with "Pending invite."</div>
+<label class="chk"><input type="checkbox"> Jimmy is added</label>
+</div></div></li>
+
+<li class="pause"><b>Jimmy's turn (about 5 minutes):</b> he accepts your invite and loads your whole current website, plus the safety rules for Claude, into excell-website. Do step 4 while you wait.</li>
+
+<li class="step" data-s="4"><div class="top"><div class="n">4</div><div>
+<h3>Connect your Claude to GitHub</h3>
+<ol>
+<li>Go to <a href="https://claude.ai/code">claude.ai/code</a>.</li>
+<li>Click <b>Connect GitHub</b> (or "Install GitHub app"), then <b>Authorize</b>.</li>
+<li>GitHub asks where to install the Claude app. Choose <b>Only select repositories</b>, pick <span class="t">excell-website</span>, then click <b>Install</b>.</li>
+<li>If Claude asks you to set up an "environment," keep the default and click Create.</li>
+</ol>
+<div class="see"><b>You should see</b>Back on claude.ai/code, a box to type in, and <b>excell-website</b> in the repository picker.</div>
+<label class="chk"><input type="checkbox"> Claude can see excell-website</label>
+</div></div></li>
+
+<li class="step" data-s="5"><div class="top"><div class="n">5</div><div>
+<h3>Connect Cloudflare (wait until Jimmy says "it's loaded")</h3>
+<ol>
+<li>Go to <a href="https://dash.cloudflare.com">dash.cloudflare.com</a> and sign in.</li>
+<li>In the left menu, click <b>Workers &amp; Pages</b>, then <b>Create application</b>.</li>
+<li>At the bottom of the page, click the link for <b>Pages</b> ("Get started" or "Continue to Pages"), then <b>Import an existing Git repository</b>.</li>
+<li>Click <b>Connect GitHub</b>. On GitHub choose <b>Only select repositories</b>, pick <span class="t">excell-website</span>, then <b>Install &amp; Authorize</b>.</li>
+<li>Back in Cloudflare, click <b>excell-website</b>, then <b>Begin setup</b>.</li>
+<li>Fill in exactly this:
+<ul>
+<li>Project name: <span class="t">excell-website</span></li>
+<li>Production branch: <span class="t">main</span></li>
+<li>Framework preset: <b>None</b></li>
+<li>Build command: <b>leave it empty</b></li>
+<li>Build output directory: <span class="t">site</span></li>
+</ul></li>
+<li>Click <b>Save and Deploy</b>. Wait about a minute.</li>
+</ol>
+<div class="see"><b>You should see</b>"Success" and a link ending in <b>.pages.dev</b>. Open it on your phone: it's your website, the same as today.</div>
+<p class="tip">Don't touch your old project called excell-sports-chiro. It keeps running your live site until Jimmy switches over tonight.</p>
+<label class="chk"><input type="checkbox"> My .pages.dev link shows my website</label>
+</div></div></li>
+
+<li class="step" data-s="6"><div class="top"><div class="n">6</div><div>
+<h3>Practice one change (nothing goes live)</h3>
+<ol>
+<li>Go to <a href="https://claude.ai/code">claude.ai/code</a> and pick <b>excell-website</b>.</li>
+<li>Type or paste this, then press Enter:</li>
+</ol>
+<div class="say"><button type="button" data-copy>Copy</button><span>Practice only: on the home page, change the top headline to say "Hello from Doc." Give me the preview link. Do not ship it.</span></div>
+<ol start="3">
+<li>Wait 2 to 4 minutes. Claude replies with a short summary and a preview link.</li>
+<li>Open the link on your phone.</li>
+</ol>
+<div class="see"><b>You should see</b>Your website with "Hello from Doc" at the top. Only people with that link can see it, and Google can't.</div>
+<label class="chk"><input type="checkbox"> I saw my practice change on the preview link</label>
+</div></div></li>
+
+<li class="step" data-s="7"><div class="top"><div class="n">7</div><div>
+<h3>Throw the practice away</h3>
+<div class="say"><button type="button" data-copy>Copy</button><span>Don't ship that. Throw the practice change away.</span></div>
+<div class="see"><b>You should see</b>Claude confirms it was discarded. Your website is unchanged.</div>
+<label class="chk"><input type="checkbox"> Done. Setup complete!</label>
+</div></div></li>
+</ol>
+
+<h2>After tonight: how to change anything</h2>
+<p>Jimmy will text you when your website runs on this new setup. From then on:</p>
+<ol>
+<li>Open <a href="https://claude.ai/code">claude.ai/code</a> (or the Code tab in the Claude app on your phone) and pick <b>excell-website</b>.</li>
+<li>Say what you want, in plain words. Typing or talking both work.</li>
+<li>Open the preview link Claude gives you.</li>
+<li>Happy? Say <b>"ship it."</b> It's live on excellsportschiro.com in about a minute. Not happy? Tell Claude what to fix.</li>
+</ol>
+<h3>Things you can say</h3>
+<div class="say">Turn on the closed banner from Jan 15 to Jan 19 that says "Closed Monday Jan 18 for MLK Day." Preview first.</div>
+<div class="say">Change the cupping price to $70 everywhere on the site. Preview first.</div>
+<div class="say">Replace the dry needling photo with this one. (Attach your photo.)</div>
+<div class="say">Put it back the way it was before my last change.</div>
+<p class="tip">After you change a price or your hours, also tell Jimmy, so the chat helper on your site gets the new answer.</p>
+
+<h3>Rules Claude already follows on your site</h3>
+<ul class="rules">
+<li>Never puts patient names or details on the site.</li>
+<li>Always shows you a preview first. Nothing goes live until you say "ship it."</li>
+<li>Never makes up a price. If it doesn't know one, it asks you.</li>
+<li>Colts wording is only "Team Chiropractor, Indianapolis Colts."</li>
+<li>No discounts or gifts for reviews or referrals.</li>
+<li>Keeps your booking buttons, chat helper and Google links working.</li>
+</ul>
+</main>
+
+<section class="stuck"><div class="w"><p>Stuck on any step? Stop there and text Jimmy a screenshot. Never text or email a password to anyone, Jimmy included.</p></div></section>
+<footer><div class="w">Excell Sports Chiropractic · Made for Dr. McCray, December 2026</div></footer>
+
+<script>
+{
+const K='excell-claude-setup-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const steps=[...document.querySelectorAll('.step')];
+const fill=document.getElementById('fill'),count=document.getElementById('count');
+function paint(){
+  let d=0;
+  for(const s of steps){const c=s.querySelector('input[type=checkbox]');s.classList.toggle('on',c.checked);if(c.checked)d++}
+  fill.style.width=(d/steps.length*100)+'%';
+  count.textContent=d===steps.length?'All done!':d+' of '+steps.length+' done';
+}
+for(const s of steps){
+  const c=s.querySelector('input[type=checkbox]');
+  c.checked=!!saved[s.dataset.s];
+  c.addEventListener('change',()=>{saved[s.dataset.s]=c.checked;try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}paint()});
+}
+paint();
+for(const b of document.querySelectorAll('[data-copy]')){
+  b.addEventListener('click',async()=>{
+    const t=b.parentElement.querySelector('span').textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+    setTimeout(()=>{b.textContent='Copy'},2000);
+  });
+}
+}
+</script>
+</body></html>
