@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png">
 <title>Sets by Claire · Build your set</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +148,7 @@ body.review .confirm{display:inline-block}
     </div>
 
     <aside class="summary" aria-live="polite">
-      <div class="photo"><img id="sum-img" alt="Example of this kind of set" src=""><span class="tag">Sample photo</span></div>
+      <div class="photo"><img id="sum-img" alt="A nail set Claire made" src=""><span class="tag">Claire's work</span></div>
       <p class="what" id="sum-what">Pick a set to see the price.</p>
       <p class="price" id="sum-price">$–</p>
       <p class="price-note" id="sum-note">Friends-and-family price. Big designs get a quote first.</p>
@@ -158,7 +159,7 @@ body.review .confirm{display:inline-block}
 
 <section id="looks"><div class="wrap">
   <h2 class="sec-h">Sets Claire has done</h2>
-  <p class="sec-p">These are placeholders until Claire sends her own photos. <span class="confirm">CONFIRM: swap in Claire's photos</span></p>
+  <p class="sec-p">Every photo here is a set Claire made.</p>
   <div class="gallery" id="gallery"></div>
 </div></section>
 
@@ -220,7 +221,7 @@ const SERVICES = [
 const LENGTHS = [{id:"short",label:"Short"},{id:"medium",label:"Medium"},{id:"long",label:"Long"}];
 const SHAPES = ["Square","Almond","Coffin","Oval","Stiletto"];
 const ART = [{id:"plain",label:"One solid colour",add:0},{id:"art",label:"Art, chrome or French",add:5}];
-const IMGS = {press:"https://images.unsplash.com/photo-1696342003838-4a8f9f36588c?w=900&q=75&auto=format&fit=crop", gelx:"https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?w=900&q=75&auto=format&fit=crop", ext:"https://images.unsplash.com/photo-1780402695873-d3053ee43f11?w=900&q=75&auto=format&fit=crop", gallery:[{src:"https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?w=900&q=75&auto=format&fit=crop",cap:"Chrome art, long"},{src:"https://images.unsplash.com/photo-1780402695873-d3053ee43f11?w=900&q=75&auto=format&fit=crop",cap:"3D flowers"},{src:"https://images.unsplash.com/photo-1696342003838-4a8f9f36588c?w=900&q=75&auto=format&fit=crop",cap:"Press-on set, neutrals"},{src:"https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=900&q=75&auto=format&fit=crop",cap:"Valentine's"},{src:"https://images.unsplash.com/photo-1772322586702-73125782bd99?w=900&q=75&auto=format&fit=crop",cap:"Blue ombré, short"},{src:"https://images.unsplash.com/photo-1754799670410-b282791342c3?w=900&q=75&auto=format&fit=crop",cap:"Milky white"},{src:"https://images.unsplash.com/photo-1754799670312-8e7da8e40ad7?w=900&q=75&auto=format&fit=crop",cap:"Navy and gold"},{src:"https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=900&q=75&auto=format&fit=crop",cap:"Short mix and match"}]};
+const IMGS = {"press": "../img/sets/set-16.jpg", "gelx": "../img/sets/set-10.jpg", "ext": "../img/sets/set-19.jpg", "gallery": [{"src": "../img/sets/set-15.jpg", "cap": "Cow print and cherry red"}, {"src": "../img/sets/set-10.jpg", "cap": "3D clouds and citrus"}, {"src": "../img/sets/set-07.jpg", "cap": "Matcha green polka dots"}, {"src": "../img/sets/set-14.jpg", "cap": "Mint and tiger stripe"}, {"src": "../img/sets/set-19.jpg", "cap": "Hand-painted rose and stripes"}, {"src": "../img/sets/set-05.jpg", "cap": "Evergreen with tree accents"}, {"src": "../img/sets/set-21.jpg", "cap": "Candy stripes and gems"}]};
 /* ============================================== */
 
 const state = {service:"press", length:"medium", shape:"Almond", art:"plain"};

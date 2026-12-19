@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png">
 <title>Sets by Claire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,6 +44,8 @@ h2{font-weight:800;font-size:26px;letter-spacing:-.02em;margin:40px 0 4px}
 .pol img{aspect-ratio:1;width:100%;object-fit:cover}
 .pol figcaption{font-family:Caveat,cursive;font-weight:700;font-size:21px;text-align:center;line-height:1.3;padding:2px 0}
 
+.pol.more{display:none}body.all .pol.more{display:block}
+.more-btn{display:block;width:100%;margin-top:18px;background:var(--paper);border:3px solid var(--pencil);border-radius:14px;font:700 17px Rubik,sans-serif;padding:14px;cursor:pointer;box-shadow:4px 4px 0 var(--pencil);color:var(--pencil)}
 .prices{background:var(--paper);border:3px solid var(--pencil);border-radius:18px;margin-top:14px;overflow:hidden}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 18px;border-top:2px dashed #ddd}
 .prow:first-child{border-top:0}
@@ -82,7 +85,7 @@ body.review .confirm{display:inline-block}
 
   <section id="sets">
     <h2>My sets</h2>
-    <p class="sub">Sample photos for now. Mine go here soon. <span class="confirm">CONFIRM: Claire's photos</span></p>
+    <p class="sub">Every one of these I did myself.</p>
     <div class="wall" id="wall"></div>
   </section>
 
@@ -123,10 +126,11 @@ const MENU = [
   {label:"Extensions", note:"extra length on your nails", price:"$30–40"}
 ];
 const FROM = "$20";
-const IMGS = [{src:"https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?w=600&q=75&auto=format&fit=crop",cap:"chrome + art ✨"},{src:"https://images.unsplash.com/photo-1696342003838-4a8f9f36588c?w=600&q=75&auto=format&fit=crop",cap:"press-on set"},{src:"https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=75&auto=format&fit=crop",cap:"valentine's ♡"},{src:"https://images.unsplash.com/photo-1780402695873-d3053ee43f11?w=600&q=75&auto=format&fit=crop",cap:"3D flowers!!"},{src:"https://images.unsplash.com/photo-1772322586702-73125782bd99?w=600&q=75&auto=format&fit=crop",cap:"blue ombré"},{src:"https://images.unsplash.com/photo-1754799670410-b282791342c3?w=600&q=75&auto=format&fit=crop",cap:"milky white"}];
+const IMGS = [{"src": "../img/sets/set-15.jpg", "cap": "cow print and cherry red"}, {"src": "../img/sets/set-10.jpg", "cap": "3D clouds and citrus"}, {"src": "../img/sets/set-07.jpg", "cap": "matcha green polka dots"}, {"src": "../img/sets/set-14.jpg", "cap": "mint and tiger stripe"}, {"src": "../img/sets/set-19.jpg", "cap": "hand-painted rose and stripes"}, {"src": "../img/sets/set-05.jpg", "cap": "evergreen with tree accents"}, {"src": "../img/sets/set-21.jpg", "cap": "candy stripes and gems"}, {"src": "../img/sets/set-17.jpg", "cap": "mocha dots and stripes"}, {"src": "../img/sets/set-04.jpg", "cap": "classic french, dotted accent"}, {"src": "../img/sets/set-08.jpg", "cap": "dalmatian dots"}, {"src": "../img/sets/set-06.jpg", "cap": "hand-painted characters"}, {"src": "../img/sets/set-22.jpg", "cap": "pink plaid and holiday accents"}, {"src": "../img/sets/set-16.jpg", "cap": "animal print and stars"}, {"src": "../img/sets/set-11.jpg", "cap": "butter yellow florals"}, {"src": "../img/sets/set-03.jpg", "cap": "zebra french"}, {"src": "../img/sets/set-02.jpg", "cap": "cherry red french"}, {"src": "../img/sets/set-13.jpg", "cap": "matching sets for friends"}, {"src": "../img/sets/set-20.jpg", "cap": "strawberry pink tips"}];
 /* ============================================== */
 const $=s=>document.querySelector(s);
-IMGS.forEach(g=>{const f=document.createElement("figure");f.className="pol";f.innerHTML=`<img src="${g.src}" alt="Sample nail set: ${g.cap}"><figcaption>${g.cap}</figcaption>`;$("#wall").appendChild(f)});
+IMGS.forEach((g,i)=>{const f=document.createElement("figure");f.className="pol"+(i>=8?" more":"");f.innerHTML=`<img src="${g.src}" alt="Sample nail set: ${g.cap}"><figcaption>${g.cap}</figcaption>`;$("#wall").appendChild(f)});
+const mb=document.createElement("button");mb.type="button";mb.className="more-btn";mb.textContent="Show all "+IMGS.length+" sets";mb.onclick=()=>{document.body.classList.add("all");mb.remove()};$("#wall").after(mb);
 $("#count-sets").textContent=IMGS.length?IMGS.length+" photos":"";
 $("#price-list").innerHTML=MENU.map(r=>`<div class="prow"><div><b>${r.label}</b><span>${r.note}</span></div><div class="amt">${r.price}</div></div>`).join("");
 $("#from").textContent="from "+FROM;
