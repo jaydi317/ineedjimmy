@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>For Al · Tonight</title>
+
+<style>
+:root{--u:min(1vw,.6vh);--bg:#0e0e0f;--ink:#f4ecdc;--soft:#d9d0bf;--mut:#a79e8e;--acc:#f0703a;--line:rgba(244,236,220,.16);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@supports(height:100dvh){:root{--u:min(1vw,.6dvh)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font-family:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+.sl{position:fixed;inset:0;height:100vh;height:100dvh;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + var(--u)*8) 0 calc(env(safe-area-inset-bottom,0px) + var(--u)*14)}
+.sl.on{display:flex}
+.sl,.vid,#nav button{cursor:pointer}
+.in{width:calc(var(--u)*100);max-width:100vw;padding:0 calc(var(--u)*6);animation:up .4s ease both}
+@keyframes up{from{transform:translateY(calc(var(--u)*2))}to{transform:none}}
+.sl.bg{background-size:cover;background-position:var(--pos,center);background-repeat:no-repeat}
+.sl.bg:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,15,.14),rgba(14,14,15,.34) 50%,rgba(14,14,15,.76))}
+.sl.bg .in{position:relative;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+.k{font:600 calc(var(--u)*2.7)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 calc(var(--u)*3.6)}
+h1{font-weight:500;font-size:calc(var(--u)*11.4);line-height:1.04;letter-spacing:-.01em;margin:0}
+h2{font-weight:500;font-size:calc(var(--u)*7.6);line-height:1.08;margin:0 0 calc(var(--u)*4.4)}
+em{font-style:italic;color:var(--acc)}
+.sub{font-size:calc(var(--u)*4.7);line-height:1.38;color:var(--soft);margin:calc(var(--u)*6) 0 0}
+.fine{font:500 calc(var(--u)*2.8)/1.5 var(--mono);color:var(--mut);margin:calc(var(--u)*3.6) 0 0;letter-spacing:.02em}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
+.say{list-style:none;margin:0;padding:0}
+.say li{padding:calc(var(--u)*3.4) 0;border-top:1px solid var(--line)}
+.say q{display:block;font-size:calc(var(--u)*5.5);line-height:1.2;quotes:"\201C" "\201D"}
+.rec{font:500 calc(var(--u)*2.7)/1.45 var(--mono);color:var(--mut);margin:calc(var(--u)*1.8) 0 0}
+.rec b{color:var(--acc);font-weight:600;margin-right:.7em;text-transform:uppercase;letter-spacing:.12em}
+.closer{font-size:calc(var(--u)*5);line-height:1.25;font-style:italic;margin:calc(var(--u)*3.4) 0 0;padding-top:calc(var(--u)*3.4);border-top:1px solid var(--line)}
+.closer small{display:block;font:500 calc(var(--u)*2.6)/1.4 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:calc(var(--u)*1.6)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*3)}
+.nums div{border:1px solid var(--line);border-radius:calc(var(--u)*3);padding:calc(var(--u)*4);background:rgba(14,14,15,.5)}
+.nums b{display:block;font-size:calc(var(--u)*13);line-height:1;color:var(--acc);font-weight:500}
+.nums span{display:block;font:500 calc(var(--u)*2.8)/1.4 var(--mono);color:var(--soft);margin-top:calc(var(--u)*2)}
+.vid{border-radius:calc(var(--u)*3);overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;position:relative}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.vid+h2{margin-top:calc(var(--u)*5)}
+.snd{position:absolute;right:calc(var(--u)*2);bottom:calc(var(--u)*2);font:600 calc(var(--u)*2.6)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.72);color:#fff;padding:calc(var(--u)*1.6) calc(var(--u)*2.2);border-radius:99px;pointer-events:none}
+.shot{position:relative;height:calc(var(--u)*94);border-radius:calc(var(--u)*4);overflow:hidden;border:1px solid rgba(244,236,220,.28);box-shadow:0 calc(var(--u)*3) calc(var(--u)*9) rgba(0,0,0,.6);background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+.shot iframe.ok{opacity:1;pointer-events:auto}
+.fp h2{margin-bottom:calc(var(--u)*3.4)}
+.row{border-top:1px solid var(--line);padding:calc(var(--u)*3.6) 0}
+.row .lab{font:600 calc(var(--u)*2.6)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0}
+.row .t{font-size:calc(var(--u)*6.2);line-height:1.14;margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.4)}
+.row .c{font:500 calc(var(--u)*2.8)/1.45 var(--mono);color:var(--soft);margin:0}
+.tag{font:600 calc(var(--u)*2.6)/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 calc(var(--u)*1.8)}
+.tag.good{color:var(--acc)}
+.ad{background:#f7f5ef;color:#1b1b1b;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*3.2);font-family:Arial,Helvetica,sans-serif}
+.ad .sp{font-weight:700;font-size:calc(var(--u)*2.6)}
+.ad .h{color:#1a0dab;font-size:calc(var(--u)*4.2);line-height:1.2;margin:calc(var(--u)*1) 0}
+.ad .b{font-size:calc(var(--u)*3);line-height:1.35;color:#4d5156;margin:0}
+.note{font-size:calc(var(--u)*3.7);line-height:1.3;margin:calc(var(--u)*2.2) 0 calc(var(--u)*4.2);padding-left:calc(var(--u)*5.4);position:relative;color:var(--soft)}
+.note:before{content:"\2715";position:absolute;left:0;color:#ee6a5a;font-family:var(--mono)}
+.note.ok:before{content:"\2713";color:#73d28f}
+.doors{list-style:none;margin:0;padding:0}
+.doors li{display:flex;gap:calc(var(--u)*4);align-items:baseline;padding:calc(var(--u)*2.9) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*4.9);line-height:1.2}
+.doors i{font:600 calc(var(--u)*2.7)/1 var(--mono);color:var(--acc);font-style:normal}
+.big{list-style:none;margin:0;padding:0}
+.big li{padding:calc(var(--u)*3.8) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*6);line-height:1.18}
+.lean h1{font-size:calc(var(--u)*17);margin-bottom:calc(var(--u)*5)}
+.lean .big li{font-size:calc(var(--u)*6.4);border-top-color:rgba(244,236,220,.3)}
+.try{font:500 calc(var(--u)*2.8)/1.5 var(--mono);color:var(--soft);margin:calc(var(--u)*3) 0 0}
+.try b{color:var(--acc);font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-right:.6em}
+.fs,.cta{display:inline-block;-webkit-appearance:none;appearance:none;margin-top:calc(var(--u)*3);background:transparent;border:1px solid var(--acc);color:var(--acc);font:600 calc(var(--u)*2.8)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:calc(var(--u)*3) calc(var(--u)*5);border-radius:99px;cursor:pointer;text-decoration:none}
+.cta{background:var(--acc);color:#160f0b;font-size:calc(var(--u)*3.2);padding:calc(var(--u)*4) calc(var(--u)*7)}
+#viewer{position:fixed;inset:0;z-index:20;background:#000;display:none}
+#viewer.on{display:block}
+#vf{width:100%;height:100%;border:0;display:block;background:#fff}
+#vclose{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:21;-webkit-appearance:none;appearance:none;background:rgba(14,14,15,.88);border:1px solid rgba(244,236,220,.5);color:#f4ecdc;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border-radius:99px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:calc(var(--u)*88);max-width:92vw;display:flex;gap:3px;z-index:5;pointer-events:none}
+#bar i{flex:1;height:3px;border-radius:2px;background:rgba(244,236,220,.22)}
+#bar i.f{background:var(--ink)}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--u)*2);width:calc(var(--u)*88);max-width:92vw;display:flex;justify-content:space-between;z-index:6;pointer-events:none}
+#nav button{pointer-events:auto;-webkit-appearance:none;appearance:none;background:rgba(14,14,15,.6);border:1px solid rgba(244,236,220,.3);color:var(--ink);font:600 calc(var(--u)*2.8)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:calc(var(--u)*3.3) calc(var(--u)*5);border-radius:99px;cursor:pointer}
+#nav button.go{background:var(--acc);border-color:var(--acc);color:#160f0b}
+</style></head>
+<body data-pre="bg/orchard.jpg,bg/rings.jpg,bg/return.jpg,bg/london.jpg,bg/chairs.jpg,bg/summit.jpg,bg/harvest.jpg">
+<div id="bar"></div>
+
+<section class="sl bg" style="background-image:url(bg/orchard.jpg);--pos:62% 50%"><div class="in">
+  <p class="k">Private · For Al Christy · Made tonight</p>
+  <h1>Tonight you said <em>branding and AI.</em></h1>
+  <p class="sub">In the next six months. With no one replaced.<br><br>I started on it two months ago. This is what I built for you.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">First, 84 seconds</p>
+  <h2>What you built. <em>On film.</em></h2>
+  <div class="vid"><video id="film" controls playsinline preload="metadata" poster="film/poster.jpg" src="film/EquitiesFirst-film.mp4"></video></div>
+  <p class="fine">Tap play. Sound on.</p>
+</div></section>
+
+<section class="sl bg" style="background-image:url(bg/london.jpg);--pos:28% 50%"><div class="in">
+  <p class="k">What you’d love to say · With power</p>
+  <h2>Most people are scared to say these. <em>You’ve earned them.</em></h2>
+  <ul class="say">
+    <li><q>I lend my own money. When I say yes, I mean it.</q><p class="rec"><b>The record</b>Your own site: “uses only its own money.”</p></li>
+    <li><q>When your bank says no, call me.</q><p class="rec"><b>The record</b>Your Singapore office has said it in print.</p></li>
+    <li><q>We gave back 1,350,000 shares. Every one.</q><p class="rec"><b>The record</b>ANGLE plc, London. Out 27 Oct 2014. Home 27 Oct 2016.</p></li>
+  </ul>
+</div></section>
+
+<section class="sl bg" style="background-image:url(bg/chairs.jpg);--pos:50% 50%"><div class="in">
+  <p class="k">What you’d love to say · With heart</p>
+  <h2>Stern. <em>And on your side.</em></h2>
+  <ul class="say">
+    <li><q>My first deal paid me one percent and a hug. I’ve been earning that hug ever since.</q><p class="rec"><b>The record</b>Your words, Indianapolis Business Journal, 2008.</p></li>
+    <li><q>I don’t vote your shares. I don’t run your company. You do.</q><p class="rec"><b>The record</b>Your own site: “abstains from voting.”</p></li>
+    <li><q>Six in ten of my clients come back.</q><p class="rec"><b>The record</b>Your October letter: “60% of our business is repeat business.”</p></li>
+  </ul>
+  <p class="closer">“Everything in life is possible.”<small>Your flag. Everest. May 2022.</small></p>
+</div></section>
+
+<section class="sl bg lean" style="background-image:url(bg/return.jpg);--pos:40% 50%"><div class="in">
+  <p class="k">That’s already you · What nobody else will tell you</p>
+  <h1>Lean <em>in.</em></h1>
+  <ul class="big">
+    <li>To your personality. Your principles. Your vision.</li>
+    <li>A light doesn’t check with the darkness before it lights up a room.</li>
+    <li>Don’t lower who you are. <em>Let the market and the industry adapt.</em></li>
+  </ul>
+</div></section>
+
+<section class="sl fp"><div class="in">
+  <p class="k">What it looks like · Your front page, working</p>
+  <h2>The Orchard.</h2>
+  <div class="shot" data-frame="tour/site-orchard.html"><img src="shots/s-orchard.jpg" alt="The Orchard front page"><iframe title="The Orchard front page"></iframe></div>
+  <p class="try"><b>Try</b>Move the slider. Then scroll to the 25 rings, one for every year.</p>
+  <button class="fs" type="button" data-open="tour/site-orchard.html">Open full screen ›</button>
+</div></section>
+
+<section class="sl fp"><div class="in">
+  <p class="k">What it looks like · A second direction</p>
+  <h2>The Summit.</h2>
+  <div class="shot" data-frame="tour/site-summit.html"><img src="shots/s-summit.jpg" alt="The Summit front page"><iframe title="The Summit front page"></iframe></div>
+  <p class="try"><b>Try</b>Scroll, and watch the altitude climb from base camp to 8,849 m.</p>
+  <button class="fs" type="button" data-open="tour/site-summit.html">Open full screen ›</button>
+</div></section>
+
+<section class="sl bg" style="background-image:url(bg/harvest.jpg);--pos:72% 50%"><div class="in">
+  <p class="k">The one question</p>
+  <h1>Give me one hour. <em>Tuesday or Wednesday?</em></h1>
+  <p class="sub">You said the next six months are the big ones. I’ll bring the whole plan, your three front pages, and the machine that finds your next deal.</p>
+  <p class="fine">Public record only. Nothing from Amy. Nothing from inside your company.</p>
+  <p class="fine"><a href="why.html">Why listen to me? →</a> &nbsp; <a href="show.html">The full version →</a></p>
+</div></section>
+
+<div id="nav"><button id="bk" type="button">‹ Back</button><button id="nx" class="go" type="button">Next ›</button></div>
+
+<div id="viewer"><iframe id="vf" title="Front page, full screen"></iframe><button id="vclose" type="button">‹ Back to slides</button></div>
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.sl')),bar=document.getElementById('bar');
+  var bk=document.getElementById('bk'),nx=document.getElementById('nx'),i=0,swipeAt=0;
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  var SKIP='a,button,video,iframe,.vid,.shot,#viewer';
+  S.forEach(function(){bar.appendChild(document.createElement('i'))});
+  var B=[].slice.call(bar.children);
+  function label(v){var l=v.parentNode.querySelector('.snd');if(l)l.textContent=v.paused?'Tap to play':(v.muted?'Tap for sound':'Sound on')}
+  function loadFrame(s){
+    if(!s)return;var el=s.querySelector('.shot[data-frame]');if(!el)return;
+    var f=el.querySelector('iframe');if(!f||f.getAttribute('src'))return;
+    f.addEventListener('load',function(){var ok=false;try{ok=!!(f.contentDocument&&f.contentDocument.body&&f.contentDocument.body.childElementCount>0)}catch(e){}
+      if(ok){try{var st=f.contentDocument.createElement('style');st.textContent='#cbar,.cbar,.concept,#concept{display:none!important}';f.contentDocument.head.appendChild(st)}catch(e){}f.classList.add('ok')}});
+    f.src=el.getAttribute('data-frame');
+  }
+  function show(n){
+    i=Math.max(0,Math.min(S.length-1,n));
+    S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    B.forEach(function(b,k){b.classList.toggle('f',k<=i)});
+    bk.style.visibility=i===0?'hidden':'visible';nx.style.visibility=i===S.length-1?'hidden':'visible';
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+    vids.forEach(function(v){
+      var here=S[i].contains(v);
+      if(v.hasAttribute('data-loop')){
+        if(here){v.muted=true;try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});label(v)}
+        else{try{v.pause()}catch(e){}}
+      }else if(!here){try{v.pause()}catch(e){}}
+    });
+    loadFrame(S[i]);loadFrame(S[i+1]);loadFrame(S[i+2]);
+  }
+  window.deckGo=show;window.deckLen=S.length;
+  [].forEach.call(document.querySelectorAll('.vid[data-tap]'),function(box){
+    var v=box.querySelector('video');
+    ['play','pause','volumechange'].forEach(function(ev){v.addEventListener(ev,function(){label(v)})});
+    box.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(v.paused){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.muted=!v.muted}
+      label(v);
+    });
+  });
+  var viewer=document.getElementById('viewer'),vf=document.getElementById('vf');
+  function vOn(){return !!(viewer&&viewer.classList.contains('on'))}
+  function closeV(){viewer.classList.remove('on');vf.src='about:blank'}
+  if(viewer){
+    vf.addEventListener('load',function(){try{var st=vf.contentDocument.createElement('style');st.textContent='#cbar,.cbar,.concept,#concept{display:none!important}';vf.contentDocument.head.appendChild(st)}catch(e){}});
+    document.getElementById('vclose').addEventListener('click',function(e){e.stopPropagation();closeV()});
+    [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();vf.src=b.getAttribute('data-open');viewer.classList.add('on')})});
+  }
+  bk.addEventListener('click',function(e){e.stopPropagation();show(i-1)});
+  nx.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+  document.addEventListener('click',function(e){
+    if(vOn()||Date.now()-swipeAt<450)return;
+    if(e.target.closest&&e.target.closest(SKIP))return;
+    if(e.clientX<window.innerWidth*0.28)show(i-1);else show(i+1);
+  });
+  var x0=null,y0=null;
+  document.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null||vOn())return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    var tg=e.target&&e.target.closest?e.target:null;
+    if(tg&&tg.closest('.shot'))return;
+    if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.4){swipeAt=Date.now();show(i+(dx<0?1:-1));return}
+    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!(tg&&tg.closest(SKIP))){swipeAt=Date.now();if(t.clientX<window.innerWidth*0.28)show(i-1);else show(i+1)}
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(vOn()){if(e.key==='Escape')closeV();return}
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){e.preventDefault();show(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+  });
+  (document.body.getAttribute('data-pre')||'').split(',').forEach(function(u){if(u){var im=new Image();im.src=u}});
+  var h=parseInt((location.hash||'').slice(1),10);show(h>0?h-1:0);
+})();
+</script>
+</body></html>
