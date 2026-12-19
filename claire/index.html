@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claire's nail site · mock-ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24121C;--muted:#655863;--line:#EADDE3;--bg:#FFF8FA;--pink:#C8102E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+.w{max-width:860px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:44px 0 12px}
+p,li{max-width:68ch}
+.lead{font-size:19px;color:var(--muted);margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.card{display:block;background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;aspect-ratio:390/640;object-fit:cover;object-position:top;border-bottom:2px solid var(--ink);background:#eee}
+.card div{padding:14px 16px}
+.card b{font-size:19px;display:block}
+.card span{font-size:15px;color:var(--muted)}
+.card.pick{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}
+.badge{display:inline-block;background:var(--pink);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-top:10px}
+th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);font-size:16px;vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600}
+ol,ul{padding-left:22px}
+li{margin:7px 0}
+.box{background:#fff;border-left:5px solid var(--pink);border-radius:10px;padding:16px 18px;margin-top:12px}
+small{color:var(--muted)}
+a{color:var(--pink)}
+</style>
+</head>
+<body><div class="w">
+<h1>Claire's nail site: 3 mock-ups</h1>
+<p class="lead">A small site for friends and family: her nail photos, prices, a "request a set" form that goes to her dad, and a way to pay through his account. Photos are placeholders until Claire texts hers.</p>
+
+<h2>Pick one</h2>
+<div class="cards">
+  <a class="card pick" href="c/"><img src="shots/c-phone.png" alt="Mock-up C on a phone"><div><span class="badge">My pick</span><b>C. Link in bio</b><span>One phone column, like her Instagram or TikTok. Polaroid photos, sticker name. Feels like her, not a salon.</span></div></a>
+  <a class="card" href="b/"><img src="shots/b-phone.png" alt="Mock-up B on a phone"><div><b>B. Build your set</b><span>Tap set, length, shape and art; the price updates live. Best if people keep asking "how much?"</span></div></a>
+  <a class="card" href="a/"><img src="shots/a-phone.png" alt="Mock-up A on a phone"><div><b>A. The press-on card</b><span>The top shows ten of her nails on a press-on card. Most polished, a bit more "brand."</span></div></a>
+</div>
+<p style="margin-top:12px"><b>Why C:</b> it's for friends and family who will open it from a text or her bio. One screen, one button, her photos. It's also the easiest for Claire to keep up to date.</p>
+
+<h2>Prices (friends-and-family)</h2>
+<table>
+<tr><th>Set</th><th>Short</th><th>Medium</th><th>Long</th></tr>
+<tr><td>Custom press-ons</td><td>$20</td><td>$25</td><td>$30</td></tr>
+<tr><td>Gel X</td><td>$25</td><td>$30</td><td>$35</td></tr>
+<tr><td>Extensions</td><td>$30</td><td>$35</td><td>$40</td></tr>
+</table>
+<p style="margin-top:8px">Chrome, French or art +$5. Big designs: Claire quotes first. For comparison, Fishers salons charge $60 to $95 for a Gel X set (K Nails Spa $60, Calla $70+), home-based techs in Indy $40 to $50, and Etsy custom press-ons run $25 to $55.</p>
+
+<div class="box"><b>One thing for her dad to know.</b> Indiana counts putting Gel X or extensions on someone's nails for money as licensed nail work, and the license starts at 18 (Indiana Code 25-8-11-4). Selling press-on sets she makes is a product, which looks different. The simple safe setup: charge for press-on sets, and keep Gel X and extensions as a free favour for friends until she's older. His call; the mock-ups show all three so it's easy to change. <small>(Source: Indiana Professional Licensing Agency statute book; Codex research Dec 19.)</small></div>
+
+<h2>Domain names (all free today)</h2>
+<ol>
+<li><b>setsbyclaire.com</b>: Claire's pick of name, and it's free. Buy this one.</li>
+<li><b>clairedoesnails.com</b>: easiest to say out loud ("just go to claire does nails dot com").</li>
+<li><b>nailedbyclaire.com</b>: fun, a little punny.</li>
+</ol>
+<p><small>Also free: tipsbyclaire.com, polishedbyclaire.com, pressedbyclaire.com. Taken: nailsbyclaire.com, clairesnails.com. Checked Dec 19 at about 4 PM.</small></p>
+
+<h2>Payments and booking (her dad's part)</h2>
+<ul>
+<li><b>Simplest:</b> Dad makes a free Stripe account and creates Payment Links (one per set, or "pay any amount"). We put the link on the site. Stripe takes 2.9% + 30¢ (about 88¢ on a $20 set).</li>
+<li><b>If he'd rather use PayPal:</b> a PayPal Business account works the same way (PayPal requires him, not Claire, to own it).</li>
+<li><b>Calendar:</b> for friends and family, the "request a set" form texting her dad is enough. If it gets busy, Setmore's free plan adds a real booking calendar (dad owns the account; it must be 18+).</li>
+<li><b>Privacy built in:</b> first name only, her photo has its location data stripped, "Fishers area" only, no address or school, every booking goes to a parent first, and the page is hidden from Google.</li>
+</ul>
+
+<h2>Questions to ask Claire</h2>
+<ol>
+<li>Send me your 10 to 20 best nail photos. Which one is your all-time favourite set?</li>
+<li>Which do you like doing most: press-ons, Gel X or extensions? Which are you best at?</li>
+<li>How long does each one take you?</li>
+<li>About how much do supplies cost you for one set?</li>
+<li>Which shapes can you do: square, almond, coffin, oval, stiletto?</li>
+<li>Which designs can you do: chrome, French, art, charms, 3D?</li>
+<li>Can you make a press-on set without the person there if they send their sizes?</li>
+<li>When are you free: which days, and how many sets a week at most?</li>
+<li>Where would people get their nails done or pick up their set? (Dad decides.)</li>
+<li>Do you do removals or fills?</li>
+<li>Is it OK with you and your dad to show your photo on the site? (It's in the mock-ups; easy to take out.)</li>
+<li>Favourite colours or vibe for the site?</li>
+<li>Can 2 or 3 friends give a one-line review (first name only)?</li>
+<li>Do you want your Instagram or TikTok linked? (Only if your parents are OK with it.)</li>
+<li>What are you saving up for? It makes a great line for the site.</li>
+</ol>
+
+<h2>Next steps</h2>
+<ol>
+<li>Claire texts her photos; Jimmy picks a mock-up.</li>
+<li>Jimmy buys the domain (setsbyclaire.com).</li>
+<li>Dad sets up Stripe or PayPal and sends the payment link.</li>
+<li>We swap in her photos and prices, connect the form to dad's phone and put it live.</li>
+</ol>
+</div></body>
+</html>
