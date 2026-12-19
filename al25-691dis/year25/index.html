@@ -1,41 +1,238 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>EquitiesFirst · Year 25 · Private</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>For Al · Year 25</title>
+
 <style>
-:root{--bg:#0b0b0c;--bone:#efe9de;--muted:#a29a8d;--line:rgba(239,233,222,.16);--accent:#e8541f}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--bone)}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 22px;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
-main{width:100%;max-width:860px}
-.k{font:500 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
-h1{font:500 clamp(40px,7vw,68px)/1.02 'Cormorant Garamond','Iowan Old Style',Georgia,serif;letter-spacing:-.015em;margin:0 0 34px}
-h1 em{color:var(--accent);font-style:italic}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-a.t{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--bone);background:#131315;transition:border-color .2s,transform .2s,background .2s}
-a.t:hover{border-color:var(--accent);background:#19191c;transform:translateY(-2px)}
-a.t.main{grid-column:1/-1;background:var(--accent);color:#0b0b0c;border-color:var(--accent)}
-a.t.main:hover{background:#ff7a45}
-.n{font:500 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;opacity:.7;min-width:24px}
-.t b{display:block;font:600 22px/1.2 'Cormorant Garamond','Iowan Old Style',Georgia,serif;font-size:26px}
-.t span.s{display:block;font-size:14.5px;opacity:.75;margin-top:3px}
-.ar{margin-left:auto;font-size:22px}
-.sub{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.foot{margin:26px 0 0;font:400 12.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--muted)}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.sub{grid-template-columns:1fr}}
+:root{--u:min(1vw,.6vh);--bg:#0e0e0f;--ink:#f4ecdc;--soft:#d9d0bf;--mut:#a79e8e;--acc:#f0703a;--line:rgba(244,236,220,.16);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@supports(height:100dvh){:root{--u:min(1vw,.6dvh)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font-family:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+.sl{position:fixed;inset:0;height:100vh;height:100dvh;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + var(--u)*8) 0 calc(env(safe-area-inset-bottom,0px) + var(--u)*6)}
+.sl.on{display:flex}
+.in{width:calc(var(--u)*100);max-width:100vw;padding:0 calc(var(--u)*6);animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(calc(var(--u)*2))}to{opacity:1;transform:none}}
+.k{font:600 calc(var(--u)*2.7)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 calc(var(--u)*3.6)}
+h1{font-weight:500;font-size:calc(var(--u)*11.4);line-height:1.04;letter-spacing:-.01em;margin:0}
+h2{font-weight:500;font-size:calc(var(--u)*7.6);line-height:1.08;margin:0 0 calc(var(--u)*4.4)}
+em{font-style:italic;color:var(--acc)}
+.sub{font-size:calc(var(--u)*4.7);line-height:1.38;color:var(--soft);margin:calc(var(--u)*6) 0 0}
+.fine{font:500 calc(var(--u)*2.8)/1.5 var(--mono);color:var(--mut);margin:calc(var(--u)*3.6) 0 0;letter-spacing:.02em}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
+.say{list-style:none;margin:0;padding:0}
+.say li{padding:calc(var(--u)*3.4) 0;border-top:1px solid var(--line)}
+.say q{display:block;font-size:calc(var(--u)*5.5);line-height:1.2;quotes:"\201C" "\201D"}
+.rec{font:500 calc(var(--u)*2.7)/1.45 var(--mono);color:var(--mut);margin:calc(var(--u)*1.8) 0 0}
+.rec b{color:var(--acc);font-weight:600;margin-right:.7em;text-transform:uppercase;letter-spacing:.12em}
+.closer{font-size:calc(var(--u)*5);line-height:1.25;font-style:italic;margin:calc(var(--u)*3.4) 0 0;padding-top:calc(var(--u)*3.4);border-top:1px solid var(--line)}
+.closer small{display:block;font:500 calc(var(--u)*2.6)/1.4 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:calc(var(--u)*1.6)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*3)}
+.nums div{border:1px solid var(--line);border-radius:calc(var(--u)*3);padding:calc(var(--u)*4)}
+.nums b{display:block;font-size:calc(var(--u)*13);line-height:1;color:var(--acc);font-weight:500}
+.nums span{display:block;font:500 calc(var(--u)*2.8)/1.4 var(--mono);color:var(--soft);margin-top:calc(var(--u)*2)}
+.vid{border-radius:calc(var(--u)*3);overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;position:relative}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.snd{position:absolute;right:calc(var(--u)*2);bottom:calc(var(--u)*2);font:600 calc(var(--u)*2.6)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.72);color:#fff;padding:calc(var(--u)*1.6) calc(var(--u)*2.2);border-radius:99px;pointer-events:none}
+.shot{height:calc(var(--u)*98);border-radius:calc(var(--u)*4);overflow:hidden;border:1px solid rgba(244,236,220,.28);box-shadow:0 calc(var(--u)*3) calc(var(--u)*9) rgba(0,0,0,.6);background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.fp h2{margin-bottom:calc(var(--u)*3.4)}
+.row{border-top:1px solid var(--line);padding:calc(var(--u)*3.6) 0}
+.row .lab{font:600 calc(var(--u)*2.6)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0}
+.row .t{font-size:calc(var(--u)*6.2);line-height:1.14;margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.4)}
+.row .c{font:500 calc(var(--u)*2.8)/1.45 var(--mono);color:var(--mut);margin:0}
+.tag{font:600 calc(var(--u)*2.6)/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 calc(var(--u)*1.8)}
+.tag.good{color:var(--acc)}
+.ad{background:#f7f5ef;color:#1b1b1b;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*3.2);font-family:Arial,Helvetica,sans-serif}
+.ad .sp{font-weight:700;font-size:calc(var(--u)*2.6)}
+.ad .h{color:#1a0dab;font-size:calc(var(--u)*4.2);line-height:1.2;margin:calc(var(--u)*1) 0}
+.ad .b{font-size:calc(var(--u)*3);line-height:1.35;color:#4d5156;margin:0}
+.note{font-size:calc(var(--u)*3.7);line-height:1.3;margin:calc(var(--u)*2.2) 0 calc(var(--u)*4.2);padding-left:calc(var(--u)*5.4);position:relative;color:var(--soft)}
+.note:before{content:"\2715";position:absolute;left:0;color:#ee6a5a;font-family:var(--mono)}
+.note.ok:before{content:"\2713";color:#73d28f}
+.doors{list-style:none;margin:0;padding:0}
+.doors li{display:flex;gap:calc(var(--u)*4);align-items:baseline;padding:calc(var(--u)*2.9) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*4.9);line-height:1.2}
+.doors i{font:600 calc(var(--u)*2.7)/1 var(--mono);color:var(--acc);font-style:normal}
+.big{list-style:none;margin:0;padding:0}
+.big li{padding:calc(var(--u)*3.8) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*6);line-height:1.18}
+#bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:calc(var(--u)*88);max-width:92vw;display:flex;gap:3px;z-index:5;pointer-events:none}
+#bar i{flex:1;height:3px;border-radius:2px;background:rgba(244,236,220,.22)}
+#bar i.f{background:var(--ink)}
+#hint{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + var(--u)*2.4);left:0;right:0;text-align:center;font:600 calc(var(--u)*2.6)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);pointer-events:none;transition:opacity .3s}
 </style></head>
-<body><main>
-<p class="k">Private · For Al Christy · December 18, 2026</p>
-<h1>Year 25. <em>Say it like you mean it.</em></h1>
-<div class="grid">
-  <a class="t main" href="tour/year25.html"><span class="n">01</span><span><b>Three minutes</b><span class="s">A short film, then what you’d love to say and the record that backs it.</span></span><span class="ar">→</span></a>
-  <a class="t" href="tour/index.html"><span class="n">02</span><span><b>The full tour</b><span class="s">Thirteen pages. Your story, your voice, your next 25 years.</span></span><span class="ar">→</span></a>
-  <a class="t" href="tour/demo/name-a-company.html#2"><span class="n">03</span><span><b>Name a company</b><span class="s">The live demo. You pick the name.</span></span><span class="ar">→</span></a>
-  <div class="sub">
-    <a class="t" href="tour/front-orchard.html"><span class="n">04</span><span><b>The Orchard</b><span class="s">New front page. Type a number in it.</span></span></a>
-    <a class="t" href="tour/front-summit.html"><span class="n">05</span><span><b>The Summit</b><span class="s">New front page. Type a number in it.</span></span></a>
-    <a class="t" href="tour/front-original.html"><span class="n">06</span><span><b>The Original</b><span class="s">New front page. Type a number in it.</span></span></a>
+<body>
+<div id="bar"></div>
+
+<section class="sl"><div class="in">
+  <p class="k">Private · For Al Christy</p>
+  <h1>Tonight you said <em>branding and AI.</em></h1>
+  <p class="sub">In the next six months. With no one replaced.<br><br>I started on it two months ago. This is what I built for you.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">Before I built anything</p>
+  <h2>I read what you’ve put out in public. <em>All of it I could find.</em></h2>
+  <div class="nums">
+    <div><b>467</b><span>files in the research vault</span></div>
+    <div><b>63</b><span>of your ads, read one by one</span></div>
+    <div><b>24</b><span>years of your record. Year 25 starts in January</span></div>
+    <div><b>3</b><span>AIs working apart, then checked against each other</span></div>
   </div>
-  <a class="t" href="film/EquitiesFirst-film.mp4"><span class="n">07</span><span><b>The film</b><span class="s">84 seconds. Narrated. Turn the sound on.</span></span><span class="ar">→</span></a>
-  <a class="t" href="report/The%203%20Billion%20Dollar%20Question.html"><span class="n">08</span><span><b>The $3 Billion Question</b><span class="s">A four-minute report, written to you.</span></span><span class="ar">→</span></a>
-</div>
-<p class="foot">Works with no internet. Built from public records only.</p>
-</main></body></html>
+  <p class="fine">Public record only. Nothing from Amy. Nothing from inside your company.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">First, 84 seconds</p>
+  <h2>What you built. <em>On film.</em></h2>
+  <div class="vid"><video id="film" controls playsinline preload="metadata" poster="film/poster.jpg" src="film/EquitiesFirst-film.mp4"></video></div>
+  <p class="fine">Tap play. Sound on.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">What you’d love to say · With power</p>
+  <h2>Most people are scared to say these. <em>You’ve earned them.</em></h2>
+  <ul class="say">
+    <li><q>I lend my own money. When I say yes, I mean it.</q><p class="rec"><b>The record</b>Your own site: “uses only its own money.”</p></li>
+    <li><q>When your bank says no, call me.</q><p class="rec"><b>The record</b>Your Singapore office has said it in print.</p></li>
+    <li><q>We gave back 1,350,000 shares. Every one.</q><p class="rec"><b>The record</b>ANGLE plc, London. Out 27 Oct 2014. Home 27 Oct 2016.</p></li>
+  </ul>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">What you’d love to say · With heart</p>
+  <h2>Stern. <em>And on your side.</em></h2>
+  <ul class="say">
+    <li><q>My first deal paid me one percent and a hug. I’ve been earning that hug ever since.</q><p class="rec"><b>The record</b>Your words, Indianapolis Business Journal, 2008.</p></li>
+    <li><q>I don’t vote your shares. I don’t run your company. You do.</q><p class="rec"><b>The record</b>Your own site: “abstains from voting.”</p></li>
+    <li><q>Six in ten of my clients come back.</q><p class="rec"><b>The record</b>Your October letter: “60% of our business is repeat business.”</p></li>
+  </ul>
+  <p class="closer">“Everything in life is possible.”<small>Your flag. Everest. May 2022.</small></p>
+</div></section>
+
+<section class="sl fp"><div class="in">
+  <p class="k">Your new front page · 1 of 3</p>
+  <h2>The Orchard. <em>Your story first.</em></h2>
+  <div class="shot"><img src="shots/f-orchard.jpg" alt="The Orchard front page"></div>
+  <p class="fine">Built this week. <a href="tour/front-orchard.html">Open the live page →</a></p>
+</div></section>
+
+<section class="sl fp"><div class="in">
+  <p class="k">Your new front page · 2 of 3</p>
+  <h2>The Summit. <em>Your flag.</em></h2>
+  <div class="shot"><img src="shots/f-summit.jpg" alt="The Summit front page"></div>
+  <p class="fine">Built this week. <a href="tour/front-summit.html">Open the live page →</a></p>
+</div></section>
+
+<section class="sl fp"><div class="in">
+  <p class="k">Your new front page · 3 of 3</p>
+  <h2>The Original. <em>Year 25.</em></h2>
+  <div class="shot"><img src="shots/f-original.jpg" alt="The Original front page"></div>
+  <p class="fine">Built this week. <a href="tour/front-original.html">Open the live page →</a></p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">Where the world hears it</p>
+  <h2>Same man. <em>A bigger room.</em></h2>
+  <div class="row"><p class="lab">On the air</p><p class="t">This week’s guest: Al Christy Jr.</p><p class="c">Episode 1: One percent and a hug.</p></div>
+  <div class="row"><p class="lab">On the shelf</p><p class="t"><i>Don’t Sell the Orchard</i></p><p class="c">A short book. You’ve already written most of it in your letters.</p></div>
+  <div class="row"><p class="lab">On the stage</p><p class="t">“Everything in life is possible.”</p><p class="c">The Year 25 keynote. Twenty minutes.</p></div>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">I did my homework</p>
+  <h2>I read all 63 of your ads. <em>Here’s the first fix.</em></h2>
+  <p class="tag">Yours · Australia · Running 512 days</p>
+  <div class="ad"><div class="sp">Sponsored</div><p class="h">What is an Equity Loan? - Private Lending in Australia</p></div>
+  <p class="note">It explains what a loan is. Your buyer holds $10 million of one stock. He already knows.</p>
+  <p class="tag good">The one I’d test first</p>
+  <div class="ad"><div class="sp">Sponsored</div><p class="h">Bank Said No to Your Client’s Single Stock?</p><p class="b">Send us the ticker, not the name. 1,350,000 shares out. 1,350,000 home.</p></div>
+  <p class="note ok" style="margin-bottom:0">It talks to the banker, and it leads with proof only you have. In July your team rewrote Hong Kong and Singapore. They were right. This is the next step.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">Beyond ads</p>
+  <h2>Six ways to get there first. <em>None of them is an ad.</em></h2>
+  <ol class="doors">
+    <li><i>01</i><span>The banker whose bank just said no.</span></li>
+    <li><i>02</i><span>The client whose loan ends in 120 days.</span></li>
+    <li><i>03</i><span>The founder whose shares come free next month.</span></li>
+    <li><i>04</i><span>The lawyer, the accountant and the IR firm who are in the room first.</span></li>
+    <li><i>05</i><span>Your own letter, passed from founder to founder.</span></li>
+    <li><i>06</i><span>Your voice, on the shows founders already listen to.</span></li>
+  </ol>
+  <p class="fine">Same people. Same deals. Nobody replaced. They just get there first.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">How can I do this?</p>
+  <h2>It’s simple. <em>I’ve done it for ten years.</em></h2>
+  <div class="vid" id="reelbox"><video id="reel" muted loop playsinline preload="auto" poster="tour/clips/jimmy-poster-2.jpg" src="tour/clips/jimmy-reel-2.mp4"></video><span class="snd" id="snd">Tap for sound</span></div>
+  <p class="fine">Las Vegas, 2010. The last moment of my talk. Then forty seconds of the rest.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">So it’s not just AI</p>
+  <ul class="big">
+    <li>Close to nine figures generated for other companies in the last ten years.</li>
+    <li>From the stage. In sales letters. On webinars. On the phone.</li>
+    <li>Tony Robbins and Russell Brunson use my reverse selling.</li>
+    <li>Russell went from 60 phone salespeople down to 2 because of it.</li>
+  </ul>
+  <p class="closer" style="font-style:normal">It’s AI in the hands of <em>someone who knows how to sell.</em></p>
+</div></section>
+
+<section class="sl"><div class="in">
+  <p class="k">The one question</p>
+  <h1>Give me one hour. <em>Tuesday or Wednesday?</em></h1>
+  <p class="sub">You said the next six months are the big ones. I’ll bring the whole plan, your three front pages, and the machine that finds your next deal.</p>
+  <p class="fine">Public record only. Nothing from Amy. Nothing from inside your company.</p>
+</div></section>
+
+<div id="hint">Tap to continue</div>
+
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.sl')),bar=document.getElementById('bar'),hint=document.getElementById('hint');
+  var film=document.getElementById('film'),reel=document.getElementById('reel'),snd=document.getElementById('snd'),i=0,swipeAt=0;
+  S.forEach(function(){bar.appendChild(document.createElement('i'))});
+  var B=[].slice.call(bar.children);
+  function show(n){
+    i=Math.max(0,Math.min(S.length-1,n));
+    S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    B.forEach(function(b,k){b.classList.toggle('f',k<=i)});
+    hint.style.opacity=i===0?1:0;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+    if(film&&!S[i].contains(film)){try{film.pause()}catch(e){}}
+    if(reel){
+      if(S[i].contains(reel)){reel.muted=true;snd.textContent='Tap for sound';var p=reel.play();if(p&&p.catch)p.catch(function(){})}
+      else{try{reel.pause()}catch(e){}}
+    }
+  }
+  window.deckGo=show;window.deckLen=S.length;
+  document.getElementById('reelbox').addEventListener('click',function(e){
+    e.stopPropagation();
+    if(reel.paused){reel.muted=false;var p=reel.play();if(p&&p.catch)p.catch(function(){})}
+    else{reel.muted=!reel.muted}
+    snd.textContent=reel.muted?'Tap for sound':'Sound on';
+  });
+  document.addEventListener('click',function(e){
+    if(Date.now()-swipeAt<450)return;
+    if(e.target.closest&&e.target.closest('a,button,video,#reelbox'))return;
+    if(e.clientX<window.innerWidth*0.28)show(i-1);else show(i+1);
+  });
+  var x0=null,y0=null;
+  document.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.4){swipeAt=Date.now();show(i+(dx<0?1:-1))}
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){e.preventDefault();show(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+  });
+  var h=parseInt((location.hash||'').slice(1),10);show(h>0?h-1:0);
+})();
+</script>
+</body></html>
