@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your website cheat sheet</title>
+<meta name="claude:search" content="A one-page cheat sheet for a clinic owner who changes his own website by asking Claude. Covers how to ask, preview, ship, throw away and undo a change, the emergency rollback, and what to tell his helper. Navy and gold, phone friendly, with copy buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1226);--ink:light-dark(#111827,#eef2fb);--navy:#0a1a3f;--gold:#e8a100;--soft:light-dark(#4b5568,#aab5cc);--card:light-dark(#f4f6fa,#121d3a);--rule:light-dark(#d6ddf0,#24325a);--red:light-dark(#fdecec,#3a1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(22px,4vw,28px);margin-top:1.5em}h3{font-size:18px;margin-top:1em}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:#fff;padding:32px 0 26px}
+header p{margin:.4em 0 0;font-size:18px;color:#dfe6f7}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.big3 div{background:#fff;color:var(--navy);border-radius:14px;padding:14px 10px;text-align:center}
+.big3 b{display:block;font:800 clamp(18px,4vw,24px) Montserrat,sans-serif}
+.big3 span{font-size:14px;color:#3b4660}
+.where{background:var(--card);border-bottom:1px solid var(--rule);padding:16px 0}
+.where p{margin:.2em 0}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:2}
+.scroll a{flex:none;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:15px;text-decoration:none;color:var(--ink);font-weight:600}
+html{scroll-padding-top:64px}
+.say{background:var(--card);border-radius:10px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.say span{flex:1}
+.say button{flex:none;min-height:40px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 12px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+.box{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box.red{background:var(--red);border-color:#d77}
+.box.gold{border-left:6px solid var(--gold)}
+ol,ul{padding-left:1.25em}li{margin:.35em 0}
+.tip{color:var(--soft);font-size:15px}
+a{color:light-dark(#0b2e7a,#ffc94d);font-weight:600}
+.t{font-weight:700;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1px 6px}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}td:first-child{font-weight:700;width:40%}
+footer{background:var(--gold);color:var(--navy);padding:20px 0;margin-top:34px}
+footer p{margin:0;font-size:18px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style></head><body>
+<header><div class="w">
+<h1>Your website cheat sheet</h1>
+<p>You change excellsportschiro.com by talking to Claude. Three words to remember:</p>
+<div class="big3">
+<div><b>Ask</b><span>Say what to change</span></div>
+<div><b>Look</b><span>Open the preview link</span></div>
+<div><b>Ship it</b><span>Or "throw it away"</span></div>
+</div>
+</div></header>
+
+<section class="where"><div class="w">
+<p><b>Where:</b> <a href="https://claude.ai/code">claude.ai/code</a> on your laptop, or the <b>Code</b> tab in the Claude app on your phone.</p>
+<p><b>Pick:</b> <span class="t">drmccray/excell-website</span> before you type.</p>
+</div></section>
+
+<nav class="scroll w" aria-label="Sections"><a href="#ask">Ask</a><a href="#look">Look</a><a href="#ship">Ship or toss</a><a href="#undo">Undo</a><a href="#emergency">Emergency</a><a href="#tell">Tell Jimmy</a><a href="#never">Never</a><a href="#stuck">Stuck</a></nav>
+
+<main class="w">
+<h2 id="ask">1. Ask for a change</h2>
+<p>Say <b>what</b> to change, <b>where</b> it is, and end with <b>"preview first."</b> Typing or talking both work. Copy any of these:</p>
+<div id="examples"></div>
+<p class="tip">Be specific. "Change the cupping price on the services page" works better than "fix the prices."</p>
+
+<h2 id="look">2. Look at the preview</h2>
+<ol>
+<li>In 2 to 4 minutes, Claude replies with what it changed and a <b>preview link</b>.</li>
+<li>Open the link on your phone. It's your whole website with the change.</li>
+<li>Only people with the link can see it. Google can't. Patients won't find it.</li>
+</ol>
+<p class="tip">Not right? Just tell Claude what to fix. It makes a new preview.</p>
+
+<h2 id="ship">3. Ship it, or throw it away</h2>
+<div class="box gold"><b>Happy?</b> Say <span class="t">ship it</span>. It's live on excellsportschiro.com in about a minute. Refresh the site to check.</div>
+<div class="box"><b>Changed your mind?</b> Say <span class="t">throw it away</span>. Nothing changes on your site.</div>
+
+<h2 id="undo">4. Undo something you already shipped</h2>
+<div class="say"><span>Put the website back the way it was before my last change, then ship it.</span><button type="button" data-copy>Copy</button></div>
+<p class="tip">Claude keeps every version, so nothing is ever lost.</p>
+
+<h2 id="emergency">5. Emergency: the site looks broken</h2>
+<div class="box red">
+<p><b>Fastest fix (1 minute), no Claude needed:</b></p>
+<ol>
+<li>Go to <a href="https://dash.cloudflare.com">dash.cloudflare.com</a> and sign in.</li>
+<li>Click <b>Workers &amp; Pages</b>, then <b>excell-website</b>.</li>
+<li>Click <b>Deployments</b>. Find the one <b>before</b> the newest.</li>
+<li>Click its <b>⋯</b> menu, then <b>Rollback to this deployment</b>, then confirm.</li>
+<li>Then tell Claude: "Undo my last change" so it doesn't come back next time. Text Jimmy too.</li>
+</ol>
+</div>
+
+<h2 id="tell">6. When to tell Jimmy</h2>
+<table>
+<tr><td>You changed a price, your hours, a service or the booking rules</td><td>Text Jimmy so the chat helper on your site learns the new answer.</td></tr>
+<tr><td>Something looks wrong after you ship</td><td>Roll back (step 5), then text Jimmy a screenshot.</td></tr>
+<tr><td>You want something big, like a new page or a new feature</td><td>Ask Claude first. If it gets confusing, text Jimmy.</td></tr>
+</table>
+
+<h2 id="never">7. Never</h2>
+<ul>
+<li>Never put a patient's name, photo, story or any detail into Claude or onto the site.</li>
+<li>Never type a password into the chat with Claude, or text one to anyone.</li>
+<li>No discounts or gifts for reviews or referrals (Indiana rules).</li>
+<li>Colts wording is only "Team Chiropractor, Indianapolis Colts."</li>
+</ul>
+<p class="tip">Claude already knows these rules and will stop you, but now you know them too.</p>
+
+<h2 id="stuck">8. If you get stuck</h2>
+<table>
+<tr><td>No preview link</td><td>Ask: "Where's the preview link?"</td></tr>
+<tr><td>Claude asks you a question</td><td>Answer it. It asks when it doesn't know a price or a fact, instead of guessing.</td></tr>
+<tr><td>Claude says you've hit your usage limit</td><td>Wait a few hours and try again. Your site is fine.</td></tr>
+<tr><td>Can't find your website in Claude</td><td>Pick <span class="t">drmccray/excell-website</span> in the repository menu.</td></tr>
+</table>
+</main>
+
+<footer><div class="w"><p>Anything else: text Jimmy a screenshot. Never send a password.</p></div></footer>
+
+<script>
+{
+const ex=[
+"Turn on the office closed banner from Jan 15 to Jan 19 that says: Closed Monday Jan 18 for MLK Day. Preview first.",
+"Change the cupping price to $70 everywhere on the site. Preview first.",
+"Replace the dry needling photo with this one. Preview first. (Attach your photo.)",
+"On the First Visit page, add a line telling patients to wear athletic shorts or pants. Preview first.",
+"Change my Thursday hours to 10 AM to 3 PM everywhere on the site. Preview first."
+];
+const el=document.getElementById('examples');
+el.innerHTML=ex.map(t=>'<div class="say"><span></span><button type="button" data-copy>Copy</button></div>').join('');
+el.querySelectorAll('.say span').forEach((s,i)=>{s.textContent=ex[i]});
+for(const b of document.querySelectorAll('[data-copy]')){
+  b.addEventListener('click',async()=>{
+    const t=b.parentElement.querySelector('span').textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select it'}
+    setTimeout(()=>{b.textContent='Copy'},2000);
+  });
+}
+}
+</script>
+</body></html>
