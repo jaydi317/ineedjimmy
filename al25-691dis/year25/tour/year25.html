@@ -82,14 +82,14 @@ em{font-style:italic;color:var(--acc)}
 .strip{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font:400 15.5px/1.5 var(--sans);color:var(--bone2)}
 .strip b{color:var(--bone);font-weight:600}
 /* why me */
-.why{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:start}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .why.noclips{grid-template-columns:1fr}
 .why .say q{quotes:none}
 .clips{display:grid;gap:12px}
 .clip{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;position:relative}
 .clip video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .clip figcaption{position:absolute;left:10px;bottom:8px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
-@media (max-width:820px){.ads,.why{grid-template-columns:1fr}.gad .h{font-size:17px}}
+@media (max-width:820px){.ads,.why{grid-template-columns:1fr}.gad .h{font-size:17px}.why #clips{order:-1}}
 @media (max-width:820px){section{padding:78px 22px 56px}.where,.trio{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.book{width:46%}.hint{left:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
@@ -97,9 +97,9 @@ em{font-style:italic;color:var(--acc)}
 <div class="top"><a href="../START%20HERE.html">← Start</a><span id="ct">1 / 9</span></div>
 
 <section id="s1"><div class="in">
-  <p class="k">Private · For Al Christy · Year 25</p>
-  <h1>What would you say, <em>if everything behind you backed it up?</em></h1>
-  <p class="sub">One short film. Three minutes. Then one question.</p>
+  <p class="k">Private · For Al Christy · Friday night</p>
+  <h1>Tonight you said <em>branding and AI.</em></h1>
+  <p class="sub">In the next six months. With no one replaced. I agree with all of it. So here are the first three minutes, and one question: what would you say, if everything behind you backed it up?</p>
 </div><p class="hint">Press → or scroll</p></section>
 
 <section id="sfilm"><div class="in">
@@ -125,7 +125,7 @@ em{font-style:italic;color:var(--acc)}
   <h2>Stern. <em>And on your side.</em></h2>
   <ul class="say">
     <li><q>My first deal paid me one percent and a hug. I’ve been earning that hug ever since.</q><p class="rec"><b>The record</b>Your words to the Indianapolis Business Journal, 2008.</p></li>
-    <li><q>If this loan would cost you control of your company, I’ll tell you not to take it.</q><p class="rec"><b>The record</b>Your new front page has a vote check. It says “stop” when the answer is stop.</p></li>
+    <li><q>If this loan would cost you control of your company, I’ll tell you not to take it.</q><p class="rec"><b>The record</b>Your own site already tells borrowers the hard part: voting rights transfer with the shares.</p></li>
     <li><q>I don’t vote your shares. I don’t run your company. You do.</q><p class="rec"><b>The record</b>Your own site: EquitiesFirst “abstains from voting and refrains from any company management decision-making.”</p></li>
     <li><q>Six in ten of my clients come back. People don’t come back to someone who hurt them.</q><p class="rec"><b>The record</b>Your October letter: “60% of our business is repeat business.”</p></li>
   </ul>
@@ -211,9 +211,8 @@ em{font-style:italic;color:var(--acc)}
       <p class="closer">So it’s not just AI. <em>It’s AI in the hands of someone who knows how to sell.</em></p>
     </div>
     <div class="clips" id="clips">
-      <figure class="clip"><video muted loop autoplay playsinline preload="metadata" src="clips/08-on-stage-wide-loop.mp4"></video><figcaption>On stage · Las Vegas</figcaption></figure>
-      <figure class="clip"><video muted loop autoplay playsinline preload="metadata" src="clips/07-photo-line-loop.mp4"></video><figcaption>After the talk</figcaption></figure>
-      <figure class="clip"><video muted loop autoplay playsinline preload="metadata" src="clips/09-crowd-loop.mp4"></video><figcaption>The room</figcaption></figure>
+      <figure class="clip"><video autoplay muted loop playsinline controls preload="metadata" poster="clips/jimmy-poster.jpg" src="clips/jimmy-sizzle.mp4"></video></figure>
+      <p class="fine" style="margin:8px 0 0">Thirty seconds. Tap the speaker for sound.</p>
     </div>
   </div>
 </div></section>
