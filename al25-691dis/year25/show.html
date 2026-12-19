@@ -40,7 +40,7 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 .vid video{width:100%;height:100%;display:block;object-fit:cover}
 .vid+h2{margin-top:calc(var(--u)*5)}
 .snd{position:absolute;right:calc(var(--u)*2);bottom:calc(var(--u)*2);font:600 calc(var(--u)*2.6)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.72);color:#fff;padding:calc(var(--u)*1.6) calc(var(--u)*2.2);border-radius:99px;pointer-events:none}
-.shot{position:relative;height:calc(var(--u)*108);border-radius:calc(var(--u)*4);overflow:hidden;border:1px solid rgba(244,236,220,.28);box-shadow:0 calc(var(--u)*3) calc(var(--u)*9) rgba(0,0,0,.6);background:#000}
+.shot{position:relative;height:calc(var(--u)*94);border-radius:calc(var(--u)*4);overflow:hidden;border:1px solid rgba(244,236,220,.28);box-shadow:0 calc(var(--u)*3) calc(var(--u)*9) rgba(0,0,0,.6);background:#000}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
 .shot iframe.ok{opacity:1;pointer-events:auto}
@@ -65,6 +65,14 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 .big li{padding:calc(var(--u)*3.8) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*6);line-height:1.18}
 .lean h1{font-size:calc(var(--u)*17);margin-bottom:calc(var(--u)*5)}
 .lean .big li{font-size:calc(var(--u)*6.4);border-top-color:rgba(244,236,220,.3)}
+.try{font:500 calc(var(--u)*2.8)/1.5 var(--mono);color:var(--soft);margin:calc(var(--u)*3) 0 0}
+.try b{color:var(--acc);font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-right:.6em}
+.fs,.cta{display:inline-block;-webkit-appearance:none;appearance:none;margin-top:calc(var(--u)*3);background:transparent;border:1px solid var(--acc);color:var(--acc);font:600 calc(var(--u)*2.8)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:calc(var(--u)*3) calc(var(--u)*5);border-radius:99px;cursor:pointer;text-decoration:none}
+.cta{background:var(--acc);color:#160f0b;font-size:calc(var(--u)*3.2);padding:calc(var(--u)*4) calc(var(--u)*7)}
+#viewer{position:fixed;inset:0;z-index:20;background:#000;display:none}
+#viewer.on{display:block}
+#vf{width:100%;height:100%;border:0;display:block;background:#fff}
+#vclose{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:21;-webkit-appearance:none;appearance:none;background:rgba(14,14,15,.88);border:1px solid rgba(244,236,220,.5);color:#f4ecdc;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border-radius:99px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:calc(var(--u)*88);max-width:92vw;display:flex;gap:3px;z-index:5;pointer-events:none}
 #bar i{flex:1;height:3px;border-radius:2px;background:rgba(244,236,220,.22)}
 #bar i.f{background:var(--ink)}
@@ -72,7 +80,7 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 #nav button{pointer-events:auto;-webkit-appearance:none;appearance:none;background:rgba(14,14,15,.6);border:1px solid rgba(244,236,220,.3);color:var(--ink);font:600 calc(var(--u)*2.8)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:calc(var(--u)*3.3) calc(var(--u)*5);border-radius:99px;cursor:pointer}
 #nav button.go{background:var(--acc);border-color:var(--acc);color:#160f0b}
 </style></head>
-<body>
+<body data-pre="bg/orchard.jpg,bg/rings.jpg,bg/return.jpg,bg/london.jpg,bg/chairs.jpg,bg/summit.jpg,bg/harvest.jpg">
 <div id="bar"></div>
 
 <section class="sl bg" style="background-image:url(bg/orchard.jpg);--pos:62% 50%"><div class="in">
@@ -102,7 +110,7 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 
 <section class="sl"><div class="in">
   <p class="k">After my talk · Las Vegas</p>
-  <div class="vid"><video data-loop muted loop playsinline preload="auto" poster="tour/clips/jimmy-line.jpg" src="tour/clips/jimmy-line.mp4"></video></div>
+  <div class="vid" data-tap><video data-loop muted loop playsinline preload="auto" poster="tour/clips/w-line.jpg" src="tour/clips/w-line.mp4"></video><span class="snd">Tap for sound</span></div>
   <h2>I know what it’s like when the whole room tells you <em>what you want to hear.</em></h2>
   <p class="fine">So here is what nobody else will tell you.</p>
 </div></section>
@@ -138,25 +146,40 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
   <p class="closer">“Everything in life is possible.”<small>Your flag. Everest. May 2022.</small></p>
 </div></section>
 
+<section class="sl"><div class="in">
+  <p class="k">What it looks like</p>
+  <h2>Most AI demos show you a chatbot. <em>This is your front page, working.</em></h2>
+  <ol class="doors">
+    <li><i>01</i><span>It knows your story. Your words, with the year you said them.</span></li>
+    <li><i>02</i><span>It answers. Move a slider and see an example in ten seconds.</span></li>
+    <li><i>03</i><span>It moves. Scroll, and climb from base camp to 8,849 metres.</span></li>
+    <li><i>04</i><span>It changes for an owner, an adviser, or a client coming back.</span></li>
+  </ol>
+  <p class="fine">Three directions. Open each one full screen.</p>
+</div></section>
+
 <section class="sl fp"><div class="in">
   <p class="k">What it looks like · Front page 1 of 3</p>
-  <h2>The Orchard. <em>Scroll it.</em></h2>
+  <h2>The Orchard.</h2>
   <div class="shot" data-frame="tour/site-orchard.html"><img src="shots/s-orchard.jpg" alt="The Orchard front page"><iframe title="The Orchard front page"></iframe></div>
-  <p class="fine">The real page, with its animations. <a href="tour/site-orchard.html">Open full screen →</a></p>
+  <p class="try"><b>Try</b>Move the slider. Then scroll to the 25 rings, one for every year.</p>
+  <button class="fs" type="button" data-open="tour/site-orchard.html">Open full screen ›</button>
 </div></section>
 
 <section class="sl fp"><div class="in">
   <p class="k">What it looks like · Front page 2 of 3</p>
-  <h2>The Summit. <em>Scroll it.</em></h2>
+  <h2>The Summit.</h2>
   <div class="shot" data-frame="tour/site-summit.html"><img src="shots/s-summit.jpg" alt="The Summit front page"><iframe title="The Summit front page"></iframe></div>
-  <p class="fine">The real page, with its animations. <a href="tour/site-summit.html">Open full screen →</a></p>
+  <p class="try"><b>Try</b>Scroll, and watch the altitude climb from base camp to 8,849 m.</p>
+  <button class="fs" type="button" data-open="tour/site-summit.html">Open full screen ›</button>
 </div></section>
 
 <section class="sl fp"><div class="in">
   <p class="k">What it looks like · Front page 3 of 3</p>
-  <h2>The Original. <em>Scroll it.</em></h2>
+  <h2>The Original.</h2>
   <div class="shot" data-frame="tour/site-original.html"><img src="shots/s-original.jpg" alt="The Original front page"><iframe title="The Original front page"></iframe></div>
-  <p class="fine">The real page, with its animations. <a href="tour/site-original.html">Open full screen →</a></p>
+  <p class="try"><b>Try</b>Move the slider. An example in ten seconds. No name. No form.</p>
+  <button class="fs" type="button" data-open="tour/site-original.html">Open full screen ›</button>
 </div></section>
 
 <section class="sl bg" style="background-image:url(bg/summit.jpg);--pos:78% 50%"><div class="in">
@@ -195,8 +218,8 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 <section class="sl"><div class="in">
   <p class="k">How can I do this?</p>
   <h2>It’s simple. <em>I’ve done it for ten years.</em></h2>
-  <div class="vid" id="reelbox"><video id="reel" data-loop muted loop playsinline preload="auto" poster="tour/clips/jimmy-poster-2.jpg" src="tour/clips/jimmy-reel-2.mp4"></video><span class="snd" id="snd">Tap for sound</span></div>
-  <p class="fine">Las Vegas, 2010. The last moment of my talk. Then forty seconds of the rest.</p>
+  <div class="vid" id="reelbox" data-tap><video id="reel" data-loop muted loop playsinline preload="auto" poster="tour/clips/jimmy-poster-2.jpg" src="tour/clips/jimmy-reel-2.mp4"></video><span class="snd">Tap for sound</span></div>
+  <p class="fine">Las Vegas, 2010. The last moment of my talk. Then forty seconds of the rest. <a href="why.html">Why listen to me? →</a></p>
 </div></section>
 
 <section class="sl"><div class="in">
@@ -219,18 +242,21 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 
 <div id="nav"><button id="bk" type="button">‹ Back</button><button id="nx" class="go" type="button">Next ›</button></div>
 
+<div id="viewer"><iframe id="vf" title="Front page, full screen"></iframe><button id="vclose" type="button">‹ Back to slides</button></div>
 <script>
 (function(){
   var S=[].slice.call(document.querySelectorAll('.sl')),bar=document.getElementById('bar');
-  var film=document.getElementById('film'),reel=document.getElementById('reel'),snd=document.getElementById('snd');
   var bk=document.getElementById('bk'),nx=document.getElementById('nx'),i=0,swipeAt=0;
-  var loops=[].slice.call(document.querySelectorAll('video[data-loop]'));
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  var SKIP='a,button,video,iframe,.vid,.shot,#viewer';
   S.forEach(function(){bar.appendChild(document.createElement('i'))});
   var B=[].slice.call(bar.children);
+  function label(v){var l=v.parentNode.querySelector('.snd');if(l)l.textContent=v.paused?'Tap to play':(v.muted?'Tap for sound':'Sound on')}
   function loadFrame(s){
     if(!s)return;var el=s.querySelector('.shot[data-frame]');if(!el)return;
     var f=el.querySelector('iframe');if(!f||f.getAttribute('src'))return;
-    f.addEventListener('load',function(){var ok=false;try{ok=!!(f.contentDocument&&f.contentDocument.body&&f.contentDocument.body.childElementCount>0)}catch(e){}if(ok){try{var st=f.contentDocument.createElement('style');st.textContent='#cbar,.cbar,.concept,#concept{display:none!important}';f.contentDocument.head.appendChild(st)}catch(e){}f.classList.add('ok')}});
+    f.addEventListener('load',function(){var ok=false;try{ok=!!(f.contentDocument&&f.contentDocument.body&&f.contentDocument.body.childElementCount>0)}catch(e){}
+      if(ok){try{var st=f.contentDocument.createElement('style');st.textContent='#cbar,.cbar,.concept,#concept{display:none!important}';f.contentDocument.head.appendChild(st)}catch(e){}f.classList.add('ok')}});
     f.src=el.getAttribute('data-frame');
   }
   function show(n){
@@ -239,42 +265,56 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
     B.forEach(function(b,k){b.classList.toggle('f',k<=i)});
     bk.style.visibility=i===0?'hidden':'visible';nx.style.visibility=i===S.length-1?'hidden':'visible';
     try{history.replaceState(null,'','#'+(i+1))}catch(e){}
-    if(film&&!S[i].contains(film)){try{film.pause()}catch(e){}}
-    loops.forEach(function(v){
-      if(S[i].contains(v)){v.muted=true;if(v===reel)snd.textContent='Tap for sound';var p=v.play();if(p&&p.catch)p.catch(function(){})}
-      else{try{v.pause()}catch(e){}}
+    vids.forEach(function(v){
+      var here=S[i].contains(v);
+      if(v.hasAttribute('data-loop')){
+        if(here){v.muted=true;try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});label(v)}
+        else{try{v.pause()}catch(e){}}
+      }else if(!here){try{v.pause()}catch(e){}}
     });
     loadFrame(S[i]);loadFrame(S[i+1]);loadFrame(S[i+2]);
   }
   window.deckGo=show;window.deckLen=S.length;
-  document.getElementById('reelbox').addEventListener('click',function(e){
-    e.stopPropagation();
-    if(reel.paused){reel.muted=false;var p=reel.play();if(p&&p.catch)p.catch(function(){})}
-    else{reel.muted=!reel.muted}
-    snd.textContent=reel.muted?'Tap for sound':'Sound on';
+  [].forEach.call(document.querySelectorAll('.vid[data-tap]'),function(box){
+    var v=box.querySelector('video');
+    ['play','pause','volumechange'].forEach(function(ev){v.addEventListener(ev,function(){label(v)})});
+    box.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(v.paused){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.muted=!v.muted}
+      label(v);
+    });
   });
+  var viewer=document.getElementById('viewer'),vf=document.getElementById('vf');
+  function vOn(){return !!(viewer&&viewer.classList.contains('on'))}
+  function closeV(){viewer.classList.remove('on');vf.src='about:blank'}
+  if(viewer){
+    vf.addEventListener('load',function(){try{var st=vf.contentDocument.createElement('style');st.textContent='#cbar,.cbar,.concept,#concept{display:none!important}';vf.contentDocument.head.appendChild(st)}catch(e){}});
+    document.getElementById('vclose').addEventListener('click',function(e){e.stopPropagation();closeV()});
+    [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();vf.src=b.getAttribute('data-open');viewer.classList.add('on')})});
+  }
   bk.addEventListener('click',function(e){e.stopPropagation();show(i-1)});
   nx.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
   document.addEventListener('click',function(e){
-    if(Date.now()-swipeAt<450)return;
-    if(e.target.closest&&e.target.closest('a,button,video,iframe,#reelbox,.shot'))return;
+    if(vOn()||Date.now()-swipeAt<450)return;
+    if(e.target.closest&&e.target.closest(SKIP))return;
     if(e.clientX<window.innerWidth*0.28)show(i-1);else show(i+1);
   });
   var x0=null,y0=null;
   document.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
   document.addEventListener('touchend',function(e){
-    if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(x0===null||vOn())return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
     var tg=e.target&&e.target.closest?e.target:null;
     if(tg&&tg.closest('.shot'))return;
     if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.4){swipeAt=Date.now();show(i+(dx<0?1:-1));return}
-    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!(tg&&tg.closest('a,button,video,iframe,#reelbox,.vid'))){swipeAt=Date.now();if(t.clientX<window.innerWidth*0.28)show(i-1);else show(i+1)}
+    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!(tg&&tg.closest(SKIP))){swipeAt=Date.now();if(t.clientX<window.innerWidth*0.28)show(i-1);else show(i+1)}
   },{passive:true});
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(vOn()){if(e.key==='Escape')closeV();return}
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){e.preventDefault();show(i+1)}
     if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
   });
-  ['orchard','rings','return','london','chairs','summit','harvest'].forEach(function(n){var im=new Image();im.src='bg/'+n+'.jpg'});
+  (document.body.getAttribute('data-pre')||'').split(',').forEach(function(u){if(u){var im=new Image();im.src=u}});
   var h=parseInt((location.hash||'').slice(1),10);show(h>0?h-1:0);
 })();
 </script>
