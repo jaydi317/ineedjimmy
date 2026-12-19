@@ -39,12 +39,16 @@ a{color:var(--pink)}
 </style>
 </head>
 <body><div class="w">
-<h1>Claire's nail site: 3 mock-ups</h1>
+<h1>Sets by Claire: everything we made</h1>
 <p class="lead">A small site for friends and family: her nail photos, prices, a "request a set" form that goes to her dad, and a way to pay through his account. Now with Claire's real photos: 23 of her sets, cropped and brightened, with location data removed.</p>
 
-<h2>Pick one</h2>
+<div style="display:grid;gap:14px;margin:18px 0 6px">
+<a href="d/" style="display:block;background:#FF6FAE;color:#fff;text-decoration:none;border-radius:18px;padding:18px 20px;font-size:19px"><b style="font-size:24px">★ The new one: show this at the party</b><br>Design-your-own-nails hand (tap a nail, pick colors and art, save the picture), "dress up" cartoon Claire, the movie storyboard, her real sets. Best on a phone.</a>
+<a href="pick/" style="display:block;background:#FFE27A;color:#2A1A22;text-decoration:none;border:3px solid #2A1A22;border-radius:18px;padding:18px 20px;font-size:19px"><b style="font-size:24px">♡ Claire's pick page</b><br>Every logo, cartoon style, outfit, character, storyboard frame and script, with a heart on each. She taps what she loves and sends her picks to you.</a>
+</div>
+<h2>The first three mock-ups</h2>
 <div class="cards">
-  <a class="card pick" href="c/"><img src="shots/c-phone.png" alt="Mock-up C on a phone"><div><span class="badge">My pick</span><b>C. Link in bio</b><span>One phone column, like her Instagram or TikTok. Polaroid photos, sticker name. Feels like her, not a salon.</span></div></a>
+  <a class="card" href="c/"><img src="shots/c-phone.png" alt="Mock-up C on a phone"><div><b>C. Link in bio</b><span>One phone column, like her Instagram or TikTok. Polaroid photos, sticker name. Feels like her, not a salon.</span></div></a>
   <a class="card" href="b/"><img src="shots/b-phone.png" alt="Mock-up B on a phone"><div><b>B. Build your set</b><span>Tap set, length, shape and art; the price updates live. Best if people keep asking "how much?"</span></div></a>
   <a class="card" href="a/"><img src="shots/a-phone.png" alt="Mock-up A on a phone"><div><b>A. The press-on card</b><span>The top shows ten of her nails on a press-on card. Most polished, a bit more "brand."</span></div></a>
 </div>
@@ -76,8 +80,8 @@ a{color:var(--pink)}
 </div>
 <p><b>My pick overall:</b> Codex's cherry sticker (round 2, no. 3) as the main logo, with Codex's cherry press-on card (no. 2) as her profile picture. Both are bold, fun, and look like a real little brand without trying to be a salon.</p>
 
-<h2>Cartoon Claire + a Pixar-style short (in progress)</h2>
-<p>Gemini is making Claire as a 3D cartoon in 6 outfits plus a comic-sticker version. Codex is making the character models (Claire, her friend Maya, Dad) and storyboard pictures for a 40-second video: Maya's plain nails before the winter dance, she texts Claire, Claire makes a set with a little magic, hands it over on the porch, and everyone at the dance asks "who did your nails?". These will be added here when they're ready. Her dad should OK using her likeness before any of it goes on the live site.</p>
+<h2>Cartoon Claire + the "Who did your nails?" short</h2>
+<p>Done and on the pick page: Gemini made cartoon Claire in 6 outfits plus a comic sticker; Codex made the movie characters (Claire, her friend Maya, Dad, the press-on box) and all 5 storyboard frames. Astra wrote 3 voiceover scripts for Claire to record (Gemini's are coming). Nothing animated yet and no video credits spent. Her dad should OK her cartoon before the real site goes public.</p>
 
 <h2>Prices (friends-and-family)</h2>
 <table>
@@ -100,8 +104,9 @@ a{color:var(--pink)}
 
 <h2>Payments and booking (her dad's part)</h2>
 <ul>
-<li><b>Simplest:</b> Dad makes a free Stripe account and creates Payment Links (one per set, or "pay any amount"). We put the link on the site. Stripe takes 2.9% + 30¢ (about 88¢ on a $20 set).</li>
-<li><b>If he'd rather use PayPal:</b> a PayPal Business account works the same way (PayPal requires him, not Claire, to own it).</li>
+<li><b>Easiest (two separate research checks agreed):</b> Dad adds a free <b>Venmo business profile</b> to his own Venmo (Me → Personal → Create a business profile, about 15 minutes). Fee 1.9% + 10¢, so 58¢ on a $25 set. He gets a QR code to print and a link for her site, and Tap to Pay lets his iPhone take a card or Apple Pay from anyone without Venmo.</li>
+<li><b>Don't:</b> take sales as plain "friends" Venmo payments (against Venmo's rules) or through a Venmo Teen account (it can't take payment for goods).</li>
+<li><b>Backup:</b> Square's free plan if lots of buyers don't use Venmo (80¢ per tap, $1.13 per online link on $25). Stripe works too, but it's the hardest to set up.</li>
 <li><b>Calendar:</b> for friends and family, the "request a set" form texting her dad is enough. If it gets busy, Setmore's free plan adds a real booking calendar (dad owns the account; it must be 18+).</li>
 <li><b>Privacy built in:</b> first name only, her photo has its location data stripped, "Fishers area" only, no address or school, every booking goes to a parent first, and the page is hidden from Google.</li>
 </ul>
