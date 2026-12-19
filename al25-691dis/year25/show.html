@@ -73,6 +73,17 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 #viewer.on{display:block}
 #vf{width:100%;height:100%;border:0;display:block;background:#fff}
 #vclose{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:21;-webkit-appearance:none;appearance:none;background:rgba(14,14,15,.88);border:1px solid rgba(244,236,220,.5);color:#f4ecdc;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border-radius:99px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.fit{list-style:none;margin:0;padding:0}
+.fit li{display:flex;gap:calc(var(--u)*4);align-items:flex-start;padding:calc(var(--u)*3) 0;border-top:1px solid var(--line)}
+.fit i{font:600 calc(var(--u)*3)/1.6 var(--mono);color:var(--acc);font-style:normal}
+.fit span{display:block;font-size:calc(var(--u)*5);line-height:1.2}
+.fit .nm{font:600 calc(var(--u)*2.7)/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:calc(var(--u)*1.4);opacity:0;transition:opacity .4s}
+.shown .fit .nm{opacity:1}
+.shown .fit li.me .nm{color:var(--acc)}
+.shown .fit li.me span:first-child{color:var(--acc)}
+.creed p:not(.k){font-size:calc(var(--u)*4.7);line-height:1.32;margin:0 0 calc(var(--u)*3.2)}
+.creed p:last-of-type{margin-bottom:0}
+.creed .last{font-style:italic;color:var(--acc)}
 #bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:calc(var(--u)*88);max-width:92vw;display:flex;gap:3px;z-index:5;pointer-events:none}
 #bar i{flex:1;height:3px;border-radius:2px;background:rgba(244,236,220,.22)}
 #bar i.f{background:var(--ink)}
@@ -108,8 +119,21 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
   <p class="fine">Tap play. Sound on.</p>
 </div></section>
 
+<section class="sl"><div class="in">
+  <p class="k">The fitting</p>
+  <h2>Here’s how your category introduces itself. <em>Which one is yours?</em></h2>
+  <ul class="fit">
+    <li><i>A</i><div><span>#1 Stock Loan Lender</span><span class="nm">Stone Creek Global</span></div></li>
+    <li><i>B</i><div><span>More money. More liquidity.</span><span class="nm">Stock Loan Exchange</span></div></li>
+    <li><i>C</i><div><span>Liquidity Solutions for Shareholders</span><span class="nm">SLS Group</span></div></li>
+    <li class="me"><i>D</i><div><span>We provide non-recourse, equity-backed financing solutions</span><span class="nm">EquitiesFirst</span></div></li>
+  </ul>
+  <button class="fs" type="button" data-reveal>Show the names ›</button>
+  <p class="fine">Homepage opening lines as published, October 2026.</p>
+</div></section>
+
 <section class="sl bg" style="background-image:url(bg/crate.jpg);--pos:70% 50%"><div class="in">
-  <p class="k">Here is what you said</p>
+  <p class="k">Now, here is how you sound</p>
   <ul class="say">
     <li><q>They got three million bucks … and I got a hug from his wife and 1 percent of the transaction.</q><p class="rec"><b>2008</b>Indianapolis Business Journal</p></li>
     <li><q>We advise prospective borrowers to ask extensive questions about the lender’s track record in returning stock at the end of the term of the loan.</q><p class="rec"><b>2012</b>Your advice to borrowers</p></li>
@@ -166,6 +190,16 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
     <li><q>Six in ten of my clients come back.</q><p class="rec"><b>The record</b>Your October letter: “60% of our business is repeat business.”</p></li>
   </ul>
   <p class="closer">“Everything in life is possible.”<small>Your flag. Everest. May 2022.</small></p>
+</div></section>
+
+<section class="sl bg creed" style="background-image:url(bg/summit.jpg);--pos:78% 50%"><div class="in">
+  <p class="k">The new manifesto · A first draft, in your words</p>
+  <p>We believe in people who believe in what they built.</p>
+  <p>We started with one apple farm that needed a yes. We were paid with a hug and one percent. We’d make that deal again.</p>
+  <p>We have stood with our clients through every cycle: the dotcom bust, 2008, the pandemic. We are still here.</p>
+  <p>We lend against conviction, not around it. We start with respect. We are here to help. We are genuinely invested, because we grow when you do.</p>
+  <p>From Indianapolis to Dubai to Hong Kong, for the next twenty-five years and beyond: everything in life is possible.</p>
+  <p class="last">What you built is still the beginning.</p>
 </div></section>
 
 <section class="sl"><div class="in">
@@ -314,6 +348,7 @@ a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
     document.getElementById('vclose').addEventListener('click',function(e){e.stopPropagation();closeV()});
     [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();vf.src=b.getAttribute('data-open');viewer.classList.add('on')})});
   }
+  [].forEach.call(document.querySelectorAll('[data-reveal]'),function(b){b.addEventListener('click',function(ev){ev.stopPropagation();var sl=b.closest('.sl');var on=sl.classList.toggle('shown');b.textContent=on?'Hide the names ›':'Show the names ›'})});
   bk.addEventListener('click',function(e){e.stopPropagation();show(i-1)});
   nx.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
   document.addEventListener('click',function(e){
