@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Aquí le explicamos todo."><meta property="og:description" content="Website design for Dr. P. Dion Newton, D.C."><meta property="og:type" content="website"><meta property="og:url" content="https://ineedjimmy.com/drnewton/2/"><meta property="og:image" content="https://ineedjimmy.com/drnewton/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>Maqueta 2: Pynkerton Chiropractic Group</title>
+<meta name="description" content="Dr. P. Dion Newton, D.C., quiropráctico en la calle 52 y Keystone, Indianapolis. Primera cita paso a paso, en español y en inglés.">
+<meta name="theme-color" content="#C9B8EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h20v32H0z' fill='%23C9B8EE'/%3E%3Cpath d='M20 0h12v32H20z' fill='%23D3D58A'/%3E%3Cpath d='M9 25V7h7.5a6 6 0 0 1 0 12H13v6z' fill='%2335160B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Piazzolla:opsz,wght@8..30,700..900&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement,l;d.classList.add('js');
+try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('newton2-lang')}catch(e){}
+if(l==='en'){d.lang='en'}})();
+</script>
+<style>
+:root{
+  --lila:#C9B8EE;      /* the wall in his treatment room. Everything said in Spanish */
+  --oliva:#D3D58A;     /* olive, lifted. Everything said in English */
+  --piel:#6A2C12;      /* deep skin brown from the hands photo */
+  --tinta:#35160B;     /* the same brown, darkest: text */
+  --monte:#3B3D12;     /* the olive cloth in the photo */
+  --aire:#F6F2FD;      /* lilac, nearly white */
+  --voz:var(--lila);
+  --otra:var(--oliva);
+  --disp:"Piazzolla",Georgia,serif;
+  --text:"Alegreya Sans","Gill Sans",sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  --gap:clamp(42px,9vw,128px);
+}
+:root[lang=en]{--voz:var(--oliva);--otra:var(--lila)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:500 1.1875rem/1.42 var(--text);font-variant-numeric:lining-nums;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
+ol,ul{list-style:none}
+fieldset{border:0;min-width:0}
+h1,h2,h3,.riel button,.dir,.preg li,.di[lang=es] .t,.voz .g[lang=es],.dicho blockquote{word-spacing:.1em}
+h1,h2{font-family:var(--disp);font-weight:850;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(2.35rem,5vw,4.1rem);line-height:.98}
+h3{font-family:var(--disp);font-weight:800;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+button{font:inherit;color:inherit;cursor:pointer}
+.in{max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:60}
+.skip:focus{left:8px;top:8px}
+.nw{white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:60px;padding:10px 28px 8px;border:0;border-radius:16px;background:var(--tinta);color:#fff;font-weight:800;font-size:1.3125rem;line-height:1.15;text-decoration:none;text-align:center;transition:background-color .2s}
+.btn:hover{background:var(--piel)}
+.btn svg{width:1.1em;height:1.1em;flex:none;margin-top:-.12em}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:1.1875rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--voz);transition:background-color .5s}
+.top .in{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{font-family:var(--disp);font-weight:800;font-size:1.0625rem;line-height:1.02;letter-spacing:-.01em;text-decoration:none;margin-right:auto;padding-block:10px}
+.brand span{display:block}
+.top nav{display:none;gap:26px}
+.top nav a{font-weight:700;text-decoration:none;font-size:1.125rem;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+.idioma{display:flex;background:#fff;border-radius:14px;padding:3px;flex:none}
+.idioma button{min-height:44px;min-width:76px;padding:4px 13px 2px;border:0;border-radius:11px;background:none;font-weight:700;font-size:1.0625rem}
+.idioma button[aria-pressed=true]{background:var(--tinta);color:#fff}
+
+/* hero: he stands behind the counter, the words are on it */
+.hero{background:var(--voz);transition:background-color .5s;overflow:clip}
+.hero .in{position:relative}
+.hero h1{font-size:clamp(2rem,11.6vw,5.4rem);line-height:.92;letter-spacing:-.032em;padding-top:8px;white-space:nowrap}
+:root[lang=en] .hero h1{font-size:clamp(2rem,10.4vw,5rem)}
+.ancho{display:none}
+.quien{margin-top:10px;font-size:1.125rem;line-height:1.25}
+.quien b{font-weight:800}
+.retrato{position:relative;height:clamp(168px,calc(100svh - 556px),340px);margin-top:4px}
+.retrato img{position:absolute;top:2px;right:-26px;width:300px;max-width:none}
+.dicho{position:absolute;left:0;top:10px;width:136px;z-index:1}
+.dicho blockquote{font-family:var(--disp);font-weight:800;font-size:1.6rem;line-height:.98;letter-spacing:-.02em}
+.dicho p{font-size:1rem;line-height:1.2;margin-top:8px}
+.dicho p:empty{display:none}
+.dicho .tr{font-size:1.125rem;line-height:1.1}
+.mostrador{position:relative;z-index:2;background:var(--piel);color:#fff;padding-block:12px 4px}
+.mostrador .in{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.pareja{display:grid;gap:6px}
+.pareja>div{color:var(--tinta);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.pareja .pe{background:var(--lila);border-bottom-left-radius:4px}
+.pareja .pi{background:var(--oliva);border-bottom-right-radius:4px}
+.pareja .pe p{font-family:var(--disp);font-weight:850;letter-spacing:-.025em;word-spacing:.06em}
+.pareja .pi p{font-weight:800;letter-spacing:-.01em}
+.pareja>:first-child{padding:12px 16px 8px}
+.pareja>:first-child p{font-size:clamp(1.7rem,8.7vw,2.4rem);line-height:1}
+.pareja>:last-child{padding:6px 6px 6px 16px;min-height:56px}
+.pareja>:last-child p{font-size:1.3rem;line-height:1.05;text-wrap:balance}
+.pareja.larga>:first-child p{font-size:clamp(1.4rem,6.6vw,1.75rem);text-wrap:balance}
+:root[lang=en] .pareja .muestra{display:none}
+.pareja.cambia p{animation:crece .42s ease-out}
+.muestra{flex:none;position:relative;z-index:1;min-height:44px;padding:4px 14px 2px;border:0;border-radius:12px;background:var(--tinta);color:#fff;font-weight:700;font-size:1.0625rem;line-height:1.1;white-space:nowrap}
+.muestra:hover{background:var(--piel)}
+.donde{display:flex;gap:6px}
+.donde>*{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 8px 2px;border:2px solid #fff;border-radius:14px;background:none;color:#fff;font-weight:700;font-size:1.125rem;line-height:1.1;text-decoration:none;text-align:center;white-space:nowrap}
+.donde [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.mostrador .llama{display:grid}
+.mostrador .btn{background:#fff;color:var(--tinta);font-size:clamp(1.15rem,5.6vw,1.4rem);min-height:58px;padding-inline:12px;white-space:nowrap}
+.mostrador .btn:hover{background:var(--voz)}
+.mostrador .btn .num{display:none}
+.mostrador .links{display:flex;justify-content:space-between;gap:16px}
+.mostrador .lnk{min-height:44px;font-size:1.125rem}
+
+@media (max-height:740px) and (max-width:599px){.dicho blockquote{font-size:1.45rem}.dicho .tr{font-size:1rem}.dicho p{margin-top:6px;line-height:1.1}}
+
+/* the words, full screen, for the doctor */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--oliva);color:var(--tinta);overflow:hidden}
+.cara{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:var(--oliva)}
+.cara.doc{background:var(--lila);clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .42s cubic-bezier(.3,.8,.25,1),visibility .42s}
+dialog.responde .cara.doc{clip-path:inset(0);visibility:visible;transition:clip-path .42s cubic-bezier(.3,.8,.25,1)}
+.eco{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:12px 12px 10px var(--pad);font-size:1.3rem;font-weight:800;line-height:1.1}
+.yo .eco{background:var(--lila)}.doc .eco{background:var(--oliva)}
+.eco [lang=es]{font-family:var(--disp);letter-spacing:-.015em}
+.cierra{flex:none;min-height:48px;padding:4px 18px 2px;border:0;border-radius:12px;background:#fff;font-weight:700;font-size:1.125rem}
+.cierra:hover{background:var(--aire)}
+.centro{min-height:0;display:flex;align-items:center;padding:14px var(--pad)}
+.centro p{width:100%;min-width:0;font-weight:800;font-size:4rem;line-height:.95;letter-spacing:-.025em;text-wrap:balance;outline:0}
+.centro [lang=es]{font-family:var(--disp);font-weight:850;letter-spacing:-.03em;word-spacing:.06em}
+.pregs{padding:0 var(--pad) 24px;display:grid;gap:8px}
+.pregs .pide1{font-weight:700;font-size:1.1875rem;line-height:1.2;margin-bottom:2px}
+.pregs button{min-height:56px;font-size:1.25rem;width:100%;justify-content:flex-start;padding-inline:20px;text-align:left}
+.doc .pregs button{justify-content:center}
+@media (min-width:600px){.yo .pregs{grid-template-columns:repeat(3,1fr)}.pregs .pide1{grid-column:1/4}.yo .pregs button{justify-content:center;text-align:center;padding-inline:10px}.doc .pregs button{max-width:420px}.eco{padding-right:var(--pad);font-size:1.6rem}.pregs{padding-bottom:36px}}
+
+/* first visit: the signature */
+.cita{padding-block:var(--gap)}
+.cita .intro{margin-top:18px;max-width:34em}
+.riel{display:flex;gap:4px;margin-top:24px}
+.riel li{flex:1 1 auto}
+.riel button{width:100%;min-height:62px;border:0;border-radius:12px;background:var(--aire);font-family:var(--disp);font-weight:800;font-size:1.3rem;line-height:1.05;padding:7px 3px 4px;transition:background-color .25s,color .25s}
+.riel button b{display:block;font-weight:800}
+.riel .corto{font-family:var(--text);font-weight:700;font-size:1rem;letter-spacing:-.01em;word-spacing:0;white-space:nowrap}
+.riel .largo{display:none}
+.riel [aria-current]{background:var(--tinta);color:#fff}
+.pasos{display:grid;margin-top:20px;touch-action:pan-y}
+.pasos>li{min-width:0;display:flex;flex-direction:column}
+.js .pasos>li{grid-area:1/1;visibility:hidden;opacity:0}
+.js .pasos>li.on{visibility:visible;opacity:1;animation:entra .38s cubic-bezier(.2,.75,.25,1)}
+.pasos>li+li{margin-top:56px}.js .pasos>li+li{margin-top:0}
+@keyframes entra{from{opacity:0;transform:translateX(calc(var(--dir,1)*36px))}}
+.pasos h3{font-size:1.72rem}
+.pasos h3 i{font-style:normal}
+.pasos .que{margin-top:8px;max-width:33em}
+.puede{font-weight:800;margin-top:auto;padding-top:10px}
+.par{display:flex;flex-direction:column;gap:8px;height:380px;margin-top:8px}
+.di{position:relative;flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;border:0;padding:14px 18px 12px;border-radius:26px;transition:flex-grow .42s cubic-bezier(.3,.8,.25,1);overflow:hidden}
+.di[lang=es]{background:var(--lila);border-bottom-left-radius:4px}
+.di[lang=en]{background:var(--oliva);border-bottom-right-radius:4px}
+.par.mide .di{transition:none}
+.di .t{display:block;font-size:1.375rem;line-height:1.08}
+.di[lang=es] .t{font-family:var(--disp);font-weight:800;letter-spacing:-.02em}
+.di[lang=en] .t{font-weight:800;letter-spacing:-.01em}
+.di .pie{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:1rem;font-weight:700;line-height:1.2}
+.cubre{position:absolute;inset:0;border:0;background:none;border-radius:inherit;width:100%}
+.cubre:focus-visible{outline-offset:-6px;border-radius:22px}
+.di[data-g]{flex-grow:2.25}
+.di[data-g] .t{font-size:var(--g,clamp(2.1rem,10.2vw,2.75rem));line-height:.98}
+.par.cambia .t{animation:crece .42s ease-out}
+@keyframes crece{0%,25%{opacity:0}}
+.mover{display:none}
+.js .mover{display:flex;gap:8px;margin-top:14px}
+.mover button,.mover a{min-height:60px}
+.atras{flex:none;border:0;border-radius:16px;background:var(--aire);padding:8px 14px 6px;font-weight:700}
+.atras[disabled]{opacity:.45;cursor:default}
+.mover .btn{flex:1;font-size:1.125rem;padding-inline:8px}
+[hidden]{display:none!important}
+
+/* speech blocks elsewhere */
+.voz{border-radius:24px;overflow:hidden;color:var(--tinta)}
+.voz[data-l=es]{border-bottom-left-radius:4px}
+.voz[data-l=en]{border-bottom-right-radius:4px}
+.voz>div{padding:15px 20px 13px}
+.voz .es{background:var(--lila)}
+.voz .en{background:var(--oliva)}
+.voz blockquote,.voz .tr p{font-size:1.4rem;line-height:1.14}
+.voz [lang=es]{font-family:var(--disp);font-weight:750;letter-spacing:-.015em;word-spacing:.08em}
+.voz [lang=en]{font-weight:700}
+.voz .tr p{font-size:1.25rem;line-height:1.18}
+.voz .tr b{font:800 1.125rem/1 var(--text);letter-spacing:0;word-spacing:0;margin-right:.35em}
+.voz .tr+div blockquote{font-size:1.125rem;line-height:1.25}
+.voz .f{margin-top:6px;font-size:1rem;line-height:1.25;font-weight:700}
+:root[lang=es] .voz[data-l=es] .tr,:root[lang=en] .voz[data-l=en] .tr{display:none}
+:root[lang=es] .voz[data-l=es] blockquote,:root[lang=en] .voz[data-l=en] blockquote{font-size:1.35rem;line-height:1.14}
+.voz+.voz{margin-top:10px}
+
+/* family */
+.familia .foto{margin-inline:calc(var(--pad)*-1)}
+.familia .foto img{width:100%;aspect-ratio:1/.67;object-fit:cover;object-position:62% 8%}
+.familia figcaption{padding:12px var(--pad) 0;font-size:1.0625rem;line-height:1.35}
+.familia h2{margin-top:30px}
+.gente{margin-top:22px;display:grid;gap:22px}
+.gente h3{font-size:1.5rem;margin-bottom:10px}
+.familia{padding-bottom:var(--gap)}
+
+/* cost */
+.costo{background:var(--piel);color:#fff}
+.costo .foto img{width:100%;aspect-ratio:1/.5;object-fit:cover;object-position:50% 74%}
+.costo .txt{padding:36px var(--pad) 44px}
+.costo .txt>p{margin-top:18px;max-width:31em}
+.costo .preg{margin-top:26px;display:grid;gap:20px}
+.costo .preg li{font-family:var(--disp);font-weight:750;font-size:1.65rem;line-height:1.08;letter-spacing:-.015em;color:var(--voz);transition:color .5s;text-wrap:balance}
+.costo .btn{margin-top:32px;background:#fff;color:var(--tinta)}
+.costo .btn:hover{background:var(--voz)}
+
+/* him */
+.el{padding-block:var(--gap)}
+.logros{margin-top:24px;border-bottom:3px solid var(--tinta)}
+.tit{margin-top:22px;font-family:var(--text);font-weight:800;font-size:1.3rem;letter-spacing:0;word-spacing:0}
+.tit+.logros{margin-top:10px}
+.logros li{border-top:3px solid var(--tinta);padding:11px 0 7px;font-family:var(--disp);font-weight:850;font-size:clamp(1.4rem,6.3vw,1.9rem);line-height:1;letter-spacing:-.025em;word-spacing:.08em;text-wrap:balance}
+.el .bio{margin-top:20px;max-width:35em}
+.video{margin-top:26px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(var(--voz) 0 58%,var(--otra) 58%);transition:background-color .5s;display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:14px;padding:24px 22px 22px}
+.video h3{grid-column:1/3;font-weight:850;font-size:clamp(2.7rem,12.4vw,3.4rem);line-height:.9;letter-spacing:-.035em}
+.video .pronto{align-self:end;font-weight:800;font-size:1.3rem;line-height:1.12}
+.video figure{margin-top:14px}
+.video img{border-radius:18px 18px 4px 18px;width:100%;border:4px solid #fff}
+.video figcaption{font-size:1rem;line-height:1.2;margin-top:6px}
+
+/* crash */
+.choque{background:var(--monte);color:#fff;padding-block:var(--gap)}
+.choque ol{margin-top:28px;display:grid;gap:22px;counter-reset:c}
+.choque ol,.choque li{align-content:start}
+.choque li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;column-gap:10px}
+.choque li::before{content:counter(c);font-family:var(--disp);font-weight:850;font-size:2.6rem;line-height:.9;color:var(--oliva);grid-row:1/3}
+.choque h3{font-size:1.55rem}
+.choque li p{margin-top:6px}
+.choque ol+.lado{margin-top:32px}
+.choque .btn{background:#fff;color:var(--tinta);margin-top:28px;width:100%}
+.choque .btn:hover{background:var(--oliva)}
+
+/* form */
+.pide{background:var(--voz);transition:background-color .5s;padding-block:var(--gap)}
+.pide .sub{margin-top:16px;max-width:30em}
+form{margin-top:26px;display:grid;gap:22px}
+legend{font-weight:800;font-size:1.25rem;padding:0;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;display:block}
+.ops input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:50px;padding:6px 18px 4px;border-radius:14px;background:#fff;font-weight:700}
+.ops input:checked+span{background:var(--tinta);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+.campos{display:grid;gap:18px}
+.campos label{font-weight:800;font-size:1.25rem;display:block;margin-bottom:8px}
+.campos input{width:100%;height:58px;border:2px solid var(--tinta);border-radius:14px;background:#fff;color:var(--tinta);font:500 1.25rem var(--text);padding:2px 16px 0}
+.err{font-weight:700;margin-top:8px;color:#7A1010}
+.listo{background:#fff;border-radius:24px;padding:26px 24px;margin-top:32px}
+.listo h3{font-size:1.7rem}
+.listo p{margin-top:10px}
+
+/* visit + questions */
+.venga{padding-block:var(--gap);display:grid;gap:64px}
+.dir{font-family:var(--disp);font-weight:750;font-size:1.65rem;line-height:1.12;letter-spacing:-.015em;margin-top:20px;font-style:normal}
+.venga .ref{margin-top:12px;max-width:26em}
+table{border-collapse:collapse;margin-top:24px;width:100%;max-width:500px;font-variant-numeric:lining-nums tabular-nums}
+caption{text-align:left;font-weight:800;font-size:1.25rem;padding-bottom:8px}
+th,td{text-align:left;vertical-align:top;padding:10px 0 8px;border-top:2px solid var(--aire);line-height:1.3;font-weight:500}
+th{font-weight:700;width:56%;padding-right:20px}
+.venga .btn{margin-top:26px}
+.dudas h2{font-size:clamp(2.1rem,3.6vw,3rem)}
+details{border-top:2px solid var(--tinta)}
+details:last-child{border-bottom:2px solid var(--tinta)}
+.dudas .lista{margin-top:24px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:14px 0 12px;font-weight:800;font-size:1.3rem;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;height:22px;flex:none;transition:transform .25s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 0 22px;max-width:36em}
+
+footer{background:var(--tinta);color:#fff;padding-block:52px 40px}
+footer .fin{font-family:var(--disp);font-weight:850;font-size:clamp(2.3rem,6vw,4.6rem);line-height:.95;letter-spacing:-.03em}
+footer .fin a{text-decoration:none}
+footer .fin a:hover{text-decoration:underline}
+footer p{margin-top:16px;max-width:44em}
+footer p:not(.fin) a{display:inline-block;padding-block:10px;margin-block:-10px}
+footer .chico{font-size:1rem}
+.rev{margin-top:18px;min-height:44px;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;font-size:1rem;color:#fff}
+
+.barra{position:fixed;inset:auto 0 0;z-index:45;display:grid;grid-template-columns:1.25fr 1fr 1fr;background:var(--tinta);color:#fff;padding-bottom:env(safe-area-inset-bottom);transition:transform .28s ease-out,visibility .28s}
+.barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;font-weight:700;text-decoration:none;font-size:1.0625rem;line-height:1.1}
+.barra a:first-child{background:#fff;color:var(--tinta);font-weight:800;box-shadow:inset 0 2px 0 var(--tinta)}
+.barra a:focus-visible{outline-color:currentColor;outline-offset:-5px}
+.barra svg{width:22px;height:22px}
+.barra.baja{transform:translateY(105%);visibility:hidden}
+footer{padding-bottom:88px}
+
+@media (max-width:374px){
+  .idioma button{min-width:68px;padding-inline:8px}
+  .brand{font-size:.95rem}
+  .retrato img{width:262px;right:-30px}
+  .dicho{width:118px}.dicho blockquote{font-size:1.4rem}
+  .donde{gap:4px}.donde>*{padding-inline:5px;font-size:1.0625rem}
+  .di .t{font-size:1.2rem}
+  .riel{gap:3px}.riel button{padding-inline:1px}.riel .corto{letter-spacing:-.03em}
+}
+@media (max-width:350px){.donde>*{white-space:normal}.riel .corto{white-space:normal}.mostrador .btn{font-size:1.2rem;padding-inline:10px}.pareja>:last-child p{font-size:1.15rem}.mostrador .lnk{font-size:1rem}}
+@media (min-width:600px) and (max-width:959px){
+  .retrato{height:clamp(300px,calc(100svh - 600px),460px)}.retrato img{width:400px;right:20px}
+  .dicho{width:210px}.dicho blockquote{font-size:2.3rem}
+  .gente{grid-template-columns:1fr 1fr}
+  .familia .foto img,.costo .foto img{aspect-ratio:16/10}
+  .choque .btn{width:auto}
+  .video{grid-template-columns:1fr 200px}
+}
+@media (min-width:960px){
+  footer{padding-bottom:48px}
+  body{font-size:1.3125rem}
+  .barra{display:none}
+  .top .in{min-height:76px}
+  .top nav{display:flex}
+  .brand{font-size:1.25rem}
+  .hero{display:flex;flex-direction:column;height:clamp(600px,calc(100svh - 76px),860px)}
+  .hero>.in{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center}
+  .hero h1,:root[lang=en] .hero h1{font-size:clamp(4.6rem,min(9.1vw,15svh),9rem);line-height:.86;letter-spacing:-.034em;padding-top:0;position:relative;z-index:2}
+  .ancho{display:inline}
+  .quien{font-size:1.5rem;margin-top:34px}
+  .retrato{position:absolute;inset:0 var(--pad) 0 auto;width:40%;height:auto;margin:0}
+  .retrato img{top:16px;right:auto;left:0;height:118%;width:auto}
+  .hero .dicho{left:auto;right:0;top:7%;width:176px}
+  .dicho blockquote{font-size:2.1rem}
+  .dicho p{font-size:1.125rem}
+  .mostrador{padding-block:24px 26px}
+  .mostrador .in{width:100%;grid-template-columns:minmax(0,1fr) auto;gap:14px 48px;align-items:center}
+  .pareja{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+  .pareja>div{border-radius:22px}
+  .pareja>:first-child{padding:18px 26px 12px;min-height:80px}
+  .pareja>:first-child p{font-size:clamp(1.8rem,2.9vw,2.7rem)}
+  .pareja.larga>:first-child p{font-size:clamp(1.35rem,1.95vw,1.75rem)}
+  .pareja>:last-child{padding:10px 14px 10px 22px}
+  .pareja>:last-child p{font-size:1.6rem}
+  .pareja.larga>:last-child p{font-size:1.35rem}
+  .donde{grid-column:1;grid-row:2;gap:8px}
+  .donde>*{flex:0 1 auto;padding-inline:22px}
+  .donde>*:hover{background:#fff;color:var(--tinta)}
+  .mostrador .llama{grid-column:2;grid-row:1/3;gap:6px;width:348px}
+  .mostrador .btn{font-size:1.6rem;min-height:84px;padding-inline:12px}
+  .mostrador .btn.dos{font-size:1.3rem;flex-wrap:wrap;gap:0 .5em;align-content:center}
+  .mostrador .btn.dos .num{display:block;flex:0 0 100%;font-size:1.25rem;font-weight:700}
+
+  .cita .in{display:grid;grid-template-columns:minmax(280px,4fr) 8fr;column-gap:64px;align-items:stretch}
+  .cita .cab{grid-column:1/3;display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}
+  .cita .cab h2{font-size:clamp(3.6rem,5.8vw,5.4rem)}
+  .cita .intro{margin:0 0 8px}
+  .riel{flex-direction:column;gap:4px;margin-top:56px}
+  .riel li{flex:none}
+  .riel button{display:flex;gap:16px;align-items:baseline;text-align:left;background:none;min-height:64px;padding:14px 20px 10px;font-size:1.55rem;line-height:1.1;letter-spacing:-.015em}
+  .riel .corto{display:none}.riel .largo{display:inline}
+  .riel button b{min-width:.8em}
+  .riel button:hover{background:var(--aire)}
+  .riel [aria-current],.riel [aria-current]:hover{background:var(--tinta)}
+  .cita .escena{margin-top:56px;min-width:0}
+  .pasos{margin-top:0}
+  .pasos h3{font-size:2.5rem}
+  .par{flex-direction:row;height:430px;gap:10px;margin-top:14px}
+  .di{padding:26px 28px 22px;border-radius:34px}
+  .di .t{font-size:1.6rem}
+  .di .pie{font-size:1.125rem}
+  .di[data-g] .t{font-size:var(--g,clamp(3rem,4.3vw,3.9rem));line-height:.96}
+  .mover .btn{flex:0 1 auto;padding-inline:28px;font-size:1.25rem}.atras{padding-inline:22px}
+
+  .familia{padding-top:var(--gap)}
+  .familia .in{display:grid;grid-template-columns:7fr 6fr;column-gap:72px;align-items:end}
+  .familia .in>div{display:contents}
+  .familia .foto{margin:0 0 0 calc(var(--pad)*-1 - max(0px,(100vw - 1360px)/2))}
+  .familia figcaption{padding-left:calc(var(--pad) + max(0px,(100vw - 1360px)/2))}
+  .familia .foto img{aspect-ratio:1/.72;border-radius:0 34px 34px 0;object-position:50% 25%}
+  .familia h2{margin:0 0 64px;font-size:clamp(3.2rem,5vw,4.8rem)}
+  .gente{grid-column:1/3;grid-template-columns:1fr 1fr;gap:44px 28px;margin-top:56px}
+  .gente h3{font-size:1.85rem}
+  .voz>div{padding:20px 28px 16px}.voz .tr p,:root[lang=es] .voz[data-l=es] blockquote,:root[lang=en] .voz[data-l=en] blockquote{font-size:1.6rem}
+  .voz .tr+div blockquote{font-size:1.25rem}.voz .f{font-size:1.125rem}.voz .tr b{font-size:1.25rem}
+
+  .costo{display:grid;grid-template-columns:5fr 7fr}
+  .costo .foto{position:relative}
+  .costo .foto img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:50% 60%}
+  .costo .txt{padding:112px var(--pad) 112px clamp(40px,6vw,96px)}
+  .costo .preg li{font-size:2.35rem;max-width:17em}
+
+  .el h2{font-size:clamp(3.4rem,5.8vw,5.4rem);max-width:13em}
+  .el .in{display:grid;grid-template-columns:7fr 5fr;column-gap:72px;align-items:start}
+  .el h2{grid-column:1/3;max-width:none}.el h2 span{display:block}
+  .logros{margin-top:48px}
+  .logros li{font-size:clamp(2rem,3.25vw,3rem);padding:16px 0 11px}
+  .tit{font-size:1.6rem;margin-top:36px}.tit+.logros{margin-top:14px}
+  .el .bio{margin-top:28px}
+  .video{margin-top:48px;grid-template-columns:minmax(0,1fr) clamp(140px,14vw,200px);padding:36px 34px 32px;column-gap:22px}
+  .video h3{font-size:clamp(3.4rem,5.2vw,4.9rem)}
+  .video .pronto{font-size:1.65rem}
+  .video figure{margin-top:28px}
+
+  .choque .in{display:grid;grid-template-columns:7fr 5fr;column-gap:80px}
+  .choque h2{grid-column:1/3}
+  .choque ol{margin-top:48px;gap:60px}
+  .choque li{grid-template-columns:72px 1fr}
+  .choque li::before{font-size:4rem;line-height:.8}
+  .choque h3{font-size:2.3rem}
+  .choque ol+.lado{align-self:end;margin-top:48px}
+  .choque .btn{width:auto}
+
+  .pide .in{display:grid;grid-template-columns:5fr 7fr;column-gap:80px;align-items:start}
+  form,.listo{margin-top:0}
+  .campos{grid-template-columns:1fr 1fr}
+  form .btn{justify-self:start;padding-inline:40px}
+  .venga{grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+  .dir{font-size:2rem}
+  .venga h2{font-size:clamp(2.8rem,4vw,3.6rem)}
+}
+@media (min-width:960px) and (max-width:1239px){.mostrador .in{column-gap:24px}.mostrador .btn{font-size:1.25rem;padding-inline:18px}.pareja>:last-child{padding-left:14px}.pareja>:last-child p,.pareja.larga>:last-child p{font-size:1.2rem}.mostrador .llama{width:270px}.mostrador .btn.dos{font-size:1.125rem;padding-inline:6px}.mostrador .links{gap:10px}.mostrador .lnk{font-size:1.0625rem}.muestra{white-space:normal;max-width:6.4em}.top nav a:nth-child(n+3){display:none}.retrato img{left:auto;right:0}.hero .dicho{right:auto;left:-112px;top:7%;width:160px}.dicho blockquote{font-size:1.8rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:374px){.donde>*{font-size:1rem;padding-inline:4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cita" data-i="skip">Ir a la primera cita</a>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#inicio"><span>Pynkerton</span><span>Chiropractic Group</span></a>
+  <nav data-a="aria-label:nav" aria-label="Secciones"><a href="#cita" data-i="n1">La primera cita</a><a href="#choque" data-i="n3">Si tuvo un choque</a><a href="#familia" data-i="n2">Para la familia</a><a href="#visita" data-i="n4">Horario y dirección</a></nav>
+  <div class="idioma" role="group" data-a="aria-label:langlabel" aria-label="Idioma de la página">
+    <button type="button" data-lang="es" lang="es" aria-pressed="true">Español</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="in">
+  <h1><span data-i="h1a">Aquí le</span><br><span data-i="h1b">explicamos</span> <br class="ancho"><span data-i="h1c">todo.</span></h1>
+  <p class="quien"><b data-i="who">Dr. P. Dion Newton, D.C., quiropráctico</b><br><span data-i="dice">Le dice qué encontró. Usted decide.</span><br><span data-i="where">Calle 52 y Keystone, Indianapolis</span></p>
+  <div class="retrato">
+    <figure class="dicho" data-l="es">
+      <blockquote lang="es">“te explica muy bien”</blockquote>
+      <p class="tr" data-i="q0tr"></p>
+      <p data-i="rating">4.6 de 5 en Google, 232 reseñas</p>
+    </figure>
+    <img src="img/dr-newton.webp" width="1182" height="1874" fetchpriority="high" data-a="alt:altdoc" alt="El Dr. Newton de frente, sonriendo, con uniforme azul marino y las manos cruzadas">
+  </div>
+</div>
+<div class="mostrador dark"><div class="in">
+  <div class="pareja" id="pareja" aria-live="polite">
+    <div class="pe"><p lang="es">Me duele aquí.</p></div>
+    <div class="pi"><p lang="en">It hurts here.</p><button type="button" class="muestra" data-i="agranda">Mostrar al doctor</button></div>
+  </div>
+  <div class="donde" role="group" data-a="aria-label:donde" aria-label="¿Qué le pasa?">
+    <button type="button" aria-pressed="false" data-d="0" data-i="d_e">La espalda</button><button type="button" aria-pressed="false" data-d="1" data-i="d_c">El cuello</button><button type="button" aria-pressed="false" data-d="2" data-i="d_x">Tuve un choque</button>
+  </div>
+  <div class="llama" id="ctah">
+    <a class="btn" href="tel:+13172577463"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 2.500 9.900 3l1.300 4.700-2.300 2a13 13 0 0 0 5.400 5.400l2-2.300 4.700 1.300.5 3.300c0 2-1.600 3.600-3.600 3.600C9.800 21 3 14.200 3 6.100c0-2 1.600-3.600 3.600-3.600z"/></svg><span id="llamatxt" data-i="call1">Llamar (317) 257-7463</span><span class="num">(317) 257-7463</span></a>
+    <div class="links"><a class="lnk" href="https://app.acuityscheduling.com/schedule.php?owner=21699483" target="_blank" rel="noopener" data-i="book">Hacer cita en línea</a><a class="lnk" href="#choque" id="achoque" data-i="quehacer">Choque: qué hacer</a></div>
+  </div>
+</div></div></section>
+
+<section class="cita" id="cita" aria-labelledby="citah"><div class="in">
+  <div class="cab">
+    <h2 id="citah" data-i="cith">La primera cita, paso a paso</h2>
+    <p class="intro"><span data-i="citp">Parte de nuestro equipo habla español. Y con el doctor, muéstrele su frase: él puede preguntarle en español con un toque.</span></p>
+  </div>
+  <ol class="riel" data-a="aria-label:rail" aria-label="Pasos de la primera cita"><li><button type="button" aria-label="Paso 1 de 5: El doctor le escucha" aria-current="step"><b>1</b> <span class="corto" data-i="r1">Escucha</span><span class="largo" data-i="s1">El doctor le escucha</span></button></li><li><button type="button" aria-label="Paso 2 de 5: El doctor le revisa"><b>2</b> <span class="corto" data-i="r2">Revisa</span><span class="largo" data-i="s2">El doctor le revisa</span></button></li><li><button type="button" aria-label="Paso 3 de 5: Rayos X, si hacen falta"><b>3</b> <span class="corto" data-i="r3">Rayos X</span><span class="largo" data-i="s3">Rayos X, si hacen falta</span></button></li><li><button type="button" aria-label="Paso 4 de 5: El doctor le explica"><b>4</b> <span class="corto" data-i="r4">Explica</span><span class="largo" data-i="s4">El doctor le explica</span></button></li><li><button type="button" aria-label="Paso 5 de 5: Usted decide"><b>5</b> <span class="corto" data-i="r5">Decide</span><span class="largo" data-i="s5">Usted decide</span></button></li></ol>
+  <div class="escena">
+    <ol class="pasos">
+      <li class="on"><h3 data-i="s1">El doctor le escucha</h3><p class="que" data-i="p1">Primero, su historia: qué le duele, desde cuándo y qué le cuesta trabajo hacer.</p><p class="puede" data-i="puede">Usted puede decir:</p>
+        <div class="par"><div class="di" lang="es" data-g><button type="button" class="cubre" aria-pressed="true" aria-label="Me duele aquí. Empezó hace dos semanas."></button><span class="t">Me duele aquí. Empezó hace dos semanas.</span><span class="pie"><span>Español</span></span></div><div class="di" lang="en"><button type="button" class="cubre" aria-pressed="false" aria-label="It hurts here. It started two weeks ago."></button><span class="t">It hurts here. It started two weeks ago.</span><span class="pie"><span>English</span><button type="button" class="muestra" data-i="agranda">Mostrar al doctor</button></span></div></div></li>
+      <li><h3 data-i="s2">El doctor le revisa</h3><p class="que" data-i="p2">Examen ortopédico, neurológico y quiropráctico: huesos, nervios y columna.</p><p class="puede" data-i="puede">Usted puede decir:</p>
+        <div class="par"><div class="di" lang="es" data-g><button type="button" class="cubre" aria-pressed="true" aria-label="Cuando me muevo así, me duele más."></button><span class="t">Cuando me muevo así, me duele más.</span><span class="pie"><span>Español</span></span></div><div class="di" lang="en"><button type="button" class="cubre" aria-pressed="false" aria-label="When I move like this, it hurts more."></button><span class="t">When I move like this, it hurts more.</span><span class="pie"><span>English</span><button type="button" class="muestra" data-i="agranda">Mostrar al doctor</button></span></div></div></li>
+      <li><h3 data-i="s3">Rayos X, si hacen falta</h3><p class="que" data-i="p3">A veces se toman, a veces no. Si está o podría estar embarazada, dígalo antes.</p><p class="puede" data-i="puede">Usted puede decir:</p>
+        <div class="par"><div class="di" lang="es" data-g><button type="button" class="cubre" aria-pressed="true" aria-label="¿Por qué necesito rayos X?"></button><span class="t">¿Por qué necesito rayos X?</span><span class="pie"><span>Español</span></span></div><div class="di" lang="en"><button type="button" class="cubre" aria-pressed="false" aria-label="Why do I need an X‑ray?"></button><span class="t">Why do I need an X‑ray?</span><span class="pie"><span>English</span><button type="button" class="muestra" data-i="agranda">Mostrar al doctor</button></span></div></div></li>
+      <li><h3 data-i="s4">El doctor le explica</h3><p class="que" data-i="p4">Le dice qué encontró y qué plan propone. Si algo no quedó claro, pregunte otra vez.</p><p class="puede" data-i="puede">Usted puede decir:</p>
+        <div class="par"><div class="di" lang="es" data-g><button type="button" class="cubre" aria-pressed="true" aria-label="¿Me lo puede explicar otra vez, más despacio?"></button><span class="t">¿Me lo puede explicar otra vez, más despacio?</span><span class="pie"><span>Español</span></span></div><div class="di" lang="en"><button type="button" class="cubre" aria-pressed="false" aria-label="Could you explain it again, more slowly?"></button><span class="t">Could you explain it again, more slowly?</span><span class="pie"><span>English</span><button type="button" class="muestra" data-i="agranda">Mostrar al doctor</button></span></div></div></li>
+      <li><h3 data-i="s5">Usted decide</h3><p class="que" data-i="p5">Pregunte cuántas visitas son y cuánto cuestan. Háblelo en casa. La decisión es suya.</p><p class="puede" data-i="puede">Usted puede decir:</p>
+        <div class="par"><div class="di" lang="es" data-g><button type="button" class="cubre" aria-pressed="true" aria-label="¿Cuánto me va a costar? Quiero pensarlo antes de empezar."></button><span class="t">¿Cuánto me va a costar? Quiero pensarlo antes de empezar.</span><span class="pie"><span>Español</span></span></div><div class="di" lang="en"><button type="button" class="cubre" aria-pressed="false" aria-label="How much will it cost me? I want to think it over before I start."></button><span class="t">How much will it cost me? I want to think it over before I start.</span><span class="pie"><span>English</span><button type="button" class="muestra" data-i="agranda">Mostrar al doctor</button></span></div></div></li></ol>
+    <div class="mover">
+      <button type="button" class="atras" data-i="prev" disabled>Anterior</button>
+      <button type="button" class="btn sig"></button>
+      <a class="btn fin" href="tel:+13172577463" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 2.500 9.900 3l1.300 4.700-2.300 2a13 13 0 0 0 5.400 5.400l2-2.300 4.700 1.300.5 3.300c0 2-1.600 3.600-3.600 3.600C9.800 21 3 14.200 3 6.100c0-2 1.600-3.600 3.600-3.600z"/></svg><span data-i="stepcall">Llamar para mi cita</span></a>
+    </div>
+    <p class="sr" aria-live="polite" id="aviso"></p>
+  </div>
+</div></section>
+
+<section class="choque dark" id="choque" aria-labelledby="chh"><div class="in">
+  <h2 id="chh" data-i="chh">¿Tuvo un choque? Haga esto primero.</h2>
+  <ol>
+    <li><h3 data-i="c1">Si es una emergencia, llame al 911</h3><p data-i="c1p">O vaya directo a la sala de emergencias. Lo demás puede esperar.</p></li>
+    <li><h3 data-i="c2">Anote lo que siente</h3><p data-i="c2p">Qué le duele y qué día empezó, aunque le parezca poca cosa.</p></li>
+    <li><h3 data-i="c3">Llámenos y díganos que fue un choque</h3><p data-i="c3p">Traiga los papeles del accidente, si los tiene.</p></li>
+  </ol>
+  <div class="lado">
+    <figure class="voz" data-l="en"><div class="tr es"><p lang="es"><b data-i="trad">Traducción:</b>Me chocó un conductor borracho… Supo exactamente qué hacer. ¡Lo recomiendo mucho!</p></div><div class="en"><blockquote lang="en">“I got hit by a drunk driver… Knew exactly what to do. I highly recommend!”</blockquote><p class="f" data-i="q4f">Reseña en Google, noviembre de 2020</p></div></figure>
+    <figure class="voz" data-l="en"><div class="tr es"><p lang="es"><b data-i="trad">Traducción:</b>El Dr. Newton ha hecho un trabajo extraordinario ayudándome a recuperarme de mi accidente</p></div><div class="en"><blockquote lang="en">“Dr. Newton has done an outstanding job in assisting me in recovering from my accident”</blockquote><p class="f" data-i="q7f">Reseña en Google, mayo de 2023</p></div></figure>
+    <a class="btn" href="tel:+13172577463"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 2.500 9.900 3l1.300 4.700-2.300 2a13 13 0 0 0 5.400 5.400l2-2.300 4.700 1.300.5 3.300c0 2-1.600 3.600-3.600 3.600C9.800 21 3 14.200 3 6.100c0-2 1.600-3.600 3.600-3.600z"/></svg><span data-i="chcall">Llamar por un choque</span></a>
+  </div>
+</div></section>
+
+<section class="familia" id="familia" aria-labelledby="famh"><div class="in">
+  <figure class="foto"><img src="img/estiramiento.jpg" width="1500" height="1253" loading="lazy" data-a="alt:altst" alt="El Dr. Newton estira la pierna de una paciente acostada boca abajo en la camilla"><figcaption data-i="capst">Estiramiento asistido: el doctor mueve la pierna por usted. También hace ajustes quiroprácticos.</figcaption></figure>
+  <div>
+    <h2 id="famh" data-i="famh">Para su esposo, para usted y los niños</h2>
+    <ul class="gente">
+      <li data-o="es"><h3 data-i="g1">Dolor de espalda</h3><figure class="voz" data-l="es"><div class="tr en"><p lang="en"><b data-i="trad">Traducción:</b>Very professional, and it really helped my back problem</p></div><div class="es"><blockquote lang="es">“Muy profesional y de verdade ayudo a mi problema de espalda…”</blockquote><p class="f" data-i="q1f">Reseña en Google, julio de 2026</p></div></figure></li>
+      <li data-o="es"><h3 data-i="g4">Buen trato</h3><figure class="voz" data-l="es"><div class="tr en"><p lang="en"><b data-i="trad">Traducción:</b>Excellent care. I felt comfortable after the visit. The doctor, 10/10</p></div><div class="es"><blockquote lang="es">“Excelente atención. Me sentí confortable después de la consulta. El doctor 10/10”</blockquote><p class="f" data-i="q5f">Reseña en Google, mayo de 2024</p></div></figure><figure class="voz" data-l="es"><div class="tr en"><p lang="en"><b data-i="trad">Traducción:</b>they always greet you with a smile</p></div><div class="es"><blockquote lang="es">“siempre te reciben con una sonrisa”</blockquote><p class="f" data-i="q6f">Reseña en Google, agosto de 2024</p></div></figure></li>
+      <li data-o="en"><h3 data-i="g2">El embarazo, y después los hijos</h3><figure class="voz" data-l="en"><div class="tr es"><p lang="es"><b data-i="trad">Traducción:</b>¡Es un gran doctor! ¡Me atendió durante todo mi embarazo! ¡Y ahora nos atiende a mí y a mis hijos!</p></div><div class="en"><blockquote lang="en">“He’s a great Doctor! He took care of me my entire pregnancy! He takes care of me now as well as my children!”</blockquote><p class="f" data-i="q2f">Reseña en Google, junio de 2017</p></div></figure></li>
+      <li data-o="en"><h3 data-i="g3">Con tiempo, sin prisa</h3><figure class="voz" data-l="en"><div class="tr es"><p lang="es"><b data-i="trad">Traducción:</b>Se toma el tiempo para evaluar muy bien a sus pacientes.</p></div><div class="en"><blockquote lang="en">“He takes the time to evaluate his patients very well.”</blockquote><p class="f" data-i="q3f">Reseña en Google, octubre de 2025</p></div></figure></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="costo dark" id="costo" aria-labelledby="cosh">
+  <div class="foto"><img src="img/manos.jpg" width="1100" height="1467" loading="lazy" data-a="alt:althands" alt="Las manos del Dr. Newton, una sobre la otra, en la espalda de un paciente"></div>
+  <div class="txt">
+    <h2 id="cosh" data-i="cosh">Pregunte el costo antes de venir</h2>
+    <p data-i="cosp">A nadie le gusta enterarse al final. Tenga a la mano la tarjeta de su seguro, llame y haga estas dos preguntas:</p>
+    <ul class="preg"><li data-i="cq1">¿Cuánto cuesta la primera cita?</li><li data-i="cq2">¿Qué paga mi seguro y qué me toca pagar a mí?</li></ul>
+    <a class="btn" href="tel:+13172577463"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 2.500 9.900 3l1.300 4.700-2.300 2a13 13 0 0 0 5.400 5.400l2-2.300 4.700 1.300.5 3.300c0 2-1.600 3.600-3.600 3.600C9.800 21 3 14.200 3 6.100c0-2 1.600-3.600 3.600-3.600z"/></svg><span data-i="coscall">Llamar y preguntar</span></a>
+    <p><span data-i="ins">Seguros que aceptamos: Anthem, Blue Cross/Blue Shield, Sagamore, Hoosier Healthwise y Cigna. Si no ve el suyo, pregúntenos.</span></p>
+  </div>
+</section>
+
+<section class="el" id="doctor" aria-labelledby="elh"><div class="in">
+  <h2 id="elh"><span data-i="elh">Ha salido en radio y televisión.</span> <span data-i="elh2">A usted le habla claro.</span></h2>
+  <div>
+    <ul class="logros"><li data-i="l1">Beca completa de fútbol americano</li></ul>
+    <h3 class="tit" data-i="tit">Títulos de fisicoculturismo</h3>
+    <ul class="logros"><li>Mr. Indianapolis</li><li>Mr. Ball State University</li><li>Mr. Indiana</li></ul>
+    <p class="bio" data-i="el1">El Dr. Newton nació en Marion, Indiana, y fue asesor personal de acondicionamiento físico. Se graduó de Logan College of Chiropractic, en St. Louis, y recibió allí un premio por su labor de reclutamiento en universidades históricamente afroamericanas.</p>
+  </div>
+  <div class="video">
+    <h3 data-i="vid">Conozca al Dr. Newton</h3>
+    <p class="pronto" data-i="vidsoon">Video próximamente, en español y en inglés</p>
+    <figure><img src="img/antes.jpg" width="330" height="400" loading="lazy" data-a="alt:altearly" alt="El Dr. Newton años atrás, con lentes y bata blanca, en su consultorio"></figure>
+  </div>
+</div></section>
+
+<section class="pide" id="pedir" aria-labelledby="pih"><div class="in">
+  <div><h2 id="pih" data-i="pih">Cuéntenos qué pasó y le llamamos</h2><p class="sub"><span data-i="pip">Tres preguntas, su nombre y su teléfono. Le llamamos en el idioma que usted escoja.</span></p></div>
+  <div>
+  <form novalidate>
+    <fieldset><legend data-i="f1">¿Para quién es la cita?</legend><div class="ops"><label><input type="radio" name="para" value="1"><span data-i="o11">Para mí</span></label><label><input type="radio" name="para" value="2"><span data-i="o12">Mi esposo o esposa</span></label><label><input type="radio" name="para" value="3"><span data-i="o13">Mi hijo o hija</span></label><label><input type="radio" name="para" value="4"><span data-i="o14">Otra persona</span></label></div></fieldset>
+    <fieldset><legend data-i="f2">¿Qué le pasa?</legend><div class="ops"><label><input type="radio" name="pasa" value="1"><span data-i="o21">La espalda</span></label><label><input type="radio" name="pasa" value="2"><span data-i="o22">El cuello</span></label><label><input type="radio" name="pasa" value="3"><span data-i="o23">Tuvimos un choque</span></label><label><input type="radio" name="pasa" value="4"><span data-i="o24">Otra cosa</span></label></div></fieldset>
+    <fieldset><legend data-i="f3">¿En qué idioma le llamamos?</legend><div class="ops"><label><input type="radio" name="idioma" value="es" checked><span lang="es">Español</span></label><label><input type="radio" name="idioma" value="en"><span lang="en">English</span></label></div></fieldset>
+    <div class="campos">
+      <div><label for="nom" data-i="fn">Su nombre</label><input id="nom" name="nombre" autocomplete="given-name"></div>
+      <div><label for="tel" data-i="ft">Su teléfono</label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="telerr"><p class="err" id="telerr" role="alert" hidden data-i="ferr">Escriba los 10 números de su teléfono para poder llamarle.</p></div>
+    </div>
+    <button class="btn" type="submit" data-i="fgo">Pedir que me llamen</button>
+  </form>
+  <div class="listo" tabindex="-1" hidden><h3 data-i="demo">Demostración: se conecta al lanzar</h3><p data-i="demop">Esto es una maqueta. No se envió ni se guardó nada. Si necesita una cita hoy, llame al (317) 257-7463.</p><button type="button" class="lnk" id="otra" style="background:none;border:0;padding:0;text-decoration:underline;margin-top:10px" data-i="demoback">Volver al formulario</button></div>
+  </div>
+</div></section>
+
+<div class="in venga" id="visita">
+  <section aria-labelledby="vih">
+    <h2 id="vih" data-i="vih">Estamos en la 52 y Keystone</h2>
+    <address class="dir">2102 E 52nd St, Ste E<br>Indianapolis, IN 46205</address>
+    <p class="ref" data-i="ref">En Keystone Shopping Plaza, en la esquina.</p>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=2102+E+52nd+St+Ste+E%2C+Indianapolis%2C+IN+46205" target="_blank" rel="noopener" data-i="dirs">Cómo llegar</a>
+    <table><caption><span data-i="hrs">Horario</span></caption>
+      <tr><th scope="row" data-i="d1">Lunes, martes, miércoles y viernes</th><td><span data-i="t1">9:00 a 12:30</span><br><span data-i="t2">2:30 a 6:00</span></td></tr>
+      <tr><th scope="row" data-i="d2">Sábado</th><td data-i="t3">9:00 a 12:00</td></tr>
+      <tr><th scope="row" data-i="d3">Jueves y domingo</th><td data-i="closed">Cerrado</td></tr>
+    </table>
+  </section>
+  <section class="dudas" id="preguntas" aria-labelledby="duh">
+    <h2 id="duh" data-i="duh">Dudas antes de venir</h2>
+    <div class="lista"><details><summary><span data-i="k1">¿Me van a atender en español?</span><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></summary><p><span data-i="a1">Sí, hay personal que habla español y muchos de nuestros pacientes son hispanos. Al llamar, pida que le atiendan en español.</span></p></details>
+<details><summary><span data-i="k2">¿Qué llevo a la primera cita?</span><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></summary><p><span data-i="a2">Una identificación, la tarjeta de su seguro y la lista de medicinas que toma. Si fue un choque, los papeles del accidente.</span></p></details></div>
+  </section>
+</div>
+</main>
+
+<footer class="dark"><div class="in">
+  <p class="fin" style="margin:0;max-width:none"><a href="tel:+13172577463" class="nw">317-25-SPINE</a></p>
+  <p><span data-i="ft1">Pynkerton Chiropractic Group. Dr. P. Dion Newton, D.C., quiropráctico. 2102 E 52nd St, Ste E, Indianapolis, IN 46205.</span> <a href="tel:+13172577463" class="nw">(317) 257-7463</a></p>
+  <p class="chico" data-i="ft2">Calificación de Google revisada el 23 de diciembre de 2026. Las reseñas son opiniones de pacientes; cada caso es distinto. En una emergencia, llame al 911.</p>
+</div></footer>
+
+<nav class="barra" data-a="aria-label:quick" aria-label="Accesos rápidos">
+  <a href="tel:+13172577463"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 2.500 9.900 3l1.300 4.700-2.300 2a13 13 0 0 0 5.400 5.400l2-2.300 4.700 1.300.5 3.300c0 2-1.600 3.600-3.600 3.600C9.800 21 3 14.200 3 6.100c0-2 1.600-3.600 3.600-3.600z"/></svg><span data-i="b1">Llamar</span></a>
+  <a href="https://app.acuityscheduling.com/schedule.php?owner=21699483" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3v5M15.500 3v5"/></svg><span data-i="b2">Hacer cita</span></a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=2102+E+52nd+St+Ste+E%2C+Indianapolis%2C+IN+46205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21.500s7-6.600 7-12a7 7 0 0 0-14 0c0 5.400 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span data-i="b3">Cómo llegar</span></a>
+</nav>
+
+<dialog id="grande" data-a="aria-label:dlg" aria-label="Frase para mostrar al doctor">
+  <div class="cara yo">
+    <div class="eco"><p class="gde" lang="es"></p><button type="button" class="cierra" data-i="cierra">Cerrar</button></div>
+    <div class="centro"><p class="gdi" lang="en" tabindex="-1"></p></div>
+    <div class="pregs" lang="en"><p class="pide1">Doctor, tap to ask in Spanish:</p>
+      <button type="button" class="btn" data-es="Enséñeme dónde.">Show me where.</button>
+      <button type="button" class="btn" data-es="¿Cuándo empezó?">When did it start?</button>
+      <button type="button" class="btn" data-es="¿Le duele cuando se mueve?">Does it hurt when you move?</button>
+    </div>
+  </div>
+  <div class="cara doc" inert>
+    <div class="eco"><p class="dde" lang="en"></p><button type="button" class="cierra" data-i="cierra">Cerrar</button></div>
+    <div class="centro"><p class="ddi" lang="es" tabindex="-1"></p></div>
+    <div class="pregs"><button type="button" class="btn" id="vuelve" data-i="vuelve">Volver a mi frase</button></div>
+  </div>
+</dialog>
+
+<script>
+const T={
+ "es": {
+  "title": "Maqueta 2: Pynkerton Chiropractic Group",
+  "desc": "Dr. P. Dion Newton, D.C., quiropráctico en la calle 52 y Keystone, Indianapolis. Primera cita paso a paso, en español y en inglés.",
+  "skip": "Ir a la primera cita",
+  "nav": "Secciones",
+  "langlabel": "Idioma de la página",
+  "quick": "Accesos rápidos",
+  "n1": "La primera cita",
+  "n2": "Para la familia",
+  "n3": "Si tuvo un choque",
+  "n4": "Horario y dirección",
+  "h1a": "Aquí le",
+  "h1b": "explicamos",
+  "who": "Dr. P. Dion Newton, D.C., quiropráctico",
+  "where": "Calle 52 y Keystone, Indianapolis",
+  "q0tr": "",
+  "rating": "4.6 de 5 en Google, 232 reseñas",
+  "altdoc": "El Dr. Newton de frente, sonriendo, con uniforme azul marino y las manos cruzadas",
+  "call1": "Llamar (317) 257-7463",
+  "book": "Hacer cita en línea",
+  "cith": "La primera cita, paso a paso",
+  "citp": "Parte de nuestro equipo habla español. Y con el doctor, muéstrele su frase: él puede preguntarle en español con un toque.",
+  "rail": "Pasos de la primera cita",
+  "stepn": "Paso # de 5",
+  "puede": "Usted puede decir:",
+  "agranda": "Mostrar al doctor",
+  "s1": "El doctor le escucha",
+  "p1": "Primero, su historia: qué le duele, desde cuándo y qué le cuesta trabajo hacer.",
+  "s2": "El doctor le revisa",
+  "p2": "Examen ortopédico, neurológico y quiropráctico: huesos, nervios y columna.",
+  "s3": "Rayos X, si hacen falta",
+  "p3": "A veces se toman, a veces no. Si está o podría estar embarazada, dígalo antes.",
+  "s4": "El doctor le explica",
+  "p4": "Le dice qué encontró y qué plan propone. Si algo no quedó claro, pregunte otra vez.",
+  "s5": "Usted decide",
+  "p5": "Pregunte cuántas visitas son y cuánto cuestan. Háblelo en casa. La decisión es suya.",
+  "prev": "Anterior",
+  "next": "Sigue:",
+  "stepcall": "Llamar para mi cita",
+  "altst": "El Dr. Newton estira la pierna de una paciente acostada boca abajo en la camilla",
+  "capst": "Estiramiento asistido: el doctor mueve la pierna por usted. También hace ajustes quiroprácticos.",
+  "famh": "Para su esposo, para usted y los niños",
+  "g1": "Dolor de espalda",
+  "g2": "El embarazo, y después los hijos",
+  "g3": "Con tiempo, sin prisa",
+  "q1f": "Reseña en Google, julio de 2026",
+  "q2f": "Reseña en Google, junio de 2017",
+  "q3f": "Reseña en Google, octubre de 2025",
+  "althands": "Las manos del Dr. Newton, una sobre la otra, en la espalda de un paciente",
+  "cosh": "Pregunte el costo antes de venir",
+  "cosp": "A nadie le gusta enterarse al final. Tenga a la mano la tarjeta de su seguro, llame y haga estas dos preguntas:",
+  "cq1": "¿Cuánto cuesta la primera cita?",
+  "cq2": "¿Qué paga mi seguro y qué me toca pagar a mí?",
+  "coscall": "Llamar y preguntar",
+  "ins": "Seguros que aceptamos: Anthem, Blue Cross/Blue Shield, Sagamore, Hoosier Healthwise y Cigna. Si no ve el suyo, pregúntenos.",
+  "elh": "Ha salido en radio y televisión.",
+  "elh2": "A usted le habla claro.",
+  "el1": "El Dr. Newton nació en Marion, Indiana, y fue asesor personal de acondicionamiento físico. Se graduó de Logan College of Chiropractic, en St. Louis, y recibió allí un premio por su labor de reclutamiento en universidades históricamente afroamericanas.",
+  "altearly": "El Dr. Newton años atrás, con lentes y bata blanca, en su consultorio",
+  "vid": "Conozca al Dr. Newton",
+  "vidsoon": "Video próximamente, en español y en inglés",
+  "chh": "¿Tuvo un choque? Haga esto primero.",
+  "c1": "Si es una emergencia, llame al 911",
+  "c1p": "O vaya directo a la sala de emergencias. Lo demás puede esperar.",
+  "c2": "Anote lo que siente",
+  "c2p": "Qué le duele y qué día empezó, aunque le parezca poca cosa.",
+  "c3": "Llámenos y díganos que fue un choque",
+  "c3p": "Traiga los papeles del accidente, si los tiene.",
+  "q4f": "Reseña en Google, noviembre de 2020",
+  "chcall": "Llamar por un choque",
+  "pih": "Cuéntenos qué pasó y le llamamos",
+  "pip": "Tres preguntas, su nombre y su teléfono. Le llamamos en el idioma que usted escoja.",
+  "f1": "¿Para quién es la cita?",
+  "o11": "Para mí",
+  "o12": "Mi esposo o esposa",
+  "o13": "Mi hijo o hija",
+  "o14": "Otra persona",
+  "f2": "¿Qué le pasa?",
+  "o21": "La espalda",
+  "o22": "El cuello",
+  "o23": "Tuvimos un choque",
+  "o24": "Otra cosa",
+  "f3": "¿En qué idioma le llamamos?",
+  "fn": "Su nombre",
+  "ft": "Su teléfono",
+  "ferr": "Escriba los 10 números de su teléfono para poder llamarle.",
+  "fgo": "Pedir que me llamen",
+  "demo": "Demostración: se conecta al lanzar",
+  "demop": "Esto es una maqueta. No se envió ni se guardó nada. Si necesita una cita hoy, llame al (317) 257-7463.",
+  "demoback": "Volver al formulario",
+  "vih": "Estamos en la 52 y Keystone",
+  "ref": "En Keystone Shopping Plaza, en la esquina.",
+  "dirs": "Cómo llegar",
+  "hrs": "Horario",
+  "d1": "Lunes, martes, miércoles y viernes",
+  "t1": "9:00 a 12:30",
+  "t2": "2:30 a 6:00",
+  "d2": "Sábado",
+  "t3": "9:00 a 12:00",
+  "d3": "Jueves y domingo",
+  "closed": "Cerrado",
+  "duh": "Dudas antes de venir",
+  "k1": "¿Me van a atender en español?",
+  "a1": "Sí, hay personal que habla español y muchos de nuestros pacientes son hispanos. Al llamar, pida que le atiendan en español.",
+  "k2": "¿Qué llevo a la primera cita?",
+  "a2": "Una identificación, la tarjeta de su seguro y la lista de medicinas que toma. Si fue un choque, los papeles del accidente.",
+  "ft1": "Pynkerton Chiropractic Group. Dr. P. Dion Newton, D.C., quiropráctico. 2102 E 52nd St, Ste E, Indianapolis, IN 46205.",
+  "ft2": "Calificación de Google revisada el 23 de diciembre de 2026. Las reseñas son opiniones de pacientes; cada caso es distinto. En una emergencia, llame al 911.",
+  "donde": "¿Qué le pasa?",
+  "d_e": "La espalda",
+  "d_c": "El cuello",
+  "d_x": "Tuve un choque",
+  "dlg": "Frase para mostrar al doctor",
+  "cierra": "Cerrar",
+  "r1": "Escucha",
+  "r2": "Revisa",
+  "r3": "Rayos X",
+  "r4": "Explica",
+  "r5": "Decide",
+  "g4": "Buen trato",
+  "q5f": "Reseña en Google, mayo de 2024",
+  "q6f": "Reseña en Google, agosto de 2024",
+  "l1": "Beca completa de fútbol americano",
+  "h1c": "todo.",
+  "dice": "Le dice qué encontró. Usted decide.",
+  "callx": "Tuve un choque, quiero llamar",
+  "quehacer": "Choque: qué hacer",
+  "trad": "Traducción:",
+  "q7f": "Reseña en Google, mayo de 2023",
+  "tit": "Títulos de fisicoculturismo",
+  "vuelve": "Volver a mi frase",
+  "b1": "Llamar",
+  "b2": "Hacer cita",
+  "b3": "Cómo llegar"
+ },
+ "en": {
+  "title": "Mock-up 2: Pynkerton Chiropractic Group",
+  "desc": "Dr. P. Dion Newton, D.C., chiropractor at 52nd and Keystone, Indianapolis. Your first visit step by step, in English and Spanish.",
+  "skip": "Go to the first visit",
+  "nav": "Sections",
+  "langlabel": "Page language",
+  "quick": "Quick actions",
+  "n1": "The first visit",
+  "n2": "For the family",
+  "n3": "After a crash",
+  "n4": "Hours and address",
+  "h1a": "Here, we",
+  "h1b": "explain",
+  "who": "Dr. P. Dion Newton, D.C., chiropractor",
+  "where": "52nd and Keystone, Indianapolis",
+  "q0tr": "Translation: explains things to you very well",
+  "rating": "4.6 of 5 on Google, 232 reviews",
+  "altdoc": "Dr. Newton facing the camera, smiling, in navy scrubs with his hands crossed",
+  "call1": "Call (317) 257-7463",
+  "book": "Book online",
+  "cith": "Your first visit, step by step",
+  "citp": "Bringing someone who speaks Spanish? Show the doctor these words, and he can ask back in Spanish with one tap. Some of our staff speak Spanish, too.",
+  "rail": "Steps of the first visit",
+  "stepn": "Step # of 5",
+  "puede": "You can say:",
+  "agranda": "Show the doctor",
+  "s1": "The doctor listens",
+  "p1": "First, your story: what hurts, since when, and what it makes hard to do.",
+  "s2": "The doctor examines you",
+  "p2": "An orthopedic, neurological and chiropractic exam: bones, nerves and spine.",
+  "s3": "X-rays, if you need them",
+  "p3": "Sometimes taken, sometimes not. If you are or might be pregnant, say so first.",
+  "s4": "The doctor explains",
+  "p4": "He tells you what he found and the plan he suggests. Not clear? Ask again.",
+  "s5": "You decide",
+  "p5": "Ask how many visits and what they cost. Talk it over at home. It’s your choice.",
+  "prev": "Previous",
+  "next": "Next:",
+  "stepcall": "Call for my visit",
+  "altst": "Dr. Newton stretching the leg of a patient lying face down on the table",
+  "capst": "Assisted stretching: the doctor moves the leg for you. He does chiropractic adjustments too.",
+  "famh": "For your husband, for you and the kids",
+  "g1": "Back pain",
+  "g2": "A pregnancy, and then the children",
+  "g3": "Not being rushed",
+  "q1f": "Google review, July 2026",
+  "q2f": "Google review, June 2017",
+  "q3f": "Google review, October 2025",
+  "althands": "Dr. Newton’s hands, one over the other, on a patient’s back",
+  "cosh": "Ask what it costs before you come",
+  "cosp": "Nobody likes finding out at the end. Have your insurance card handy, call, and ask these two questions:",
+  "cq1": "How much is the first visit?",
+  "cq2": "What does my insurance pay, and what do I pay?",
+  "coscall": "Call and ask",
+  "ins": "Insurance we take: Anthem, Blue Cross/Blue Shield, Sagamore, Hoosier Healthwise and Cigna. If you don’t see yours, ask us.",
+  "elh": "He’s been on radio and TV.",
+  "elh2": "He talks plainly with you.",
+  "el1": "Dr. Newton is from Marion, Indiana, and worked as a personal fitness consultant. He graduated from Logan College of Chiropractic in St. Louis, which gave him an award for his recruiting work at historically Black colleges.",
+  "altearly": "Dr. Newton years ago, in glasses and a white coat, in his treatment room",
+  "vid": "Meet Dr. Newton",
+  "vidsoon": "Video coming, in English and Spanish",
+  "chh": "Been in a crash? Do this first.",
+  "c1": "If it’s an emergency, call 911",
+  "c1p": "Or go straight to the emergency room. Everything else can wait.",
+  "c2": "Write down what you feel",
+  "c2p": "What hurts and what day it started, even if it seems small.",
+  "c3": "Call us and say it was a crash",
+  "c3p": "Bring the accident papers, if you have them.",
+  "q4f": "Google review, November 2020",
+  "chcall": "Call about a crash",
+  "pih": "Tell us what happened and we’ll call you",
+  "pip": "Three questions, your name and your phone number. We’ll call in the language you choose.",
+  "f1": "Who is the visit for?",
+  "o11": "Me",
+  "o12": "My husband or wife",
+  "o13": "My son or daughter",
+  "o14": "Someone else",
+  "f2": "What’s going on?",
+  "o21": "Back",
+  "o22": "Neck",
+  "o23": "We were in a crash",
+  "o24": "Something else",
+  "f3": "Which language should we call in?",
+  "fn": "Your name",
+  "ft": "Your phone number",
+  "ferr": "Enter all 10 digits of your phone number so we can call you.",
+  "fgo": "Ask for a call",
+  "demo": "Demo: this connects at launch",
+  "demop": "This is a mock-up. Nothing was sent or saved. If you need a visit today, call (317) 257-7463.",
+  "demoback": "Back to the form",
+  "vih": "We’re at 52nd and Keystone",
+  "ref": "In Keystone Shopping Plaza, on the corner.",
+  "dirs": "Get directions",
+  "hrs": "Hours",
+  "d1": "Monday, Tuesday, Wednesday, Friday",
+  "t1": "9:00 to 12:30",
+  "t2": "2:30 to 6:00",
+  "d2": "Saturday",
+  "t3": "9:00 to noon",
+  "d3": "Thursday and Sunday",
+  "closed": "Closed",
+  "duh": "Questions before you come",
+  "k1": "Will someone help me in Spanish?",
+  "a1": "Yes, there are staff who speak Spanish, and many of our patients are Hispanic. When you call, ask for help in Spanish.",
+  "k2": "What should I bring to the first visit?",
+  "a2": "An ID, your insurance card and a list of any medicines you take. If it was a crash, the accident papers.",
+  "ft1": "Pynkerton Chiropractic Group. Dr. P. Dion Newton, D.C., chiropractor. 2102 E 52nd St, Ste E, Indianapolis, IN 46205.",
+  "ft2": "Google rating checked December 23, 2026. Reviews are patients’ own opinions; every case is different. In an emergency, call 911.",
+  "donde": "What’s wrong?",
+  "d_e": "Back",
+  "d_c": "Neck",
+  "d_x": "I was in a crash",
+  "dlg": "Sentence to show the doctor",
+  "cierra": "Close",
+  "r1": "Listens",
+  "r2": "Examines",
+  "r3": "X-rays",
+  "r4": "Explains",
+  "r5": "You decide",
+  "g4": "Being treated well",
+  "q5f": "Google review, May 2024",
+  "q6f": "Google review, August 2024",
+  "l1": "Full football scholarship",
+  "h1c": "everything.",
+  "dice": "He tells you what he found. You decide.",
+  "callx": "I was in a crash, I want to call",
+  "quehacer": "Crash: what to do",
+  "trad": "Translation:",
+  "q7f": "Google review, May 2023",
+  "tit": "Bodybuilding titles",
+  "vuelve": "Back to the first sentence",
+  "b1": "Call",
+  "b2": "Book",
+  "b3": "Directions"
+ }
+};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const pj=$('#pareja');
+let L='es',paso=0,dolor=-1;
+
+/* language */
+function idioma(l,guarda){
+  L=l;root.lang=l;const t=T[l],o=T[l==='es'?'en':'es'];
+  document.title=t.title;$('meta[name=description]').content=t.desc;
+  $('meta[name=theme-color]').content=l==='es'?'#C9B8EE':'#D3D58A';
+  $$('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+  $$('[data-a]').forEach(e=>e.dataset.a.split(';').forEach(p=>{const[a,k]=p.split(':');e.setAttribute(a,t[k])}));
+  /* the page's language speaks first and larger in the hero pair */
+  pj.prepend($(l==='en'?'.pi':'.pe'));
+  /* reviews written in the reader's language come first */
+  const g=$('.gente');$$('li',g).sort((x,y)=>(y.dataset.o===l)-(x.dataset.o===l)).forEach(x=>g.append(x));
+  $$('.idioma button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  $$('.riel button').forEach((b,i)=>b.setAttribute('aria-label',t.stepn.replace('#',i+1)+': '+t['s'+(i+1)]));
+  const r=$('form input[name=idioma][value='+l+']');if(r)r.checked=true;
+  grande(l);muestra(paso,0);revTxt();pareja();
+  if(guarda)try{localStorage.setItem('newton2-lang',l)}catch(e){}
+}
+$$('.idioma button').forEach(b=>b.onclick=()=>{
+  /* keep the reader on the same spot while the text changes length */
+  const ref=$$('main>section,main>.venga>section').find(s=>s.getBoundingClientRect().bottom>90),y=ref&&ref.getBoundingClientRect().top;
+  idioma(b.dataset.lang,true);
+  if(ref&&y<0)scrollBy({top:ref.getBoundingClientRect().top-y,behavior:'instant'});
+});
+
+/* the first visit, step by step */
+const pasos=$$('.pasos>li'),rail=$$('.riel button');
+function muestra(n,dir){
+  paso=Math.max(0,Math.min(pasos.length-1,n));const t=T[L],fin=paso===pasos.length-1;
+  $('.pasos').style.setProperty('--dir',dir||0);
+  pasos.forEach((p,i)=>p.classList.toggle('on',i===paso));
+  rail.forEach((b,i)=>i===paso?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('.atras').disabled=paso===0;
+  $('.sig').hidden=fin;$('.mover .fin').hidden=!fin;
+  if(!fin)$('.sig').textContent=t.next+' '+t['s'+(paso+2)].replace(/^(El|Usted|The|You|Rayos)/,m=>m.toLowerCase());
+  if(dir)$('#aviso').textContent=t.stepn.replace('#',paso+1)+': '+t['s'+(paso+1)];
+}
+function ir(n){if(n!==paso&&n>=0&&n<pasos.length)muestra(n,n>paso?1:-1)}
+function pon(b,si){b.toggleAttribute('data-g',si);$('.cubre',b).setAttribute('aria-pressed',si)}
+function grande(l){$$('.di').forEach(b=>pon(b,b.lang===l))}
+rail.forEach((b,i)=>b.onclick=()=>ir(i));
+$('.atras').onclick=()=>{ir(paso-1);if(paso===0)$('.sig').focus({preventScroll:true})};
+$('.sig').onclick=()=>{ir(paso+1);if(paso===pasos.length-1)$('.mover .fin').focus({preventScroll:true})};
+$('#cita').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  e.preventDefault();const enRiel=rail.includes(document.activeElement);
+  ir(paso+(e.key==='ArrowRight'?1:-1));if(enRiel)rail[paso].focus();
+});
+let x0=null,y0=0,arrastro=false;const esc=$('.pasos');
+esc.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;arrastro=false});
+addEventListener('pointerup',e=>{
+  if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){arrastro=true;setTimeout(()=>arrastro=false,60);ir(paso+(dx<0?1:-1))}
+});
+addEventListener('pointercancel',()=>x0=null);
+$$('.cubre').forEach(c=>c.onclick=()=>{
+  if(arrastro)return;const b=c.closest('.di');
+  /* tapping the small one enlarges it; tapping the large one hands the space to the other */
+  const l=b.hasAttribute('data-g')?(b.lang==='es'?'en':'es'):b.lang;
+  grande(l);const p=b.closest('.par');p.classList.remove('cambia');void p.offsetWidth;p.classList.add('cambia');
+});
+
+/* the large sentence always fills its panel */
+function ajusta(){$$('.par').forEach(p=>{p.classList.add('mide');const bs=$$('.di',p),era=bs.map(b=>b.hasAttribute('data-g')),ancho=innerWidth>959;
+  bs.forEach(b=>{bs.forEach(o=>o.toggleAttribute('data-g',o===b));const t=$('.t',b),alto=b.clientHeight-(ancho?104:78);let g=ancho?84:62;
+    for(;g>26;g-=2){t.style.setProperty('--g',g+'px');if(t.offsetHeight<=alto&&t.scrollWidth<=t.clientWidth)break}});
+  bs.forEach((b,i)=>b.toggleAttribute('data-g',era[i]));void p.offsetWidth;p.classList.remove('mide')})}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(ajusta,120)});
+if(document.fonts)document.fonts.ready.then(ajusta);
+
+/* hero pair: say where it hurts, in both languages */
+const PAR=[['Me duele la espalda.','My back hurts.'],['Me duele el cuello.','My neck hurts.'],['Tuve un choque. Me duele aquí.','I was in a car crash. It hurts here.']];
+$$('.donde button').forEach((b,n)=>b.onclick=()=>{
+  dolor=dolor===n?-1:n;pareja();
+  if(dolor>=0){const r=$('form input[name=pasa][value="'+(n+1)+'"]');if(r)r.checked=true}
+  pj.classList.remove('cambia');void pj.offsetWidth;pj.classList.add('cambia')});
+function pareja(){const par=PAR[dolor]||['Me duele aquí.','It hurts here.'],choque=dolor===2;
+  $('.pe p').textContent=par[0];$('.pi p').textContent=par[1];pj.classList.toggle('larga',choque);
+  $$('.donde button').forEach((b,i)=>b.setAttribute('aria-pressed',i===dolor));
+  $('#llamatxt').textContent=T[L][choque?'callx':'call1'];$('#ctah .btn').classList.toggle('dos',choque)}
+
+/* full screen: the patient's line for the doctor, and his question back in Spanish */
+const dg=$('#grande'),yo=$('.yo',dg),doc=$('.doc',dg);let ultima=null;
+function llena(p){const c=p.parentNode,s=getComputedStyle(c),alto=c.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom);
+  const tope=Math.max(2,Math.ceil(p.textContent.split(' ').length*.6));
+  for(let g=innerWidth>959?132:96;g>=24;g-=2){p.style.fontSize=g+'px';if(p.offsetHeight<=alto&&p.scrollWidth<=p.clientWidth&&p.offsetHeight/g/.95<tope+.5)break}}
+function turno(delDoctor){dg.classList.toggle('responde',delDoctor);yo.inert=delDoctor;doc.inert=!delDoctor}
+$$('.muestra').forEach(m=>m.onclick=()=>{if(arrastro)return;
+  const c=m.closest('.pareja,.par');
+  $('.gde').textContent=$('.pe p,.di[lang=es] .t',c).textContent;$('.gdi').textContent=$('.pi p,.di[lang=en] .t',c).textContent;
+  turno(false);dg.showModal();llena($('.gdi'))});
+$$('.yo .pregs button').forEach(b=>b.onclick=()=>{ultima=b;$('.dde').textContent=b.textContent;$('.ddi').textContent=b.dataset.es;
+  turno(true);llena($('.ddi'));$('.ddi').focus({preventScroll:true})});
+$('#vuelve').onclick=()=>{turno(false);ultima&&ultima.focus({preventScroll:true})};
+$$('.cierra').forEach(b=>b.onclick=()=>dg.close());
+addEventListener('resize',()=>{if(dg.open){llena($('.gdi'));if(doc.inert===false)llena($('.ddi'))}});
+
+/* form: a demo, sends nothing */
+const f=$('form'),listo=$('.listo');
+f.onsubmit=e=>{e.preventDefault();const tel=$('#tel'),mal=tel.value.replace(/\D/g,'').length<10;
+  $('#telerr').hidden=!mal;tel.setAttribute('aria-invalid',mal);if(mal){tel.focus();return}
+  f.hidden=true;listo.hidden=false;listo.focus({preventScroll:true});listo.scrollIntoView({block:'center'})};
+$('#otra').onclick=()=>{listo.hidden=true;f.hidden=false;$('#nom').focus()};
+
+function revTxt(){}
+
+/* the phone bar waits until the big Call button has scrolled away */
+const barra=$('.barra');
+if('IntersectionObserver'in window){barra.classList.add('baja');new IntersectionObserver(([e])=>barra.classList.toggle('baja',e.isIntersecting)).observe($('#ctah .btn'))}
+
+idioma(root.lang==='en'?'en':'es');ajusta();
+</script>
+</body>
+</html>

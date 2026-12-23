@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Car crash? Start here."><meta property="og:description" content="Website design for Dr. P. Dion Newton, D.C."><meta property="og:type" content="website"><meta property="og:url" content="https://ineedjimmy.com/drnewton/1/"><meta property="og:image" content="https://ineedjimmy.com/drnewton/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title data-i="title">Mock-up 1: Pynkerton Chiropractic Group</title>
+<meta name="description" data-i-content="desc" content="Car crash? Start here. Dr. P. Dion Newton, D.C., chiropractor at 52nd and Keystone in Indianapolis.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213d'/%3E%3Cg fill='%23fff'%3E%3Crect x='11' y='5' width='10' height='4'/%3E%3Crect x='10' y='11' width='12' height='4'/%3E%3Crect x='9' y='17' width='14' height='4'/%3E%3Crect x='8' y='23' width='16' height='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/dr-newton.jpg">
+<style>
+/* Colours come from his photo: scrubs navy, the stone wall, daylight. Warm stone is the lighter blocks in the same wall. Orange means act: the spots you tap and the call. */
+:root{--navy:#14213d;--ink:#26324b;--quiet:#4c586b;--w1:#efe9df;--w2:#ddd2c2;--w3:#cbbda9;--day:#fff;--haze:#f1f3f3;--s1:#e3e6e6;--s2:#d3d8d9;--s3:#c4cacc;--s4:#98a3a9;--call:#ff6b0f;--call2:#ff8233;
+--pad:20px;--wrap:1240px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--day);color:var(--ink);font:400 17px/1.46 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+h1,h2,h3,p,dl,dd,blockquote,figure,fieldset,legend{margin:0;padding:0;border:0}
+h1,h2,h3{color:var(--navy);font-weight:800;text-wrap:balance}
+h1{font-size:clamp(50px,14.6vw,62px);line-height:.98;letter-spacing:-.035em}
+h1 span{display:block}
+html[lang=es] h1{font-size:clamp(36px,11.25vw,54px)}
+h2{font-size:clamp(36px,9.6vw,44px);line-height:1.04;letter-spacing:-.028em}
+h3{font-size:23px;line-height:1.18;letter-spacing:-.012em}
+a{color:var(--navy);text-underline-offset:4px;text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:calc(var(--wrap) + 2*var(--pad));margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.sec{padding-top:48px;padding-bottom:48px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:12px 16px;z-index:60}.skip:focus{left:8px;top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--s1)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:800;font-size:16px;line-height:1.08;letter-spacing:-.01em;text-decoration:none;margin-right:auto;padding:10px 0}
+.brand span{display:block}
+.lang{display:flex;border:2px solid var(--navy);border-radius:8px;overflow:hidden;flex:none}
+.lang button{border:0;background:#fff;color:var(--navy);min-height:44px;padding:3px 12px 0;font-weight:600;font-size:16px}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline-offset:-5px;outline-color:currentColor}
+.top .wide{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 24px 9px;border-radius:8px;font-weight:800;font-size:19px;line-height:1.15;text-decoration:none;border:0;text-align:center}
+.btn svg{flex:none;margin-top:-3px}
+.call{background:var(--call);color:var(--navy)}
+.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.solid{background:var(--navy);color:#fff}
+@media (hover:hover){.call:hover{background:var(--call2)}.line:hover{background:var(--haze)}.solid:hover{background:#22335a}}
+.btn:active{transform:translateY(1px)}
+
+/* hero: the body map is the first thing you touch */
+.hero{position:relative;overflow:clip}
+.inner{position:relative}
+.hero .txt{padding-top:16px;position:relative;z-index:2}
+.who{margin-top:8px;font-size:17px;line-height:1.3;font-weight:600;color:var(--navy);text-wrap:balance}
+.stage{position:relative;margin-top:16px;height:266px}
+.tapq{font-weight:800;font-size:20px;line-height:1.2;color:var(--navy);position:absolute;left:0;top:0;z-index:2;white-space:nowrap}
+#hfig{position:absolute;left:-14px;top:32px;width:auto;height:212px;max-height:none}
+.lab{position:absolute;left:130px;top:42px;width:92px;z-index:3}
+.lb{position:absolute;left:0;min-width:46px;max-width:86px;min-height:44px;border:0;background:none;border-radius:8px;padding:3px 5px 0;text-align:left;font-weight:800;font-size:16px;line-height:1.02;letter-spacing:-.015em;color:var(--navy);display:flex;align-items:center}
+.lab .lb{width:auto}.lb:nth-child(1){top:0}.lb:nth-child(2){top:45px}.lb:nth-child(3){top:90px}.lb:nth-child(4){top:135px}.lb:nth-child(5){top:180px}
+.lb[aria-pressed=true]{background:var(--call)}
+a.lb{max-width:none;white-space:nowrap;font-weight:600;text-underline-offset:3px}
+.pic{position:absolute;left:222px;right:calc(-1*var(--pad));top:0;bottom:0;overflow:hidden;clip-path:polygon(100% 0,100% 100%,0% 100.00%,0% 94.12%,0% 94.12%,0% 88.24%,9% 88.24%,9% 82.35%,0% 82.35%,0% 76.47%,5% 76.47%,5% 70.59%,5% 70.59%,5% 64.71%,9% 64.71%,9% 58.82%,9% 58.82%,9% 52.94%,5% 52.94%,5% 47.06%,9% 47.06%,9% 41.18%,5% 41.18%,5% 35.29%,0% 35.29%,0% 29.41%,5% 29.41%,5% 23.53%,5% 23.53%,5% 17.65%,5% 17.65%,5% 11.76%,19% 11.76%,19% 5.88%,5% 5.88%,5% 0.00%)}
+.pic img{position:absolute;width:410px;height:auto;max-width:none;left:calc(54% - 155px);top:-94px}
+.stones i{position:absolute;padding:0 2px 2px 0;background:var(--c);background-clip:content-box}
+.stones.d{display:none}
+#lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;fill:none;stroke-linejoin:round}
+#lead .h{stroke:#fff}#lead .n{stroke:var(--navy)}#lead circle{fill:#fff;stroke:var(--navy);stroke-width:2.5}
+.act{position:relative;z-index:3;margin-top:14px}
+.hero .btn.call{width:100%;min-height:62px;font-size:22px}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.proof{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--navy);line-height:1.2;font-size:16px;text-wrap:balance}
+.proof svg{flex:none}
+.tip{font-size:16px;line-height:1.3;margin-top:8px}.red a[href*=acuity]{display:none!important}
+.bookq{font-weight:600;font-size:16px;line-height:1.2;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.hq{margin-top:8px;padding-bottom:22px}.hq blockquote{font-weight:800;font-size:18px;line-height:1.22;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+.hq figcaption{font-size:16px;color:var(--quiet);margin-top:2px}
+.speech{background:#fff;color:var(--navy);border-radius:10px;padding:12px 14px 2px;border:3px solid var(--navy);margin-bottom:12px}
+.speech.ph{border:0;padding:0;margin-bottom:10px;font-size:17px;line-height:1.3;text-wrap:balance}.speech.ph[hidden]{display:none}.red .bar{grid-template-columns:1fr 1fr}
+@media (max-width:999px) and (max-height:780px){.speech.ph{display:none}}
+.speech p{font-weight:800;font-size:18px;line-height:1.22;letter-spacing:-.01em}
+.speech .warn{font-weight:400;font-size:16px;line-height:1.28;letter-spacing:0;margin-top:7px;color:var(--ink)}
+.cb{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;line-height:1.2}
+.speech.em{background:var(--navy);color:#fff}.speech.em a{color:#fff}
+@media (prefers-reduced-motion:no-preference){.speech:not([hidden]):not(.ph){animation:say .22s cubic-bezier(.2,.8,.2,1)}@keyframes say{from{opacity:0;transform:translateY(-6px)}}}
+html[lang=en] .es,html[lang=es] .en{display:none}
+@media (prefers-reduced-motion:no-preference){.stones i{animation:lay .5s cubic-bezier(.2,.8,.2,1) var(--d) both}@keyframes lay{from{opacity:0;transform:translateX(-26px)}}}
+
+/* steps: laid like the stone courses on his wall */
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px}
+.steps li{display:grid;gap:4px;grid-template-columns:60px 1fr}
+.steps .n{background:var(--a);display:grid;place-items:center;font-weight:800;font-size:34px;color:#fff;padding-top:6px}
+.steps h3{background:var(--b);padding:18px 16px 13px;display:flex;align-items:center}
+.steps p{grid-column:1/-1;background:var(--w1);padding:13px 16px 11px;line-height:1.4}
+.steps li:nth-child(1){--a:#14213d;--b:#c4cacc}.steps li:nth-child(2){--a:#22335a;--b:#dfe1df}
+.steps li:nth-child(3){--a:#1a2a4c;--b:#d3d8d9}.steps li:nth-child(4){--a:#2c3f6b;--b:#c4cacc}
+.q{margin-top:36px}
+.q blockquote{font-weight:800;color:var(--navy);font-size:27px;line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
+.q .tr{margin-top:10px;font-size:18px;line-height:1.4}
+.q .tr:empty{display:none}
+.q figcaption{margin-top:10px;font-size:16px;color:var(--quiet)}
+html[lang=es] .crash{margin-top:26px}html[lang=es] .crash blockquote{font-size:19px;line-height:1.25;letter-spacing:-.005em}html[lang=es] .crash .tr{margin-top:6px;font-size:17px}
+
+/* body map */
+.tool{background:var(--w1);--seam:var(--w1)}
+.tool .lead{margin-top:14px;max-width:38em;text-wrap:balance}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:20px 0 0}
+@media (max-width:699px){.fig{max-height:380px}#parts{display:grid;grid-template-columns:repeat(3,1fr)}#parts .chip{padding-left:2px;padding-right:2px;font-size:16px;letter-spacing:-.01em;line-height:1.1}html[lang=es] h2{font-size:clamp(33px,8.8vw,42px)}.lg1 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.bodies figure{text-align:center}
+.bodies figcaption{font-weight:600;font-size:16px;color:var(--quiet);margin-bottom:8px}
+.fig{width:100%;height:auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rg{fill:#1b2b4e;stroke:var(--seam,#fff);stroke-width:2.6;transition:fill .18s}
+.rg[data-r=shoulders],.rg[data-r=low],.rg[data-r=legs]{fill:#2a3d68}.rg[data-r=mid],.rg[data-r=chest]{fill:var(--navy)}.rg[data-r=arms]{fill:#233459}
+.rg.sk{fill:var(--w2)}
+.rg.hov{fill:#4a6299!important}
+.rg.on{fill:var(--call)!important}
+.ht{fill:transparent;cursor:pointer}
+.ln{fill:none;stroke:var(--navy);stroke-width:1.3;stroke-linecap:round;opacity:.42;pointer-events:none}
+.ln{opacity:1;stroke:#8c9bbd}
+.ln .sp{stroke-width:3.4;stroke:#fff}
+.bodies{position:relative}
+.ask{position:absolute;z-index:4;left:50%;top:104px;transform:translateX(-50%);width:min(320px,100%);background:#fff;border-radius:10px;box-shadow:0 0 0 2px var(--navy);padding:18px 18px 16px;text-align:center}
+.bub .ask{position:static;transform:none;width:100%;margin-bottom:12px;box-shadow:none;border:3px solid var(--navy);padding:14px 16px}
+.ask p{font-weight:800;font-size:22px;line-height:1.15;color:var(--navy);text-wrap:balance;outline:0}
+.ask>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.ask .btn{min-height:52px}
+.set{margin-top:22px}
+.set legend{font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.01em;line-height:1.25;margin-bottom:12px;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:5px 12px 2px;border-radius:8px;border:2px solid #6d7686;background:#fff;font-weight:600;font-size:16.5px;color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--call);border-color:var(--navy)}
+@media (hover:hover){.chip:hover{border-color:var(--navy)}}
+.chk{display:grid;gap:0}
+.chk label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;line-height:1.25;color:var(--navy);cursor:pointer}
+.chk input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #5d6a78;border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:var(--call);border-color:var(--navy)}
+.chk input:checked:after{content:"";width:8px;height:14px;border:solid var(--navy);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.note{margin-top:22px;background:#fff;border-radius:8px;padding:24px 20px 20px;scroll-margin:90px}
+.note h3{font-size:18px;font-weight:600;color:var(--quiet);letter-spacing:0}
+.note .say{margin-top:10px;font-size:25px;line-height:1.26;font-weight:800;letter-spacing:-.015em;color:var(--navy);user-select:text}
+.note .warn{margin-top:12px;font-size:17px;line-height:1.35}.note .cb{font-size:17px;margin-top:6px}
+.note .say.empty{font-weight:400;font-size:20px;letter-spacing:0;color:var(--quiet)}
+.row{display:grid;gap:10px;margin-top:20px}
+.plain{background:none;border:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;color:var(--navy);padding:4px 8px}
+.small{font-size:16px;line-height:1.4;color:var(--quiet);margin-top:14px}
+.note.em{background:var(--navy)}
+.note.em h3{color:#fff;font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.note.em p{color:#fff;margin-top:12px}
+.note.em :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+html:not(.js) .needjs{display:none}
+
+/* visit */
+.photo img{width:100%;height:auto;border-radius:0}
+.visit .parts{margin-top:30px;display:grid;gap:28px}
+.visit .parts p{margin-top:6px}
+.visit .photo{margin:32px calc(-1*var(--pad)) 0}
+.visit .photo img{aspect-ratio:3/2;object-fit:cover;object-position:50% 60%}
+.pair .q{margin-top:18px;padding:20px 18px 15px;background:var(--navy)}
+.pair .q blockquote{font-size:22px;color:#fff}.pair .q .tr{color:#fff;margin-top:6px}.pair .q figcaption{color:#c4cacc}
+
+/* doctor */
+.story.sec{padding-top:0}
+.shot img{width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover;object-position:62% 0;clip-path:polygon(0 0,100% 0,100.0% 97.00%,77.4% 97.00%,77.4% 94.00%,62.6% 94.00%,62.6% 97.00%,46.8% 97.00%,46.8% 100.00%,31.3% 100.00%,31.3% 94.00%,11.1% 94.00%,11.1% 100.00%,0.0% 100.00%)}
+.shot{margin:0 calc(-1*var(--pad)) 26px}
+.shot figcaption{padding:4px var(--pad) 0;font-size:16px;color:#c9d0de}
+.story{color:#fff;background:linear-gradient(rgba(20,33,61,.86),rgba(20,33,61,.86)),url(img/stone-wall.jpg) 0 0/1200px,var(--navy)}
+.story h2{color:#fff;font-size:clamp(44px,12.9vw,56px);line-height:.96;letter-spacing:-.04em;text-wrap:wrap}
+html[lang=es] .story h2,html[lang=es] .find h2{font-size:clamp(42px,12.2vw,54px)}
+.story h2 span:first-child{display:block}
+.laid{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px;grid-template-columns:repeat(12,1fr)}
+.laid li{min-height:62px;padding:14px 16px 10px;display:flex;align-items:center;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.015em;color:var(--navy);background:linear-gradient(rgba(233,236,236,.62),rgba(233,236,236,.62)),url(img/stone-wall.jpg) -40px -276px/2600px}
+.laid li:nth-child(1){grid-column:span 12}.laid li:nth-child(2){grid-column:span 9;background-position:0 0,-760px -71px}.laid li:nth-child(3){grid-column:span 3;opacity:.55}
+.laid li:nth-child(4){display:none}.laid li:nth-child(5){grid-column:span 12;background-position:0 0,-240px -754px}.laid li:nth-child(6){display:none}
+.story .two{margin-top:26px;display:grid;gap:14px}
+
+/* form */
+.form{background:url(img/stone-wall.jpg) 50% 0/1200px,var(--s3)}
+.form.sec{padding-top:28px;padding-bottom:28px}
+.slab{background:#fff;padding:32px 18px 24px;margin:0 -8px}
+.form .q{margin-top:22px}.form .q blockquote{font-size:21px;letter-spacing:-.01em;line-height:1.2}.form .q figcaption{margin-top:6px}
+.form form{margin-top:6px}
+.form .lead{margin-top:12px}
+.fnote{background:var(--w1);padding:16px 16px 12px;margin-top:20px;border-left:0}.fnote h3{font-size:16px;font-weight:600;color:var(--quiet);letter-spacing:0}.fnote p{font-weight:800;color:var(--navy);font-size:19px;line-height:1.3;margin-top:4px}
+.priv{margin-top:14px;font-size:16px;line-height:1.4;color:var(--quiet)}
+.fields{display:grid;gap:12px;margin-top:22px;grid-template-columns:2fr 3fr}
+.fields label{font-weight:800;font-size:19px;color:var(--navy);display:grid;gap:8px}
+.fields input{height:56px;border:2px solid #5d6a78;border-radius:8px;padding:4px 14px 0;font-weight:400;font-size:19px;background:#fff;width:100%}
+.form .btn{width:100%;margin-top:22px}
+.msg{font-weight:600;color:var(--navy);margin-top:14px}.msg:empty{display:none}
+.msg.ok{background:var(--navy);color:#fff;padding:16px 18px 12px;border-radius:8px}
+
+/* find us */
+.find{background:var(--navy);color:#fff}.find h2,.find h3,.find address,.find .hrs dt{color:#fff!important}.find .hrs div{border-color:#4a5877!important}.find :focus-visible{outline-color:#fff}
+.go{display:grid;gap:10px;margin-top:22px}
+.find h2{font-size:clamp(46px,13vw,60px);line-height:.98}
+.find address{font-style:normal;margin-top:14px;font-size:20px;line-height:1.4;color:var(--navy)}
+
+.facts{display:grid;gap:26px;margin-top:32px}
+.facts h3{margin-bottom:8px}
+.hrs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0 9px;border-top:2px solid var(--s2);line-height:1.35}
+.hrs dt{font-weight:600;color:var(--navy);flex:0 0 auto;max-width:44%}
+.hrs dd{text-align:right;text-wrap:balance}
+
+/* questions */
+.qa{margin-top:22px}
+.qa details{border-top:2px solid var(--s2)}
+.qa details:last-child{border-bottom:2px solid var(--s2)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:14px 0 10px;font-weight:800;font-size:20px;line-height:1.2;color:var(--navy)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary svg{flex:none;transition:transform .2s}
+.qa details[open] summary svg{transform:rotate(45deg)}
+.qa details>p{padding:0 36px 20px 0}
+
+.foot{background:var(--w2);color:var(--navy);padding:34px 0 100px;line-height:1.45}
+.foot .num{font-weight:800;font-size:clamp(38px,11vw,72px);letter-spacing:-.035em;line-height:1;text-decoration:none;display:inline-block;padding:8px 0}
+.foot p{margin-top:8px}
+.foot .small{color:#364357;max-width:38em}
+.rev{margin-top:18px;border:2px solid var(--navy);background:none;border-radius:8px;min-height:44px;padding:5px 14px 2px;font-weight:600;font-size:16px;color:var(--navy)}
+.rev[aria-pressed=true]{background:var(--navy);color:#fff}
+
+/* phone bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:8px;background:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--s2)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;font-weight:800;font-size:17px;line-height:1.1;text-decoration:none;padding-top:3px;text-align:center;box-shadow:inset 0 0 0 2px var(--navy)}
+.bar .call{box-shadow:none}
+.bar{transition:transform .2s,visibility .2s}.js .bar.off{transform:translateY(110%);visibility:hidden}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+
+@media (min-width:700px){:root{--pad:40px}
+ .stage{height:430px;margin-top:28px}.tapq{font-size:26px}#hfig{top:46px;height:372px;left:-16px}.lab{left:246px;top:104px;width:130px}.lb{max-width:none;font-size:19px;padding-left:9px;padding-right:9px;min-height:50px}.lb:nth-child(2){top:60px}.lb:nth-child(3){top:120px}.lb:nth-child(4){top:180px}.lb:nth-child(5){top:240px}
+ .pic{left:400px}.pic img{width:720px;left:calc(52% - 273px);top:-150px}
+ .hero .btn.call{width:auto;padding-left:44px;padding-right:44px}.under{justify-content:start;gap:32px}
+ .steps li{grid-template-columns:80px 1fr 1.3fr}.steps p{grid-column:auto;display:flex;align-items:center;padding:20px 24px 16px}
+ .row{grid-template-columns:auto auto auto;justify-content:start;align-items:center}
+ .form .btn{width:auto}.go{grid-template-columns:auto auto;justify-content:start}.fields{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (min-width:1000px){
+ :root{--pad:56px}
+ body{font-size:20px}
+ .bar{display:none}
+ .sec{padding-top:128px;padding-bottom:128px}
+ .top .wrap{height:76px;max-width:none}.top .wide{display:inline-flex;min-height:48px;font-size:17px;padding:10px 18px 7px}
+ .brand{font-size:19px}
+ .top .bk{font-weight:600;padding:12px 4px 8px;min-height:44px;font-size:17px}
+ html{scroll-padding-top:100px}
+ h1{font-size:clamp(62px,6.7vw,118px);line-height:.93;letter-spacing:-.045em}
+ html[lang=es] h1{font-size:clamp(43px,4.3vw,76px);line-height:1}
+ h2{font-size:clamp(56px,5.4vw,80px);line-height:1;letter-spacing:-.035em}
+ h3{font-size:28px}
+ .hero .inner{max-width:none;min-height:min(880px,max(690px,calc(100vh - 76px)));display:grid;grid-template-columns:minmax(0,34.5vw) minmax(0,1fr);grid-template-rows:auto auto;column-gap:3vw;align-content:center;padding-top:36px;padding-bottom:36px;padding-right:0}
+ .hero .txt{padding:0}.who{font-size:21px;margin-top:20px}
+ .stage{grid-column:2;grid-row:1/3;margin:0;height:auto;position:static;align-self:center;display:grid;grid-template:auto auto/auto 1fr;justify-items:start;--f:min(490px,calc(100vh - 270px),33vw)}
+ .tapq{position:relative;font-size:28px;grid-column:1/3}
+ #hfig{position:relative;left:auto;top:auto;height:var(--f);margin-top:4px}
+ .lab{position:relative;left:auto;top:auto;width:136px;height:var(--f);margin:4px 0 0 4px}
+ .lb{max-width:max(112px,6.8vw);font-size:20px;min-height:52px;padding:4px 10px 0}.lb:nth-child(1){top:25%}.lb:nth-child(2){top:38%}.lb:nth-child(3){top:51%}.lb:nth-child(4){top:70%}.lb:nth-child(5){top:86%}
+ .pic{left:auto;right:0;top:0;bottom:0;width:29vw;clip-path:none;overflow:visible}
+ .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;clip-path:polygon(100% 0,100% 100%,2.2% 100.00%,2.2% 97.83%,4.2% 97.83%,4.2% 95.65%,4.7% 95.65%,4.7% 93.48%,5.6% 93.48%,5.6% 91.30%,1.0% 91.30%,1.0% 89.13%,1.2% 89.13%,1.2% 86.96%,4.0% 86.96%,4.0% 84.78%,5.6% 84.78%,5.6% 82.61%,6.7% 82.61%,6.7% 80.43%,5.9% 80.43%,5.9% 78.26%,2.3% 78.26%,2.3% 76.09%,1.6% 76.09%,1.6% 73.91%,2.3% 73.91%,2.3% 71.74%,4.7% 71.74%,4.7% 69.57%,4.6% 69.57%,4.6% 67.39%,2.0% 67.39%,2.0% 65.22%,4.8% 65.22%,4.8% 63.04%,7.2% 63.04%,7.2% 60.87%,5.7% 60.87%,5.7% 58.70%,5.0% 58.70%,5.0% 56.52%,7.6% 56.52%,7.6% 54.35%,7.3% 54.35%,7.3% 52.17%,7.3% 52.17%,7.3% 50.00%,7.0% 50.00%,7.0% 47.83%,3.9% 47.83%,3.9% 45.65%,6.4% 45.65%,6.4% 43.48%,2.9% 43.48%,2.9% 41.30%,2.6% 41.30%,2.6% 39.13%,10.2% 39.13%,10.2% 36.96%,11.5% 36.96%,11.5% 34.78%,9.4% 34.78%,9.4% 32.61%,8.5% 32.61%,8.5% 30.43%,8.1% 30.43%,8.1% 28.26%,8.2% 28.26%,8.2% 26.09%,12.8% 26.09%,12.8% 23.91%,10.7% 23.91%,10.7% 21.74%,8.8% 21.74%,8.8% 19.57%,13.6% 19.57%,13.6% 17.39%,7.7% 17.39%,7.7% 15.22%,11.3% 15.22%,11.3% 13.04%,7.4% 13.04%,7.4% 10.87%,13.3% 10.87%,13.3% 8.70%,3.9% 8.70%,3.9% 6.52%,8.2% 6.52%,8.2% 4.35%,8.8% 4.35%,8.8% 2.17%,10.5% 2.17%,10.5% 0.00%)}
+ .stones.d{display:block}.stones .far{display:none}
+ .act{margin-top:24px}.bub{min-height:212px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:16px}.speech,.bub .ask{margin-bottom:0}
+ .speech{padding:18px 22px 6px}.speech p{font-size:22px}.speech .warn{font-size:17px}.cb{font-size:18px}
+ .speech.ph{display:grid;place-items:center;flex:1;border:3px dashed #6d7686;padding:18px 26px;margin-bottom:12px}.speech.ph p{font-size:24px;text-align:center;text-wrap:balance}
+ .speech.ph[hidden]{display:none}
+ .hero .btn.call{width:100%;min-height:72px;font-size:26px}.under{margin-top:12px;justify-content:space-between}.proof,.bookq{font-size:18px}
+ .hq{padding:0;margin-top:14px}.hq blockquote{font-size:20px}
+ 
+ .steps{margin-top:56px}
+ .steps li{min-height:118px}
+ .steps li:nth-child(1){grid-template-columns:150px 5fr 7fr}.steps li:nth-child(2){grid-template-columns:104px 4fr 7fr}
+ .steps li:nth-child(3){grid-template-columns:190px 5fr 6fr}.steps li:nth-child(4){grid-template-columns:128px 5fr 8fr}
+ .steps .n{font-size:60px}.steps h3{font-size:32px;padding:20px 28px 14px}.steps p{padding:20px 32px 16px}
+ .q blockquote{font-size:44px;line-height:1.08;letter-spacing:-.03em}.q{margin-top:88px}
+ html[lang=es] .crash{margin-top:44px}html[lang=es] .crash blockquote{font-size:26px}html[lang=es] .crash .tr{font-size:20px}.stepq{max-width:900px;margin-left:calc(150px + 4px)}
+ .q .tr{font-size:22px}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:48px}
+ .bodies{margin:0;gap:12px;position:sticky;top:104px}
+ .fig{max-height:calc(100vh - 170px)}
+ .set:first-child{margin-top:0}.set{margin-top:34px}.set legend{font-size:24px;margin-bottom:14px}
+ .chk{grid-template-columns:1fr 1fr;gap:4px 20px}
+ .note{padding:32px 32px 26px}.note .say{font-size:31px}
+ .visit .lay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;margin-top:64px;align-items:start}
+ .visit .photo{margin:0;position:sticky;top:108px}.visit .photo img{aspect-ratio:5/6}
+ .visit .parts{margin:0;gap:52px}.visit h3{font-size:36px;letter-spacing:-.025em}
+ .visit h2{max-width:13em}
+ .pair .q{padding:28px 28px 22px}.pair .q blockquote{font-size:28px}
+ .shot{margin:0;padding:0}.story.sec{padding-top:0;padding-bottom:112px}.story .joined{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.story .joined .shot{margin-left:calc(-1*max(var(--pad),(100vw - var(--wrap))/2))}.shot img{aspect-ratio:1/1;object-position:60% 0;clip-path:polygon(0 0,100% 0,100.0% 100.00%,85.6% 100.00%,85.6% 97.40%,75.7% 97.40%,75.7% 94.80%,62.2% 94.80%,62.2% 97.40%,52.9% 97.40%,52.9% 92.20%,39.7% 92.20%,39.7% 100.00%,28.5% 100.00%,28.5% 92.20%,16.2% 92.20%,16.2% 97.40%,0.0% 97.40%)}.shot figcaption{padding:14px 0 0 max(var(--pad),calc((100vw - var(--wrap))/2));font-size:18px}.story .words{padding-top:64px}
+ .story h2,html[lang=es] .story h2{font-size:clamp(56px,6.4vw,100px);line-height:.92;letter-spacing:-.045em}html[lang=es] .story h2{font-size:clamp(54px,5.9vw,92px)}
+ .laid li{background-size:auto,4400px}.laid li:nth-child(1){background-position:0 0,-60px -467px}.laid li:nth-child(2){background-position:0 0,-1300px -121px}.laid li:nth-child(5){background-position:0 0,-500px -1276px}
+ .laid{margin-top:40px;gap:5px}.laid li{min-height:78px;font-size:26px;padding:16px 24px 11px}
+ .story .two{grid-template-columns:1fr 1fr;gap:80px;margin-top:64px;font-size:22px}.story,.form{background-size:auto,1600px}.form{background-size:1600px}
+ .form.sec{padding-top:96px;padding-bottom:96px}.slab{padding:72px 64px 64px;margin:0}.form .q{margin-top:56px}.form .q blockquote{font-size:30px;letter-spacing:-.02em}
+ .form .lay{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
+ .find .lay{display:grid;grid-template-columns:6fr 5fr;gap:80px}
+ .find h2,html[lang=es] .find h2{font-size:clamp(84px,8.4vw,132px);letter-spacing:-.045em;line-height:.92}.find address{font-size:24px;margin-top:28px}.go{margin-top:32px}
+ .facts{margin-top:8px;gap:48px}
+ .qs .lay{display:grid;grid-template-columns:5fr 7fr;gap:80px}.qa{margin-top:6px}.qa summary{font-size:25px;min-height:78px}
+ .foot{padding:72px 0 56px}.foot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px;align-items:end}
+}
+@media (min-width:1000px) and (max-width:1299px){:root{--pad:32px}.hero .btn.call{font-size:21px;min-height:62px;padding-left:14px;padding-right:14px}.hero .inner{column-gap:28px;padding-top:24px;padding-bottom:24px}.stage{--f:min(400px,calc(100vh - 250px))}.lab{width:104px;margin-left:4px}.lb{font-size:17px;padding-left:7px;padding-right:4px}.pic{width:25vw}.who{font-size:18px;margin-top:14px}.speech{padding:14px 16px 4px}.speech p{font-size:19px}.speech .warn{font-size:16px}.proof,.bookq{font-size:16px}.act{margin-top:16px}.bub{min-height:196px}.under{margin-top:6px}.hq{margin-top:6px}.hq blockquote{font-size:18px}.tapq{font-size:24px}}
+@media (max-width:374px){.proof svg{width:26px;height:26px}.lang button{padding-left:9px;padding-right:9px}.brand{font-size:15px}.hero .btn.call{font-size:20px;padding-left:12px;padding-right:12px}.tapq{font-size:18px}}
+@media (max-width:699px) and (max-height:780px){html h1{font-size:46px}html[lang=es] h1{font-size:39px}.hero .txt{padding-top:12px}.who{margin-top:5px}.stage{margin-top:12px}.act{margin-top:10px}.hero .btn.call{min-height:56px}.under{margin-top:4px}.hq{margin-top:2px}}
+@media (max-width:374px){html[lang=es] h1{font-size:10.8vw}.hero .btn.call{font-size:19px}html[lang=es] .hero .btn.call{font-size:18px;gap:8px}#herolabel{white-space:nowrap}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to the page</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="body"><path d="M100.0 10.0C104.0 10.0 108.8 10.0 112.0 12.0C115.2 14.0 117.6 18.0 119.0 22.0C120.4 26.0 120.5 31.3 120.5 36.0C120.5 40.7 120.2 45.7 119.0 50.0C117.8 54.3 114.5 58.8 113.0 62.0C111.5 65.2 110.4 66.0 110.0 69.0C109.6 72.0 109.0 76.7 110.5 80.0C112.0 83.3 114.9 86.7 119.0 89.0C123.1 91.3 130.0 92.0 135.0 94.0C140.0 96.0 145.3 97.7 149.0 101.0C152.7 104.3 155.2 108.8 157.0 114.0C158.8 119.2 159.2 125.0 160.0 132.0C160.8 139.0 161.2 148.0 162.0 156.0C162.8 164.0 163.8 173.0 165.0 180.0C166.2 187.0 167.2 191.0 169.0 198.0C170.8 205.0 174.2 214.3 176.0 222.0C177.8 229.7 179.0 238.0 180.0 244.0C181.0 250.0 180.8 254.0 182.0 258.0C183.2 262.0 185.8 264.0 187.0 268.0C188.2 272.0 189.2 277.3 189.0 282.0C188.8 286.7 187.5 292.7 186.0 296.0C184.5 299.3 181.8 302.2 180.0 302.0C178.2 301.8 176.2 298.7 175.0 295.0C173.8 291.3 173.5 285.2 173.0 280.0C172.5 274.8 172.3 268.7 172.0 264.0C171.7 259.3 172.5 258.0 171.0 252.0C169.5 246.0 165.7 235.7 163.0 228.0C160.3 220.3 157.0 212.3 155.0 206.0C153.0 199.7 152.5 197.0 151.0 190.0C149.5 183.0 147.5 172.0 146.0 164.0C144.5 156.0 142.9 147.0 142.0 142.0C141.1 137.0 140.8 132.7 140.5 134.0C140.2 135.3 140.5 143.7 140.0 150.0C139.5 156.3 138.2 165.3 137.5 172.0C136.8 178.7 135.8 184.7 135.5 190.0C135.2 195.3 135.2 198.7 136.0 204.0C136.8 209.3 138.8 215.7 140.0 222.0C141.2 228.3 142.4 235.0 143.0 242.0C143.6 249.0 143.7 256.0 143.5 264.0C143.3 272.0 142.9 281.0 142.0 290.0C141.1 299.0 139.3 309.7 138.0 318.0C136.7 326.3 134.8 334.0 134.0 340.0C133.2 346.0 132.8 348.7 133.0 354.0C133.2 359.3 135.0 365.0 135.0 372.0C135.0 379.0 134.3 388.0 133.0 396.0C131.7 404.0 128.7 413.7 127.0 420.0C125.3 426.3 123.2 430.2 123.0 434.0C122.8 437.8 124.7 440.3 126.0 443.0C127.3 445.7 130.8 448.0 131.0 450.0C131.2 452.0 130.2 454.2 127.0 455.0C123.8 455.8 115.3 456.0 112.0 455.0C108.7 454.0 107.6 452.5 107.0 449.0C106.4 445.5 108.1 439.8 108.5 434.0C108.9 428.2 109.6 421.7 109.5 414.0C109.4 406.3 107.9 396.7 108.0 388.0C108.1 379.3 109.8 369.7 110.0 362.0C110.2 354.3 109.5 350.3 109.0 342.0C108.5 333.7 107.8 322.3 107.0 312.0C106.2 301.7 105.2 288.0 104.0 280.0C102.8 272.0 101.3 264.0 100.0 264.0C98.7 264.0 97.2 272.0 96.0 280.0C94.8 288.0 93.8 301.7 93.0 312.0C92.2 322.3 91.5 333.7 91.0 342.0C90.5 350.3 89.8 354.3 90.0 362.0C90.2 369.7 91.9 379.3 92.0 388.0C92.1 396.7 90.6 406.3 90.5 414.0C90.4 421.7 91.1 428.2 91.5 434.0C91.9 439.8 93.6 445.5 93.0 449.0C92.4 452.5 91.3 454.0 88.0 455.0C84.7 456.0 76.2 455.8 73.0 455.0C69.8 454.2 68.8 452.0 69.0 450.0C69.2 448.0 72.7 445.7 74.0 443.0C75.3 440.3 77.2 437.8 77.0 434.0C76.8 430.2 74.7 426.3 73.0 420.0C71.3 413.7 68.3 404.0 67.0 396.0C65.7 388.0 65.0 379.0 65.0 372.0C65.0 365.0 66.8 359.3 67.0 354.0C67.2 348.7 66.8 346.0 66.0 340.0C65.2 334.0 63.3 326.3 62.0 318.0C60.7 309.7 58.9 299.0 58.0 290.0C57.1 281.0 56.7 272.0 56.5 264.0C56.3 256.0 56.4 249.0 57.0 242.0C57.6 235.0 58.8 228.3 60.0 222.0C61.2 215.7 63.2 209.3 64.0 204.0C64.8 198.7 64.8 195.3 64.5 190.0C64.2 184.7 63.2 178.7 62.5 172.0C61.8 165.3 60.5 156.3 60.0 150.0C59.5 143.7 59.8 135.3 59.5 134.0C59.2 132.7 58.9 137.0 58.0 142.0C57.1 147.0 55.5 156.0 54.0 164.0C52.5 172.0 50.5 183.0 49.0 190.0C47.5 197.0 47.0 199.7 45.0 206.0C43.0 212.3 39.7 220.3 37.0 228.0C34.3 235.7 30.5 246.0 29.0 252.0C27.5 258.0 28.3 259.3 28.0 264.0C27.7 268.7 27.5 274.8 27.0 280.0C26.5 285.2 26.2 291.3 25.0 295.0C23.8 298.7 21.8 301.8 20.0 302.0C18.2 302.2 15.5 299.3 14.0 296.0C12.5 292.7 11.2 286.7 11.0 282.0C10.8 277.3 11.8 272.0 13.0 268.0C14.2 264.0 16.8 262.0 18.0 258.0C19.2 254.0 19.0 250.0 20.0 244.0C21.0 238.0 22.2 229.7 24.0 222.0C25.8 214.3 29.2 205.0 31.0 198.0C32.8 191.0 33.8 187.0 35.0 180.0C36.2 173.0 37.2 164.0 38.0 156.0C38.8 148.0 39.2 139.0 40.0 132.0C40.8 125.0 41.2 119.2 43.0 114.0C44.8 108.8 47.3 104.3 51.0 101.0C54.7 97.7 60.0 96.0 65.0 94.0C70.0 92.0 76.9 91.3 81.0 89.0C85.1 86.7 88.0 83.3 89.5 80.0C91.0 76.7 90.4 72.0 90.0 69.0C89.6 66.0 88.5 65.2 87.0 62.0C85.5 58.8 82.2 54.3 81.0 50.0C79.8 45.7 79.5 40.7 79.5 36.0C79.5 31.3 79.6 26.0 81.0 22.0C82.4 18.0 84.8 14.0 88.0 12.0C91.2 10.0 96.0 10.0 100.0 10.0Z"/></clipPath>
+<symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 2.5 3.9 4.2C3 4.7 2.600 5.600 2.700 6.600c.8 7.700 7 13.900 14.700 14.700 1 .1 1.900-.3 2.400-1.200l1.700-3.300c.3-.7.1-1.500-.5-1.900l-4-2.500c-.6-.4-1.400-.3-1.900.2l-1.500 1.500c-2.200-1.100-3.900-2.800-5-5l1.500-1.500c.5-.5.6-1.300.2-1.900L9.100 3c-.4-.6-1.200-.8-1.900-.5Z"/></symbol>
+<symbol id="pl" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="3" d="M12 3v18M3 12h18"/></symbol></defs></svg>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="#main" data-i-aria-label="home_label" aria-label="Pynkerton Chiropractic Group, top of page"><span>Pynkerton</span><span>Chiropractic Group</span></a>
+ <a class="wide bk" href="https://app.acuityscheduling.com/schedule.php?owner=21699483" target="_blank" rel="noopener" data-i="book">Book online</a>
+ <a class="wide btn call" href="tel:+13172577463"><svg width="20" height="20" aria-hidden="true"><use href="#ph"/></svg>(317) 257-7463</a>
+ <div class="lang" role="group" data-i-aria-label="lang_label" aria-label="Choose a language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap inner">
+ <div class="txt"><h1><span data-i="h1a">Car crash?</span> <span data-i="h1b">Start here.</span></h1>
+ <p class="who" data-i="who">Dr. P. Dion Newton, D.C., chiropractor, 52nd &amp; Keystone</p></div>
+ <div class="stage"><p class="tapq needjs" id="tapq" data-i="hero_tap">Tap where it hurts:</p>
+  <svg viewBox="18 -6 164 248" class="fig hf" id="hfig" aria-hidden="true" focusable="false"><g clip-path="url(#body)"><path class="rg sk" d="M141 134L170 130L200 134L200 310L166 310L158 240L149 192L142 150ZM59 134L30 130L0 134L0 310L34 310L42 240L51 192L58 150Z"/><path class="rg sk" d="M50 212H150V264L100 272L50 264Z"/><path class="rg" data-r="head" d="M70 0H130V66H70Z"/><path class="rg" data-r="neck" d="M78 66H122V106L100 110L78 106Z"/><path class="rg" data-r="shoulders" d="M120 80L180 80L180 131L140.5 133L133 118L120 106ZM80 80L20 80L20 131L59.5 133L67 118L80 106Z"/><path class="rg" data-r="mid" d="M80 106L100 110L120 106L133 118L140.5 133L145 164H55L59.5 133L67 118Z"/><path class="rg" data-r="low" d="M55 164H145V212H55Z"/></g><g class="ln"><path d="M72 118Q70 138 84 150Q90 136 86 120M128 118Q130 138 116 150Q110 136 114 120"/><g class="sp"><path d="M97.5 74.0h5.0"/><path d="M97.3 81.7h5.4"/><path d="M97.1 89.4h5.8"/><path d="M96.9 97.1h6.3"/><path d="M96.7 104.8h6.7"/><path d="M96.5 112.5h7.1"/><path d="M96.2 120.2h7.5"/><path d="M96.0 127.9h7.9"/><path d="M95.8 135.6h8.4"/><path d="M95.6 143.3h8.8"/><path d="M95.4 151.0h9.2"/><path d="M95.2 158.7h9.6"/><path d="M95.0 166.4h10.0"/><path d="M94.8 174.10000000000002h10.5"/><path d="M94.6 181.8h10.9"/><path d="M94.3 189.5h11.3"/><path d="M94.1 197.2h11.7"/><path d="M93.9 204.9h12.1"/></g></g><path class="ht go" d="M18 133H50V222H150V133H182V244H18Z"/><path class="ht" data-r="head" d="M66 -6H134V51H66Z"/><path class="ht" data-r="shoulders" d="M127 70L182 70L182 133L127 133ZM73 70L18 70L18 133L73 133Z"/><path class="ht" data-r="mid" d="M73 108H127V133H150V165H50V133H73Z"/><path class="ht" data-r="low" d="M46 165H154V222H46Z"/><path class="ht" data-r="neck" d="M73 51H127V108H73Z"/></svg>
+  <div class="lab needjs" role="group" aria-labelledby="tapq"><button type="button" class="lb" data-p="neck" aria-pressed="false" data-i="neck">Neck</button><button type="button" class="lb" data-p="shoulders" aria-pressed="false" data-i="shoulders">Shoulders</button><button type="button" class="lb" data-p="mid" aria-pressed="false" data-i="mid">Mid back</button><button type="button" class="lb" data-p="low" aria-pressed="false" data-i="low">Low back</button><a class="lb" href="#where" data-i="more">More spots</a></div>
+  <div class="pic" id="pic"><div class="stones d" aria-hidden="true"><i style="left:-4.9%;top:0.00%;width:15.4%;height:2.17%;--c:#e3e6e6;--d:0ms"></i><i style="left:-5.1%;top:2.17%;width:13.9%;height:2.17%;--c:#d3d8d9;--d:9ms"></i><i style="left:-15.5%;top:2.17%;width:10.4%;height:2.17%;--c:#b3bbbf;--d:99ms"></i><i style="left:0.4%;top:4.35%;width:7.8%;height:2.17%;--c:#d3d8d9;--d:18ms"></i><i style="left:-14.8%;top:4.35%;width:15.2%;height:2.17%;--c:#98a3a9;--d:108ms"></i><i style="left:-24.1%;top:4.35%;width:9.3%;height:2.17%;--c:#b3bbbf;--d:198ms"></i><i style="left:-12.1%;top:6.52%;width:16.0%;height:2.17%;--c:#dfe1df;--d:27ms"></i><i style="left:-25.7%;top:6.52%;width:13.6%;height:2.17%;--c:#d3d8d9;--d:117ms"></i><i style="left:0.5%;top:8.70%;width:12.8%;height:2.17%;--c:#98a3a9;--d:36ms"></i><i style="left:-15.8%;top:8.70%;width:16.3%;height:2.17%;--c:#98a3a9;--d:126ms"></i><i style="left:-5.5%;top:10.87%;width:12.8%;height:2.17%;--c:#eceeee;--d:45ms"></i><i style="left:3.5%;top:13.04%;width:7.8%;height:2.17%;--c:#eceeee;--d:54ms"></i><i style="left:0.2%;top:15.22%;width:7.5%;height:2.17%;--c:#b3bbbf;--d:63ms"></i><i style="left:2.6%;top:17.39%;width:11.1%;height:2.17%;--c:#e3e6e6;--d:72ms"></i><i style="left:-3.5%;top:84.78%;width:7.5%;height:2.17%;--c:#b3bbbf;--d:351ms"></i><i style="left:-6.9%;top:91.30%;width:12.5%;height:2.17%;--c:#eceeee;--d:378ms"></i><i style="left:-9.8%;top:97.83%;width:12.0%;height:2.17%;--c:#e3e6e6;--d:405ms"></i></div><img src="img/dr-newton.jpg" width="923" height="1180" fetchpriority="high" data-i-alt="hero_alt" alt="Dr. P. Dion Newton, smiling in navy scrubs, in front of the stone wall at his office"></div></div>
+ <svg id="lead" aria-hidden="true" focusable="false"></svg>
+ <div class="act"><div class="bub" id="bub" aria-live="polite"><div class="speech ph needjs" id="hph" aria-hidden="true"><p data-i="hero_ph">Tap the body. We write what to say when you call.</p></div>
+  <div class="speech" id="hnote" hidden><p id="hsay"></p><p class="warn" data-i="warn">Severe headache, numbness, chest pain or trouble breathing? Call 911 first.</p><a class="cb" href="#callme" data-i="cb">Office closed? Ask us to call you</a></div>
+  <div class="speech em" id="hem" tabindex="-1" hidden><p data-i="em_h">Call 911 or go to the ER first.</p><a class="cb" href="#flags" data-i="fix">Change my answers</a></div></div>
+ <a class="btn call" id="herocall" href="tel:+13172577463"><svg width="24" height="24" aria-hidden="true"><use href="#ph"/></svg><span id="herolabel" data-i="call_long">Call (317) 257-7463</span></a>
+ <p class="tip" id="tip" data-i="tip" hidden>Put us on speaker, then come back here to read it.</p>
+ <div class="under"><p class="proof"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 1.8 3.1 6.5 7.1.9-5.2 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L1.8 9.200l7.100-.9z"/></svg><span data-i="proof">4.6 stars from 232 Google reviews</span></p>
+ <a class="bookq" href="https://app.acuityscheduling.com/schedule.php?owner=21699483" target="_blank" rel="noopener" data-i="book">Book online</a></div>
+ <figure class="hq"><blockquote class="en" lang="en">“I got hit by a drunk driver… Knew exactly what to do.”</blockquote><blockquote class="es" lang="es">“Muy profesional y de verdade ayudo a mi problema de espalda…”</blockquote><figcaption data-i="hq_src">Google review, November 2020</figcaption></figure></div>
+</div></section>
+
+<section class="sec tool" id="where"><div class="wrap">
+ <h2 data-i="tool_h">Hurts somewhere else? Mark it too.</h2><p class="lead" data-i="tool_p">Tap the front or the back, then pick when it happened. Your note updates as you go.</p>
+ <noscript><p class="lead" data-i="noscript">The body map needs JavaScript. You can also just call and tell us where it hurts and when the crash happened.</p></noscript>
+ <div class="grid2 needjs">
+  <div class="bodies"><div class="ask" id="ask" role="group" aria-labelledby="askq" hidden><p id="askq" tabindex="-1"></p><div><button type="button" class="btn solid" id="askyes" data-i="yes">Yes</button><button type="button" class="btn line" id="askno" data-i="no">No</button></div></div><figure><figcaption data-i="front">Front</figcaption><svg viewBox="8 4 184 456" class="fig" aria-hidden="true" focusable="false"><g clip-path="url(#body)"><path class="rg" data-r="head" d="M70 0H130V66H70Z"/><path class="rg" data-r="neck" d="M78 66H122V106L100 110L78 106Z"/><path class="rg" data-r="shoulders" d="M120 80L180 80L180 131L140.5 133L133 118L120 106ZM80 80L20 80L20 131L59.5 133L67 118L80 106Z"/><path class="rg" data-r="arms" d="M141 134L170 130L200 134L200 310L166 310L158 240L149 192L142 150ZM59 134L30 130L0 134L0 310L34 310L42 240L51 192L58 150Z"/><path class="rg" data-r="chest" d="M80 106L100 110L120 106L133 118L140.5 133L145 160L140 206H60L55 160L59.5 133L67 118Z"/><path class="rg" data-r="hips" d="M50 206H150V264L100 272L50 264Z"/><path class="rg" data-r="legs" d="M50 264L100 272L150 264V460H50Z"/></g><g class="ln"><path d="M94 104Q84 100 68 103M106 104Q116 100 132 103M100 112V136M76 142Q88 151 98 143M124 142Q112 151 102 143M100 160V196"/><path d="M76 344Q82 350 88 344M112 344Q118 350 124 344"/></g><path class="ht" data-r="head" d="M70 0H130V58H70Z"/><path class="ht" data-r="neck" d="M76 58H124V104L100 108L76 104Z"/><path class="ht" data-r="shoulders" d="M120 80L180 80L180 131L140.5 133L133 118L120 106ZM80 80L20 80L20 131L59.5 133L67 118L80 106Z"/><path class="ht" data-r="arms" d="M144 134L200 134L200 316L158 316L150 220L144 160ZM56 134L0 134L0 316L42 316L50 220L56 160Z"/><path class="ht" data-r="chest" d="M80 106L100 110L120 106L133 118L140.5 133L145 160L140 206H60L55 160L59.5 133L67 118Z"/><path class="ht" data-r="hips" d="M50 206H150V264L100 272L50 264Z"/><path class="ht" data-r="legs" d="M50 264L100 272L150 264V460H50Z"/></svg></figure><figure><figcaption data-i="back">Back</figcaption><svg viewBox="8 4 184 456" class="fig" aria-hidden="true" focusable="false"><g clip-path="url(#body)"><path class="rg" data-r="head" d="M70 0H130V66H70Z"/><path class="rg" data-r="neck" d="M78 66H122V106L100 110L78 106Z"/><path class="rg" data-r="shoulders" d="M120 80L180 80L180 131L140.5 133L133 118L120 106ZM80 80L20 80L20 131L59.5 133L67 118L80 106Z"/><path class="rg" data-r="arms" d="M141 134L170 130L200 134L200 310L166 310L158 240L149 192L142 150ZM59 134L30 130L0 134L0 310L34 310L42 240L51 192L58 150Z"/><path class="rg" data-r="mid" d="M80 106L100 110L120 106L133 118L140.5 133L145 164H55L59.5 133L67 118Z"/><path class="rg" data-r="low" d="M55 164H145V212H55Z"/><path class="rg" data-r="hips" d="M50 212H150V264L100 272L50 264Z"/><path class="rg" data-r="legs" d="M50 264L100 272L150 264V460H50Z"/></g><g class="ln"><path d="M72 118Q70 138 84 150Q90 136 86 120M128 118Q130 138 116 150Q110 136 114 120"/><path d="M84 262Q92 268 99 260M116 262Q108 268 101 260M76 350Q82 345 88 350M112 350Q118 345 124 350"/><g class="sp"><path d="M97.5 74.0h5.0"/><path d="M97.3 81.7h5.4"/><path d="M97.1 89.4h5.8"/><path d="M96.9 97.1h6.3"/><path d="M96.7 104.8h6.7"/><path d="M96.5 112.5h7.1"/><path d="M96.2 120.2h7.5"/><path d="M96.0 127.9h7.9"/><path d="M95.8 135.6h8.4"/><path d="M95.6 143.3h8.8"/><path d="M95.4 151.0h9.2"/><path d="M95.2 158.7h9.6"/><path d="M95.0 166.4h10.0"/><path d="M94.8 174.10000000000002h10.5"/><path d="M94.6 181.8h10.9"/><path d="M94.3 189.5h11.3"/><path d="M94.1 197.2h11.7"/><path d="M93.9 204.9h12.1"/></g></g><path class="ht" data-r="head" d="M70 0H130V58H70Z"/><path class="ht" data-r="neck" d="M76 58H124V104L100 108L76 104Z"/><path class="ht" data-r="shoulders" d="M120 80L180 80L180 131L140.5 133L133 118L120 106ZM80 80L20 80L20 131L59.5 133L67 118L80 106Z"/><path class="ht" data-r="arms" d="M144 134L200 134L200 316L158 316L150 220L144 160ZM56 134L0 134L0 316L42 316L50 220L56 160Z"/><path class="ht" data-r="mid" d="M80 106L100 110L120 106L133 118L140.5 133L145 164H55L59.5 133L67 118Z"/><path class="ht" data-r="low" d="M55 164H145V212H55Z"/><path class="ht" data-r="hips" d="M50 212H150V264L100 272L50 264Z"/><path class="ht" data-r="legs" d="M50 264L100 272L150 264V460H50Z"/></svg></figure></div>
+  <div>
+   <fieldset class="set lg1"><legend data-i="chips_label">Where it hurts</legend><div class="chips" id="parts">
+    <button type="button" class="chip" data-p="head" aria-pressed="false" data-i="head">Head</button><button type="button" class="chip" data-p="neck" aria-pressed="false" data-i="neck">Neck</button><button type="button" class="chip" data-p="shoulders" aria-pressed="false" data-i="shoulders">Shoulders</button><button type="button" class="chip" data-p="chest" aria-pressed="false" data-i="chest">Chest</button><button type="button" class="chip" data-p="mid" aria-pressed="false" data-i="mid">Mid back</button><button type="button" class="chip" data-p="low" aria-pressed="false" data-i="low">Low back</button><button type="button" class="chip" data-p="hips" aria-pressed="false" data-i="hips">Hips</button><button type="button" class="chip" data-p="arms" aria-pressed="false" data-i="arms">Arms</button><button type="button" class="chip" data-p="legs" aria-pressed="false" data-i="legs">Legs</button></div></fieldset>
+   <fieldset class="set"><legend data-i="when_h">When was the crash?</legend><div class="chips" id="when">
+    <button type="button" class="chip" data-w="0" aria-pressed="false" data-i="w0">Today</button><button type="button" class="chip" data-w="1" aria-pressed="false" data-i="w1">Yesterday</button><button type="button" class="chip" data-w="2" aria-pressed="false" data-i="w2">A few days ago</button><button type="button" class="chip" data-w="3" aria-pressed="false" data-i="w3">Over a week ago</button></div></fieldset>
+   <fieldset class="set" id="flags"><legend data-i="flags_h">Do you have any of these right now?</legend><div class="chk">
+    <label><input type="checkbox" autocomplete="off"><span data-i="f0">Severe headache</span></label><label><input type="checkbox" autocomplete="off"><span data-i="f1">Numbness or weakness</span></label><label><input type="checkbox" autocomplete="off"><span data-i="f2">Trouble breathing or chest pain</span></label><label><input type="checkbox" autocomplete="off"><span data-i="f3">Loss of bladder or bowel control</span></label></div></fieldset>
+   <div aria-live="polite">
+    <div class="note" id="note"><h3 data-i="note_h">What to tell us when you call</h3><p class="say empty" id="say" data-i="note_empty">Tap a spot on the body and your note writes itself here.</p><p class="warn" id="nwarn" data-i="warn" hidden>Severe headache, numbness, chest pain or trouble breathing? Call 911 first.</p>
+     <div class="row" id="noterow" hidden><a class="btn call" href="tel:+13172577463"><svg width="20" height="20" aria-hidden="true"><use href="#ph"/></svg><span data-i="note_call">Call and read this</span></a><button type="button" class="btn line" id="copy" data-i="note_copy">Copy the note</button><button type="button" class="plain" id="clear" data-i="clear">Start over</button></div><a class="cb" id="ncb" href="#callme" data-i="cb" hidden>Office closed? Ask us to call you</a>
+     <p class="small" data-i="note_small">This is not a diagnosis. Nothing is sent unless you ask for a call.</p></div>
+    <div class="note em" id="em" tabindex="-1" hidden><h3 data-i="em_h">Call 911 or go to the ER first.</h3><p data-i="em_p">What you checked needs emergency care now, before any chiropractor. Once they have seen you, call us.</p><div class="row"><a class="btn call" href="tel:911"><svg width="20" height="20" aria-hidden="true"><use href="#ph"/></svg><span data-i="em_call">Call 911</span></a></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2 data-i="steps_h">What to do now, in order</h2>
+ <ol class="steps">
+  <li><span class="n" aria-hidden="true">1</span><h3 data-i="s1h">Rule out an emergency</h3><p data-i="s1p">Severe headache, chest pain, numbness, trouble breathing or loss of bladder control? Call 911 or go to the ER first.</p></li>
+  <li><span class="n" aria-hidden="true">2</span><h3 data-i="s2h">Mark where it hurts</h3><p data-i="s2p">Use the body above. Your taps become a short note, so you don’t have to find the words on the phone.</p></li>
+  <li><span class="n" aria-hidden="true">3</span><h3 data-i="s3h">Call the office</h3><p data-i="s3p">Read us your note and ask for the next open time.</p></li>
+  <li><span class="n" aria-hidden="true">4</span><h3 data-i="s4h">Get examined, get answers</h3><p data-i="s4p">Dr. Newton examines you. Then he tells you what he found and what he suggests.</p></li>
+ </ol>
+ <div class="stepq"><figure class="q crash es"><blockquote lang="en">“I got hit by a drunk driver… Knew exactly what to do. I highly recommend!”</blockquote><p class="tr" data-i="q1_tr"></p><figcaption data-i="q1_src">Google review, November 2020</figcaption></figure></div>
+</div></section>
+
+<section class="sec visit"><div class="wrap">
+ <h2 data-i="visit_h">At your first visit, he explains what he finds</h2>
+ <div class="lay"><div class="photo"><img src="img/exam-hands.jpg" width="1100" height="1100" loading="lazy" data-i-alt="hands_alt" alt="A pair of hands, fingers spread, resting on the back of a person in an olive shirt"></div>
+ <div class="parts">
+  <div><h3 data-i="v1h">You talk, he listens</h3><p data-i="v1p">It starts with your case history: the crash, where it hurts, and what your body has been through before.</p></div>
+  <div class="pair"><h3 data-i="v2h">He examines you</h3><p data-i="v2p">An orthopedic, neurological and chiropractic exam. X-rays may be taken.</p><figure class="q en"><blockquote lang="en">“He takes the time to evaluate his patients very well.”</blockquote><figcaption data-i="q2_src">Google review, October 2025</figcaption></figure><figure class="q es"><blockquote lang="es">“Me sentí confortable después de la consulta. El doctor 10/10”</blockquote><figcaption data-i="qe2">Google review, May 2024</figcaption></figure></div>
+  <div class="pair"><h3 data-i="v3h">He tells you what he found</h3><p data-i="v3p">You hear the findings in plain words, then he outlines a plan. Ask him anything.</p><figure class="q"><blockquote lang="es">“te explica muy bien”</blockquote><p class="tr" data-i="q3_tr">“He explains things to you very well”</p><figcaption data-i="q3_src">Google review in Spanish, August 2024</figcaption></figure></div>
+ </div></div>
+</div></section>
+
+<section class="sec story" id="doctor"><div class="wrap">
+ <div class="joined"><figure class="shot"><img src="img/video-poster.jpg" width="1530" height="1040" loading="lazy" data-i-alt="vid_alt" alt="Dr. Newton helping a patient stretch: she lies face down while he holds her knee and steadies her hip"><figcaption><span data-i="vid_s">Video coming, in English and Spanish</span></figcaption></figure>
+ <div class="words"><h2><span data-i="st_a">Mr. Indiana.</span> <span data-i="st_b">Now your chiropractor.</span></h2>
+ <ul class="laid"><li data-i="c1">Full football scholarship</li><li>Mr. Indianapolis</li><li aria-hidden="true"></li><li aria-hidden="true"></li><li>Mr. Ball State University</li><li aria-hidden="true"></li></ul></div></div>
+ <div class="two"><p data-i="st_1">Dr. Newton is a native of Marion, Indiana. He went to college on a full football scholarship, competed as a bodybuilder and worked as a personal fitness consultant.</p><p data-i="st_2">Graduate of Logan College of Chiropractic, St. Louis. Winner of its Meritorious Award for his work recruiting students at historically Black colleges.</p></div>
+</div></section>
+
+<section class="sec form" id="callme"><div class="wrap"><div class="slab lay">
+ <div><h2 data-i="form_h">Want us to call you?</h2><p class="lead" data-i="form_p">A phone number is enough. The rest helps us get ready.</p>
+ <figure class="q en"><blockquote lang="en">“Dr. Newton has done an outstanding job in assisting me in recovering from my accident”</blockquote><figcaption data-i="q4_src">Google review, May 2023</figcaption></figure><figure class="q es"><blockquote lang="es">“siempre te reciben con una sonrisa”</blockquote><figcaption data-i="q3_src">Google review in Spanish, August 2024</figcaption></figure></div>
+ <form id="form" novalidate>
+  <div class="fnote" id="fnote" hidden><h3 data-i="fnote_h">Your note</h3><p id="fsay"></p></div>
+  <fieldset class="set"><legend data-i="fq1">What happened?</legend><div class="chips one"><button type="button" class="chip" id="crash" aria-pressed="false" data-i="a1">Car crash</button><button type="button" class="chip" aria-pressed="false" data-i="a2">Fall or injury</button><button type="button" class="chip" aria-pressed="false" data-i="a3">Pain that won’t quit</button></div></fieldset>
+  <fieldset class="set"><legend data-i="fq2">Best time to call</legend><div class="chips one"><button type="button" class="chip" aria-pressed="false" data-i="b1">Morning</button><button type="button" class="chip" aria-pressed="false" data-i="b2">Afternoon</button></div></fieldset>
+  <fieldset class="set"><legend data-i="fq3">Which language?</legend><div class="chips one"><button type="button" class="chip" aria-pressed="false" lang="en">English</button><button type="button" class="chip" aria-pressed="false" lang="es">Español</button></div></fieldset>
+  <div class="fields"><label><span data-i="fname">First name</span><input type="text" autocomplete="given-name" name="n"></label><label><span data-i="fphone">Phone number</span><input type="tel" autocomplete="tel" inputmode="tel" name="p" id="fp" aria-describedby="msg"></label></div>
+  <button class="btn solid" type="submit" data-i="form_go">Ask for a call</button>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="priv" data-i="note_small">This is not a diagnosis. Nothing is sent unless you ask for a call.</p>
+ </form>
+</div></div></section>
+
+<section class="sec find" id="find"><div class="wrap lay">
+ <div><h2 data-i="loc_h">52nd &amp; Keystone</h2><address><span data-i="loc_p">Keystone Shopping Plaza</span><br>2102 E 52nd St, Ste E<br>Indianapolis, IN 46205</address>
+ <div class="go"><a class="btn call" href="tel:+13172577463"><svg width="20" height="20" aria-hidden="true"><use href="#ph"/></svg><span data-i="call_long">Call (317) 257-7463</span></a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=2102+E+52nd+St+Ste+E,+Indianapolis,+IN+46205" target="_blank" rel="noopener" data-i="loc_dir">Get directions</a></div></div>
+ <div class="facts"><div><h3 data-i="hrs_h">Hours</h3><dl class="hrs"><div><dt data-i="d1">Mon, Tue, Wed, Fri</dt><dd data-i="d1h">9:00 to 12:30, then 2:30 to 6:00</dd></div><div><dt data-i="d2">Saturday</dt><dd data-i="d2h">9:00 to noon</dd></div><div><dt data-i="d3">Thursday, Sunday</dt><dd data-i="d3h">Closed</dd></div></dl></div>
+ <div><h3 data-i="ins_h">Insurance</h3><p data-i="ins_p">Anthem, Blue Cross/Blue Shield, Sagamore, Hoosier Healthwise and Cigna. Yours not here? Call and ask.</p></div></div>
+</div></section>
+
+<section class="sec qs"><div class="wrap lay">
+ <h2 data-i="qa_h">What people ask after a crash</h2>
+ <div class="qa">
+  <details><summary><span data-i="qa1">Should I go to the ER first?</span><svg width="20" height="20" aria-hidden="true"><use href="#pl"/></svg></summary><p data-i="an1">Yes, if you have a severe headache, numbness, trouble breathing, chest pain or loss of bladder control. If you are unsure, treat it as an emergency.</p></details>
+  <details><summary><span data-i="qa2">Will I need X-rays?</span><svg width="20" height="20" aria-hidden="true"><use href="#pl"/></svg></summary><p data-i="an2">Maybe. Dr. Newton takes your history and examines you. X-rays may be taken as part of that visit.</p></details>
+  <details><summary><span data-i="qa3">Who pays after a car crash?</span><svg width="20" height="20" aria-hidden="true"><use href="#pl"/></svg></summary><p><span data-i="an3">It depends on your coverage, and we can’t promise what an insurer will pay. Call before you come in and have your insurance card handy.</span></p></details>
+  <details><summary><span data-i="qa4">Can we talk in Spanish?</span><svg width="20" height="20" aria-hidden="true"><use href="#pl"/></svg></summary><p><span data-i="an4">Yes. Ask for Spanish when you call.</span></p></details>
+  <details><summary><span data-i="qa5">I wasn’t in a crash. Can I still come?</span><svg width="20" height="20" aria-hidden="true"><use href="#pl"/></svg></summary><p data-i="an5">Yes. Dr. Newton offers chiropractic adjustments and assisted stretching.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <div><a class="num" href="tel:+13172577463">317-25-SPINE</a><p><strong data-i="foot_1">Dr. P. Dion Newton, D.C., chiropractor</strong><br>Pynkerton Chiropractic Group</p><p data-i="foot_2">In an emergency, call 911.</p></div>
+ <div><p class="small" data-i="foot_3">Website mock-up, not the live site. Patient reviews are shown for design only. Google rating checked December 23, 2026.</p></div>
+</div></footer>
+
+<nav class="bar" id="bar" data-i-aria-label="bar_label" aria-label="Quick actions"><a class="call" id="barcall" href="tel:+13172577463" data-i="bar_call">Call</a><a href="https://app.acuityscheduling.com/schedule.php?owner=21699483" target="_blank" rel="noopener" data-i="bar_book">Book</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=2102+E+52nd+St+Ste+E,+Indianapolis,+IN+46205" target="_blank" rel="noopener" data-i="bar_dir">Directions</a></nav>
+
+<script>
+(function(){
+var COPY={
+ "en": {
+  "title": "Mock-up 1: Pynkerton Chiropractic Group",
+  "desc": "Car crash? Start here. Dr. P. Dion Newton, D.C., chiropractor at 52nd and Keystone in Indianapolis.",
+  "skip": "Skip to the page",
+  "lang_label": "Choose a language",
+  "home_label": "Pynkerton Chiropractic Group, top of page",
+  "book": "Book online",
+  "bar_label": "Quick actions",
+  "bar_call": "Call",
+  "bar_book": "Book",
+  "bar_dir": "Directions",
+  "h1a": "Car crash?",
+  "h1b": "Start here.",
+  "call_long": "Call (317) 257-7463",
+  "proof": "4.6 stars from 232 Google reviews",
+  "hero_alt": "Dr. P. Dion Newton, smiling in navy scrubs, in front of the stone wall at his office",
+  "steps_h": "What to do now, in order",
+  "s1h": "Rule out an emergency",
+  "s1p": "Severe headache, chest pain, numbness, trouble breathing or loss of bladder control? Call 911 or go to the ER first.",
+  "s2h": "Mark where it hurts",
+  "s2p": "Use the body above. Your taps become a short note, so you don’t have to find the words on the phone.",
+  "s3h": "Call the office",
+  "s3p": "Read us your note and ask for the next open time.",
+  "s4h": "Get examined, get answers",
+  "s4p": "Dr. Newton examines you. Then he tells you what he found and what he suggests.",
+  "q1_tr": "",
+  "q1_src": "Google review, November 2020",
+  "tool_h": "Hurts somewhere else? Mark it too.",
+  "tool_p": "Tap the front or the back, then pick when it happened. Your note updates as you go.",
+  "front": "Front",
+  "back": "Back",
+  "chips_label": "Where it hurts",
+  "neck": "Neck",
+  "shoulders": "Shoulders",
+  "mid": "Mid back",
+  "low": "Low back",
+  "hips": "Hips",
+  "arms": "Arms",
+  "legs": "Legs",
+  "when_h": "When was the crash?",
+  "w0": "Today",
+  "w1": "Yesterday",
+  "w2": "A few days ago",
+  "w3": "Over a week ago",
+  "flags_h": "Do you have any of these right now?",
+  "f0": "Severe headache",
+  "f1": "Numbness or weakness",
+  "f2": "Trouble breathing or chest pain",
+  "f3": "Loss of bladder or bowel control",
+  "note_h": "What to tell us when you call",
+  "note_empty": "Tap a spot on the body and your note writes itself here.",
+  "note_call": "Call and read this",
+  "note_copy": "Copy the note",
+  "note_copied": "Copied",
+  "note_fail": "Press and hold the note to copy it",
+  "clear": "Start over",
+  "note_small": "This is not a diagnosis. Nothing is sent unless you ask for a call.",
+  "em_h": "Call 911 or go to the ER first.",
+  "em_p": "What you checked needs emergency care now, before any chiropractor. Once they have seen you, call us.",
+  "em_call": "Call 911",
+  "visit_h": "At your first visit, he explains what he finds",
+  "v1h": "You talk, he listens",
+  "v1p": "It starts with your case history: the crash, where it hurts, and what your body has been through before.",
+  "v2h": "He examines you",
+  "v2p": "An orthopedic, neurological and chiropractic exam. X-rays may be taken.",
+  "v3h": "He tells you what he found",
+  "v3p": "You hear the findings in plain words, then he outlines a plan. Ask him anything.",
+  "q2_src": "Google review, October 2025",
+  "q3_tr": "“He explains things to you very well”",
+  "q3_src": "Google review in Spanish, August 2024",
+  "hands_alt": "A pair of hands, fingers spread, resting on the back of a person in an olive shirt",
+  "vid_s": "Video coming, in English and Spanish",
+  "vid_alt": "Dr. Newton helping a patient stretch: she lies face down while he holds her knee and steadies her hip",
+  "q4_src": "Google review, May 2023",
+  "form_h": "Want us to call you?",
+  "form_p": "A phone number is enough. The rest helps us get ready.",
+  "fq1": "What happened?",
+  "a1": "Car crash",
+  "a2": "Fall or injury",
+  "a3": "Pain that won’t quit",
+  "fq2": "Best time to call",
+  "b1": "Morning",
+  "b2": "Afternoon",
+  "fq3": "Which language?",
+  "fname": "First name",
+  "fphone": "Phone number",
+  "form_go": "Ask for a call",
+  "form_err": "Add a phone number so we can reach you.",
+  "form_ok": "Demo: this connects at launch",
+  "loc_h": "52nd & Keystone",
+  "loc_p": "Keystone Shopping Plaza",
+  "loc_dir": "Get directions",
+  "hrs_h": "Hours",
+  "d1": "Mon, Tue, Wed, Fri",
+  "d1h": "9:00 to 12:30, then 2:30 to 6:00",
+  "d2": "Saturday",
+  "d2h": "9:00 to noon",
+  "d3": "Thursday, Sunday",
+  "d3h": "Closed",
+  "ins_h": "Insurance",
+  "ins_p": "Anthem, Blue Cross/Blue Shield, Sagamore, Hoosier Healthwise and Cigna. Yours not here? Call and ask.",
+  "qa_h": "What people ask after a crash",
+  "qa1": "Should I go to the ER first?",
+  "an1": "Yes, if you have a severe headache, numbness, trouble breathing, chest pain or loss of bladder control. If you are unsure, treat it as an emergency.",
+  "qa2": "Will I need X-rays?",
+  "an2": "Maybe. Dr. Newton takes your history and examines you. X-rays may be taken as part of that visit.",
+  "qa3": "Who pays after a car crash?",
+  "an3": "It depends on your coverage, and we can’t promise what an insurer will pay. Call before you come in and have your insurance card handy.",
+  "qa4": "Can we talk in Spanish?",
+  "an4": "Yes. Ask for Spanish when you call.",
+  "qa5": "I wasn’t in a crash. Can I still come?",
+  "an5": "Yes. Dr. Newton offers chiropractic adjustments and assisted stretching.",
+  "foot_1": "Dr. P. Dion Newton, D.C., chiropractor",
+  "foot_2": "In an emergency, call 911.",
+  "foot_3": "Website mock-up, not the live site. Patient reviews are shown for design only. Google rating checked December 23, 2026.",
+  "who": "Dr. P. Dion Newton, D.C., chiropractor, 52nd & Keystone",
+  "hero_tap": "Tap where it hurts:",
+  "tip": "Put us on speaker, then come back here to read it.",
+  "fix": "Change my answers",
+  "em_bar": "Call 911",
+  "head": "Head",
+  "chest": "Chest",
+  "ask_head": "Severe headache?",
+  "ask_chest": "Trouble breathing or chest pain?",
+  "yes": "Yes",
+  "no": "No",
+  "qe2": "Google review, May 2024",
+  "st_a": "Mr. Indiana.",
+  "st_b": "Now your chiropractor.",
+  "st_1": "Dr. Newton is a native of Marion, Indiana. He went to college on a full football scholarship, competed as a bodybuilder and worked as a personal fitness consultant.",
+  "c1": "Full football scholarship",
+  "st_2": "Graduate of Logan College of Chiropractic, St. Louis. Winner of its Meritorious Award for his work recruiting students at historically Black colleges.",
+  "more": "More spots",
+  "hero_ph": "Tap the body. We write what to say when you call.",
+  "warn": "Severe headache, numbness, chest pain or trouble breathing? Call 911 first.",
+  "cb": "Office closed? Ask us to call you",
+  "fnote_h": "Your note",
+  "hq_src": "Google review, November 2020"
+ },
+ "es": {
+  "title": "Maqueta 1: Pynkerton Chiropractic Group",
+  "desc": "¿Tuvo un choque? Empiece aquí. Dr. P. Dion Newton, D.C., quiropráctico en la 52 y Keystone, Indianápolis.",
+  "skip": "Ir al contenido",
+  "lang_label": "Elija su idioma",
+  "home_label": "Pynkerton Chiropractic Group, inicio de la página",
+  "book": "Haga su cita",
+  "bar_label": "Acciones rápidas",
+  "bar_call": "Llamar",
+  "bar_book": "Cita",
+  "bar_dir": "Cómo llegar",
+  "h1a": "¿Tuvo un choque?",
+  "h1b": "Empiece aquí.",
+  "call_long": "Llame al (317) 257-7463",
+  "proof": "4.6 estrellas en 232 reseñas de Google",
+  "hero_alt": "El Dr. P. Dion Newton, sonriente, con uniforme azul marino, frente al muro de piedra de su consultorio",
+  "steps_h": "Qué hacer ahora, paso por paso",
+  "s1h": "Primero, ¿es una emergencia?",
+  "s1p": "¿Dolor de cabeza muy fuerte, dolor de pecho, adormecimiento, le cuesta respirar o no controla la orina? Llame al 911 o vaya a emergencias.",
+  "s2h": "Marque dónde le duele",
+  "s2p": "Use el dibujo de arriba. Lo que toque se vuelve una nota corta, para que no tenga que buscar las palabras.",
+  "s3h": "Llame al consultorio",
+  "s3p": "Léanos su nota y pregunte cuál es la próxima cita disponible.",
+  "s4h": "Venga a su revisión",
+  "s4p": "El Dr. Newton le hace un examen. Después le dice qué encontró y qué le recomienda.",
+  "q1_tr": "“Me chocó un conductor borracho… Supo exactamente qué hacer. ¡Lo recomiendo mucho!”",
+  "q1_src": "Reseña de Google, noviembre de 2020",
+  "tool_h": "¿Le duele algo más? Márquelo también.",
+  "tool_p": "Toque el dibujo de frente o de espaldas y elija cuándo fue. Su nota se actualiza sola.",
+  "front": "De frente",
+  "back": "De espaldas",
+  "chips_label": "Dónde le duele",
+  "neck": "Cuello",
+  "shoulders": "Hombros",
+  "mid": "Media espalda",
+  "low": "Espalda baja",
+  "hips": "Caderas",
+  "arms": "Brazos",
+  "legs": "Piernas",
+  "when_h": "¿Cuándo fue el choque?",
+  "w0": "Hoy",
+  "w1": "Ayer",
+  "w2": "Hace unos días",
+  "w3": "Hace más de una semana",
+  "flags_h": "¿Tiene algo de esto en este momento?",
+  "f0": "Dolor de cabeza muy fuerte",
+  "f1": "Adormecimiento o falta de fuerza",
+  "f2": "Le cuesta respirar o le duele el pecho",
+  "f3": "No controla la orina ni el excremento",
+  "note_h": "Qué decirnos cuando llame",
+  "note_empty": "Toque una parte del cuerpo y aquí se escribe su nota.",
+  "note_call": "Llame y léanos esto",
+  "note_copy": "Copiar la nota",
+  "note_copied": "Copiada",
+  "note_fail": "Mantenga presionada la nota para copiarla",
+  "clear": "Empezar de nuevo",
+  "note_small": "Esto no es un diagnóstico. No se envía nada a menos que pida que le llamemos.",
+  "em_h": "Primero llame al 911 o vaya a emergencias.",
+  "em_p": "Lo que marcó necesita atención de emergencia ahora, antes que un quiropráctico. Después de que lo atiendan, llámenos.",
+  "em_call": "Llame al 911",
+  "visit_h": "En su primera visita, le explica lo que encuentra",
+  "v1h": "Usted platica, él escucha",
+  "v1p": "Empieza con su historial: cómo fue el choque, dónde le duele y qué lesiones ha tenido antes.",
+  "v2h": "Le hace un examen",
+  "v2p": "Es ortopédico, neurológico y quiropráctico. Es posible que le tomen radiografías.",
+  "v3h": "Le dice qué encontró",
+  "v3p": "Le explica los resultados con palabras sencillas y le propone un plan. Pregúntele lo que quiera.",
+  "q2_src": "Reseña de Google, octubre de 2025",
+  "q3_tr": "",
+  "q3_src": "Reseña de Google, agosto de 2024",
+  "hands_alt": "Dos manos con los dedos abiertos, apoyadas en la espalda de una persona con camisa verde olivo",
+  "vid_s": "Video próximamente, en español y en inglés",
+  "vid_alt": "El Dr. Newton estira a una paciente: ella está boca abajo mientras él le sostiene la rodilla y le apoya la cadera",
+  "q4_src": "Reseña de Google, mayo de 2023",
+  "form_h": "¿Quiere que le llamemos?",
+  "form_p": "Con su número basta. Lo demás nos ayuda a prepararnos.",
+  "fq1": "¿Qué le pasó?",
+  "a1": "Choque de carro",
+  "a2": "Caída o golpe",
+  "a3": "Dolor que no se quita",
+  "fq2": "¿A qué hora le llamamos?",
+  "b1": "En la mañana",
+  "b2": "En la tarde",
+  "fq3": "¿En qué idioma?",
+  "fname": "Su nombre",
+  "fphone": "Su teléfono",
+  "form_go": "Pedir que me llamen",
+  "form_err": "Escriba su teléfono para poder llamarle.",
+  "form_ok": "Demostración: se conecta al lanzar",
+  "loc_h": "La 52 y Keystone",
+  "loc_p": "Keystone Shopping Plaza",
+  "loc_dir": "Cómo llegar",
+  "hrs_h": "Horario",
+  "d1": "Lun, mar, mié, vie",
+  "d1h": "9:00 a 12:30 y 2:30 a 6:00",
+  "d2": "Sábado",
+  "d2h": "9:00 a 12:00",
+  "d3": "Jueves y domingo",
+  "d3h": "Cerrado",
+  "ins_h": "Seguro médico",
+  "ins_p": "Anthem, Blue Cross/Blue Shield, Sagamore, Hoosier Healthwise y Cigna. ¿No ve su seguro? Llame y pregunte.",
+  "qa_h": "Lo que la gente pregunta después de un choque",
+  "qa1": "¿Debo ir primero a emergencias?",
+  "an1": "Sí, si tiene dolor de cabeza muy fuerte, adormecimiento, le cuesta respirar, le duele el pecho o no controla la orina. Si tiene duda, trátelo como una emergencia.",
+  "qa2": "¿Me van a sacar radiografías?",
+  "an2": "Tal vez. El Dr. Newton le pregunta por su historial y le hace un examen. Es posible que le tomen radiografías en esa visita.",
+  "qa3": "¿Y quién paga?",
+  "an3": "Depende de su cobertura, y no podemos prometerle qué va a pagar un seguro. Llame antes de venir y tenga a la mano su tarjeta del seguro.",
+  "qa4": "¿Me atienden en español?",
+  "an4": "Sí, hablamos español. Pídalo cuando llame.",
+  "qa5": "No tuve un choque. ¿Puedo ir?",
+  "an5": "Claro que sí. El Dr. Newton ofrece ajustes quiroprácticos y estiramiento asistido.",
+  "foot_1": "Dr. P. Dion Newton, D.C., quiropráctico",
+  "foot_2": "En una emergencia, llame al 911.",
+  "foot_3": "Maqueta del sitio web, no es el sitio en vivo. Las reseñas se muestran solo como parte del diseño. Calificación de Google consultada el 23 de diciembre de 2026.",
+  "who": "Dr. P. Dion Newton, D.C., quiropráctico, la 52 y Keystone",
+  "hero_tap": "Toque donde le duele:",
+  "tip": "Ponga el altavoz y regrese aquí para leerla.",
+  "fix": "Cambiar mis respuestas",
+  "em_bar": "911",
+  "head": "Cabeza",
+  "chest": "Pecho",
+  "ask_head": "¿Tiene un dolor de cabeza muy fuerte?",
+  "ask_chest": "¿Le cuesta respirar o le duele el pecho?",
+  "yes": "Sí",
+  "no": "No",
+  "qe2": "Reseña de Google, mayo de 2024",
+  "st_a": "Mr. Indiana.",
+  "st_b": "Hoy, su quiropráctico.",
+  "st_1": "El Dr. Newton es de Marion, Indiana. Fue a la universidad con una beca completa de fútbol americano, compitió como fisicoculturista y trabajó como asesor personal de acondicionamiento físico.",
+  "c1": "Beca completa de fútbol americano",
+  "st_2": "Graduado de Logan College of Chiropractic, en St. Louis. Recibió su premio Meritorious Award por reclutar estudiantes en universidades históricamente afroamericanas.",
+  "more": "Más partes",
+  "hero_ph": "Toque el dibujo. Le escribimos qué decir cuando llame.",
+  "warn": "¿Dolor de cabeza muy fuerte, adormecimiento, dolor de pecho o le cuesta respirar? Primero llame al 911.",
+  "cb": "¿Cerrado? Pida que le llamemos",
+  "fnote_h": "Su nota",
+  "hq_src": "Reseña de Google, julio de 2026"
+ }
+};
+/* How each spot reads inside the spoken note. pl = plural verb. */
+var SAY={en:{head:['head',0],neck:['neck',0],shoulders:['shoulders',1],mid:['mid back',0],low:['low back',0],hips:['hips',1],arms:['arms',1],legs:['legs',1]},
+ es:{head:['la cabeza',0],neck:['el cuello',0],shoulders:['los hombros',1],mid:['la parte media de la espalda',0],low:['la espalda baja',0],hips:['las caderas',1],arms:['los brazos',1],legs:['las piernas',1]}};
+var WHEN={en:[' today',' yesterday',' a few days ago',' over a week ago'],es:[' hoy',' ayer',' hace unos días',' hace más de una semana']};
+var ORDER=['head','neck','shoulders','mid','low','hips','arms','legs'];
+var d=document,root=d.documentElement,lang='en',on={},when=-1,asking='',msg='';
+root.classList.add('js');
+function $(i){return d.getElementById(i)}
+function all(s,f){Array.prototype.forEach.call(d.querySelectorAll(s),f)}
+function t(k){return COPY[lang][k]}
+var ATTR=['alt','aria-label','content'];
+function setLang(l,save){
+ lang=l==='es'?'es':'en';root.lang=lang;
+ all('[data-i]',function(e){var v=t(e.getAttribute('data-i'));if(v!==undefined)e.textContent=v});
+ ATTR.forEach(function(a){all('[data-i-'+a+']',function(e){e.setAttribute(a,t(e.getAttribute('data-i-'+a)))})});
+ all('[data-lang]',function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+ if(save){try{localStorage.setItem('lang',lang)}catch(e){}}
+ render();
+}
+function sentence(){
+ var p=ORDER.filter(function(k){return on[k]});if(!p.length&&when<0&&!on.chest)return'';
+ var names=p.map(function(k){return SAY[lang][k][0]}),many=p.length>1||(p.length&&SAY[lang][p[0]][1]),es=lang==='es';
+ var last=names.pop(),and=es?' y ':' and ',list=names.length?names.join(', ')+and+last:last,w=when<0?'':WHEN[lang][when];
+ var s=es?'Hola, tuve un choque'+w+'.'+(last?' Me duele'+(many?'n ':' ')+list+'.':''):'Hi, I was in a car crash'+w+'.'+(last?' My '+list+(many?' hurt.':' hurts.'):'');
+ return s+(es?' Quisiera que el Dr. Newton me revise'+(on.chest?', también el pecho':'')+'.':' I would like Dr. Newton to examine me'+(on.chest?', and to check my chest too':'')+'.')+(es?' ¿Cuándo es la próxima cita disponible?':' When is the next open time?');
+}
+function render(){
+ all('.rg',function(e){e.classList.toggle('on',!!on[e.getAttribute('data-r')])});
+ all('[data-p]',function(b){b.setAttribute('aria-pressed',String(!!on[b.getAttribute('data-p')]))});
+ all('[data-w]',function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-w')===when))});
+ var s=sentence(),say=$('say');say.textContent=s?'“'+s+'”':t('note_empty');say.classList.toggle('empty',!s);$('noterow').hidden=!s;
+ var red=!!d.querySelector('#flags input:checked');$('note').hidden=red;$('em').hidden=!red;
+ var inHero=asking&&$('ask').parentNode===$('bub');$('hsay').textContent=$('fsay').textContent=s?'“'+s+'”':'';
+ $('hnote').hidden=red||!s||inHero;$('hem').hidden=!red||inHero;$('hph').hidden=red||!!s||!!inHero;
+ $('tip').hidden=red||!s;d.body.classList.toggle('red',red);
+ $('nwarn').hidden=$('ncb').hidden=!s;$('fnote').hidden=red||!s;
+ $('herolabel').textContent=t(red?'em_call':s?'note_call':'call_long');$('herocall').href=$('barcall').href=red?'tel:911':'tel:+13172577463';$('barcall').textContent=t(red?'em_bar':'bar_call');
+ $('ask').hidden=!asking;$('askq').textContent=asking?t('ask_'+asking):'';
+ $('copy').textContent=t('note_copy');
+ lead();
+ $('msg').textContent=msg?t(msg):'';$('msg').classList.toggle('ok',msg==='form_ok');
+}
+/* Anatomy-chart lines: each label to its spot, and the bubble's tail to the spot you tapped last. */
+var SPOT={head:[100,24],neck:[100,84],shoulders:[146,112],mid:[100,142],low:[100,190]},last='';
+function lead(){
+ var L=$('lead'),f=$('hfig'),m=f.getScreenCTM(),o=L.getBoundingClientRect(),out='';if(!m||!o.width)return;
+ function at(x,y){var p=new DOMPoint(x,y).matrixTransform(m);return[p.x-o.left,p.y-o.top]}
+ function line(p,w){var a='M'+p.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L');out+='<path class="h" d="'+a+'" stroke-width="'+(w+3)+'"/><path class="n" d="'+a+'" stroke-width="'+w+'"/>'}
+ function dot(p){out+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5"/>'}
+ var wide=innerWidth>=1000,box={};
+ if(!on[last])last=['neck','shoulders','mid','low','head'].filter(function(k){return on[k]})[0]||'';
+ var key=asking&&$('ask').parentNode===$('bub')?asking:last,card=key&&d.querySelector('#bub>div:not([hidden]):not(.em):not(.ph)');
+ all('.lab [data-p]',function(b){var k=b.getAttribute('data-p'),r=b.getBoundingClientRect(),s=SPOT[k];
+  box[k]=[r.left-o.left,r.top-o.top+r.height/2,r.right-o.left];
+  if(wide||!(card&&key===k))line([at(s[0]+(k==='shoulders'?0:k==='neck'?14:20),s[1]),[box[k][0]+1,box[k][1]]],1.5)});
+ if(card&&SPOT[key]){var c=card.getBoundingClientRect(),s=SPOT[key],p;
+  if(wide){p=at(key==='shoulders'?54:s[0],s[1]);var R=c.right-o.left,x=(R+at(18,0)[0])/2,y=Math.max(c.top-o.top+14,Math.min(p[1],c.bottom-o.top-14));line(Math.abs(y-p[1])<1?[p,[R-1,y]]:[p,[x,p[1]],[x,y],[R-1,y]],3)}
+  else{p=at(s[0],s[1]);var g=$('pic').getBoundingClientRect().left-o.left+1,e=box[key]||[0,p[1]];
+   if(box[key])line([p,[box[key][0]+1,box[key][1]]],3);
+   line(box[key]?[[box[key][2]-1,box[key][1]],[g,box[key][1]],[g,c.top-o.top+1]]:[p,[g,p[1]],[g,c.top-o.top+1]],3)}
+  dot(p)}
+ L.innerHTML=out}
+addEventListener('resize',lead);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(lead);
+/* Head and chest ask about danger first. Yes goes to the 911 card; No adds the spot to the note. */
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',back=null;
+function hit(k,from,hero){
+ if((k==='head'||k==='chest')&&!on[k]){(hero?$('bub'):d.querySelector('.bodies')).appendChild($('ask'));asking=k;back=from||null;render();$('askq').focus({preventScroll:true});
+  var r=$('ask').getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-90)$('ask').scrollIntoView({block:'center',behavior:calm});return}
+ asking='';on[k]=!on[k];if(on[k])last=k;render()}
+function answer(yes){var k=asking,em=$($('ask').parentNode===$('bub')?'hem':'em');asking='';if(yes)d.querySelectorAll('#flags input')[k==='head'?0:2].checked=true;else if(yes===false){on[k]=true;last=k}render();
+ if(yes){em.focus({preventScroll:true});em.scrollIntoView({block:em.id==='hem'?'nearest':'center',behavior:calm})}else if(back)back.focus()}
+$('askyes').addEventListener('click',function(){answer(true)});$('askno').addEventListener('click',function(){answer(false)});
+$('ask').addEventListener('keydown',function(e){if(e.key==='Escape')answer(null)});
+all('.ht',function(e){var k=e.getAttribute('data-r'),hero=!!e.closest('.hero');
+ e.addEventListener('click',function(){if(k)hit(k,null,hero);else $('where').scrollIntoView({behavior:calm})});if(!k)return;
+ function h(v){return function(ev){if(ev.pointerType==='mouse')all('.rg[data-r="'+k+'"]',function(r){r.classList.toggle('hov',v)})}}
+ e.addEventListener('pointerenter',h(true));e.addEventListener('pointerleave',h(false))});
+all('[data-p]',function(b){b.addEventListener('click',function(){hit(b.getAttribute('data-p'),b,!!b.closest('.hero'))})});
+all('[data-w]',function(b){b.addEventListener('click',function(){var w=+b.getAttribute('data-w');when=when===w?-1:w;render()})});
+all('#flags input',function(c){c.checked=false;c.addEventListener('change',function(){render();
+ if(c.checked){var r=$('em').getBoundingClientRect(),bar=innerWidth<1000?72:0;if(r.bottom>innerHeight-bar)scrollBy({top:r.bottom-innerHeight+bar+16,behavior:calm})}})});
+$('clear').addEventListener('click',function(){on={};when=-1;asking='';render();d.querySelector('#parts [data-p]').focus({preventScroll:true})});
+$('copy').addEventListener('click',function(){
+ var s=sentence()+' ',b=$('copy');
+ function done(ok){b.textContent=t(ok?'note_copied':'note_fail');setTimeout(function(){b.textContent=t('note_copy')},2400)}
+ function old(){var a=d.createElement('textarea'),ok=false;a.value=s.trim();a.style.cssText='position:fixed;opacity:0';d.body.appendChild(a);a.select();try{ok=d.execCommand('copy')}catch(e){}a.remove();done(ok)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s.trim()).then(function(){done(true)},old);else old();
+});
+all('.one',function(g){g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;Array.prototype.forEach.call(g.children,function(c){c.setAttribute('aria-pressed',String(c===b))})})});
+all('[href="#callme"]',function(a){a.addEventListener('click',function(){$('crash').click()})});
+if('IntersectionObserver'in window){$('bar').classList.add('off');new IntersectionObserver(function(e){$('bar').classList.toggle('off',e[e.length-1].isIntersecting)},{rootMargin:'-60px 0px 0px'}).observe($('herocall'))}
+$('form').addEventListener('submit',function(e){e.preventDefault();var ok=$('fp').value.replace(/\D/g,'').length>=7;msg=ok?'form_ok':'form_err';$('fp').setAttribute('aria-invalid',String(!ok));if(!ok)$('fp').focus();render()});
+all('[data-lang]',function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true)})});
+var q=null,saved=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(q||saved||'en',false);
+})();
+</script>
+</body>
+</html>
