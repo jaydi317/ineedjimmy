@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Could you license it to other states?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Source+Sans+3:wght@400;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4ECD8;--sheet:#FFFDF6;--ink:#1B2740;--ink2:#4E5870;--rule:#DCD0B2;--red:#B0281E;--green:#2B6B3B;--gold:#A86A00;--sun:#F2B544}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(rgba(27,39,64,.06) 1px,transparent 1.2px) 0 0/14px 14px;color:var(--ink);font:400 19px/1.5 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:auto;padding:22px clamp(18px,4vw,30px) 70px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px);margin:8px 0 14px}h2{font-size:clamp(28px,3.4vw,40px);margin:4px 0 12px}h3{font-size:22px;margin:0 0 6px}p{margin:0 0 12px}
+a{color:var(--red)}
+.k{font:400 15px "Special Elite","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+.back{display:inline-block;padding:10px 0;font-weight:700}
+.top{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.top svg{width:100%;height:auto}
+.lead{font-size:clamp(20px,2vw,23px);line-height:1.42;max-width:32em}
+section{margin-top:64px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:22px;box-shadow:0 12px 26px -16px rgba(27,39,64,.5)}
+ul,ol{list-style:none;margin:0;padding:0}
+.box{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}.box li{display:flex;flex-direction:column;gap:4px}
+.box .em{font-size:34px;line-height:1.1}.box p{margin:0 0 10px;font-size:17px;line-height:1.4}
+.tag{margin-top:auto;align-self:flex-start;font-weight:800;font-size:15px;border-radius:99px;padding:4px 12px;background:#E3EEDF;color:#1F5530}.tag.h{background:#FBE9C4;color:#6F4600}.tag.n{background:#F6DDD8;color:#8E1D14}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px}.pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+button{font:800 17px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.pick button{flex:1 1 200px;text-align:left;border:2px solid var(--rule);background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;min-height:52px}.pick button small{display:block;font-weight:400;font-size:16px;color:var(--ink2)}
+.pick button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--red);height:34px}
+.big{font:900 clamp(38px,5vw,54px)/1.05 Fraunces,serif;color:var(--green);font-variant-numeric:lining-nums tabular-nums}.big.r{color:var(--red)}
+.side{border-left:6px solid var(--green);padding-left:16px;margin-bottom:22px}.side.r{border-color:var(--red)}.side p{margin:4px 0 0}
+.road li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding-bottom:26px;position:relative}
+.road li:not(:last-child)::before{content:"";position:absolute;left:29px;top:56px;bottom:0;border-left:6px dotted var(--sun)}
+.road .n{width:62px;height:62px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:900 30px Fraunces,serif;position:relative}
+.road li:last-child .n{background:var(--green);color:#fff}.road p{margin:0;max-width:40em}
+.states{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.states .sheet{border-top:7px solid var(--green)}.states p{font-size:18px}
+.later{margin-top:14px;color:var(--ink2)}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.chk{display:flex;gap:14px;align-items:center;border:2px solid var(--rule);border-radius:12px;background:#fff;padding:12px 16px;margin-bottom:10px;min-height:56px;cursor:pointer;font-weight:700}.chk input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.sign{border-radius:16px;padding:26px;color:#fff;background:var(--green);text-align:center}.sign.no{background:var(--red)}.sign b{display:block;font:900 32px/1.1 Fraunces,serif;margin-bottom:8px}.sign p{margin:0}
+.dk{display:grid;gap:14px;grid-template-columns:1fr 1fr}.dk p{margin:0 0 8px;font-size:18px}.dk .us{border-top:2px dashed var(--rule);padding-top:10px;margin:0}
+.think{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.cta{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(24px,4vw,40px);text-align:center}.cta p{max-width:34em;margin:0 auto 20px}.cta .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:15px 26px;font-size:20px}
+.src{font-size:16px;color:var(--ink2)}.src li{margin-bottom:6px}
+@media(max-width:860px){.top,.calc,.test,.dk,.think,.states{grid-template-columns:minmax(0,1fr)}.box{grid-template-columns:1fr 1fr}.top svg{max-height:240px}section{margin-top:50px}}
+@media(max-width:480px){.box{grid-template-columns:minmax(0,1fr)}.box li{display:grid;grid-template-columns:46px 1fr;column-gap:8px}.box .em{grid-row:1/4}.box .tag{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Back to your front page</a>
+<div class="top"><div><span class="k">Jimmy asked us to spell this one out</span><h1>Could somebody run this in another state?</h1>
+<p class="lead">We think so. A retired superintendent in Michigan or Iowa pays you to use what you built. They do the driving. You get a check every year.</p>
+<p class="lead">But not yet. Today most of it is in your head, and nobody can buy that. This page shows how to get it out of your head, who to try first, and what it could be worth.</p></div>
+<svg viewBox="0 0 420 340" role="img" aria-label="A box with a map, a letter, a phone and a binder coming out of it"><g stroke="#1B2740" stroke-width="4" stroke-linejoin="round"><g transform="rotate(-10 120 110)"><rect x="70" y="40" width="96" height="130" rx="6" fill="#B0281E"/><rect x="88" y="62" width="60" height="26" rx="3" fill="#FFFDF6"/></g><g transform="rotate(5 205 100)"><path d="M160 34l34 14 34-14 34 14v110l-34-14-34 14-34-14z" fill="#FFFDF6"/><path d="M194 48v110M228 34v110" fill="none"/><circle cx="210" cy="86" r="8" fill="#F2B544"/><circle cx="243" cy="110" r="8" fill="#2B6B3B"/><circle cx="178" cy="112" r="8" fill="#B0281E"/></g><g transform="rotate(12 310 130)"><rect x="262" y="82" width="104" height="72" rx="5" fill="#FFFDF6"/><path d="M262 86l52 40 52-40" fill="none"/></g><path d="M50 170h320l-22 140H72z" fill="#D9B06A"/><path d="M50 170l-34 40 48 12zM370 170l34 40-48 12z" fill="#C79B52"/></g><rect x="118" y="212" width="184" height="62" rx="6" fill="#FFFDF6" stroke="#1B2740" stroke-width="3" transform="rotate(-2 210 243)"/><text x="210" y="240" text-anchor="middle" font-family="Special Elite,monospace" font-size="16" fill="#1B2740" transform="rotate(-2 210 243)">Brookston, Indiana</text><text x="210" y="263" text-anchor="middle" font-family="Special Elite,monospace" font-size="15" fill="#B0281E" transform="rotate(-2 210 243)">to: another state</text></svg></div>
+
+<section><span class="k">What they would be buying</span><h2>Eight things in the box</h2><p>Some are done. Some are half done. Two are still in your head.</p>
+<ul class="box">
+<li class="sheet"><span class="em">🗺️</span><h3>The map</h3><p>Every district in their state, with student counts, votes and who runs it.</p><span class="tag h">Done for Indiana only</span></li>
+<li class="sheet"><span class="em">☕</span><h3>The morning list</h3><p>Who retired, which vote failed, who may need a call today.</p><span class="tag h">We built a sample</span></li>
+<li class="sheet"><span class="em">✉️</span><h3>The letters</h3><p>A real reason to write to each district. Not a form letter.</p><span class="tag h">78 written for Indiana</span></li>
+<li class="sheet"><span class="em">📋</span><h3>Your forms</h3><p>Searches, interviews and yearly evaluations.</p><span class="tag">You have these</span></li>
+<li class="sheet"><span class="em">🏫</span><h3>The study kit</h3><p>What it takes to do a study like the one in Richmond.</p><span class="tag h">Half done</span></li>
+<li class="sheet"><span class="em">🧭</span><h3>How a search works</h3><p>Every step, from the first call to the first day of school.</p><span class="tag n">In your head</span></li>
+<li class="sheet"><span class="em">🤝</span><h3>How you match people</h3><p>How you know who fits which town.</p><span class="tag n">In your head</span></li>
+<li class="sheet"><span class="em">📞</span><h3>A call with you</h3><p>Four times a year, all the owners on one call.</p><span class="tag">Only you can do it</span></li>
+</ul></section>
+
+<section><span class="k">What it could be worth</span><h2>Slide it and see both sides</h2><p>The money has to work for the person buying it too. If they can’t earn it back, they quit, and so do the checks.</p>
+<div class="sheet"><div class="pick" role="group" aria-label="Pick a price"><button type="button" aria-pressed="true" data-j="100000" data-y="10000">Jimmy’s idea<small>$100,000 to join, $10,000 a year</small></button><button type="button" aria-pressed="false" data-j="35000" data-y="10000">An easier start<small>$35,000 to join, $10,000 a year (our guess)</small></button></div>
+<label for="st"><b id="stl">3 states</b></label><input id="st" type="range" min="1" max="10" value="3">
+<div class="calc"><div class="side"><span class="k" style="color:var(--green)">You, over three years</span><div class="big" id="you"></div><p id="youp"></p></div><div class="side r"><span class="k">Each buyer, in year one</span><div class="big r" id="buy"></div><p id="buyp"></p></div></div>
+<p style="margin:0;color:var(--ink2)">Before lawyers, taxes and your time. We are guessing they keep 30 cents of each dollar and that a search pays $12,500. You know the real numbers, and we would love to have them.</p></div></section>
+
+<section><span class="k">The order matters</span><h2>Five steps, and you can stop at any of them</h2>
+<ol class="road">
+<li><span class="n">1</span><div><h3>Write it down once</h3><p>Pick one Indiana job. Talk through every step out loud while it happens. AI turns it into the playbook. This helps you even if you never leave Indiana.</p></div></li>
+<li><span class="n">2</span><div><h3>Try it with one person in Michigan</h3><p>Ninety days. They pay nothing to start. They make the calls and go to the meetings, and you split what comes in.</p></div></li>
+<li><span class="n">3</span><div><h3>Look at the real numbers</h3><p>Wait for two or three paid jobs. Did they make money? Did you stay home? If not, fix it or stop.</p></div></li>
+<li><span class="n">4</span><div><h3>See a franchise lawyer</h3><p>Do this before you name a price to anybody. The little test below shows why.</p></div></li>
+<li><span class="n">5</span><div><h3>Then sell it, one state at a time</h3><p>Now you can show a buyer what the Michigan person really made. That is worth more than any brochure.</p></div></li>
+</ol></section>
+
+<section><span class="k">Where to try first</span><h2>Three states worth a look</h2><p>Your people are mostly retired, so each state’s pension rules decide a lot.</p>
+<div class="states"><div class="sheet"><span class="k" style="color:var(--green)">Our first pick</span><h3>Michigan</h3><p>After six months of retirement, a superintendent can go back to work with no limit on pay. The rule runs through October 10, 2028. <a href="https://www.michigan.gov/orsschools/after-retirement/working-after-you-retire">Michigan’s page</a></p><p style="margin:0">It’s next door. Michigan City, one of your past clients, sits right by the state line.</p></div>
+<div class="sheet"><h3>Iowa</h3><p>Lots of small districts. At 65 or older there is no limit on what a retiree can earn. Under 65 there is one. <a href="https://ipers.org/life-events/after-retirement/returning-work/earnings-restrictions">Iowa’s page</a></p></div>
+<div class="sheet"><h3>Wisconsin</h3><p>Lots of districts. Retirees need to watch their hours: 880 in a year is the line to ask about. <a href="https://www.boardmanclark.com/publications/school-law-fyi/frequently-asked-questions-regarding-rehiring-wrs-annuitants-for-the-2022-2023-school-year">A school law firm’s answer, from 2022</a></p></div></div>
+<p class="later"><b>Not Illinois first.</b> A retiree there is held to 120 days or 600 hours a year through June 2029. <a href="https://www.trsil.org/employers/retirement-issues/post-retirement-limitations">Illinois’ page</a></p>
+<p class="later"><b>Has anyone done this?</b> Something close. One company has placed temporary managers in city halls since 2011. It counts more than 700 placements in 22 states. That shows the work travels. It doesn’t prove licensing works. <a href="https://www.mgt.us/wp-content/uploads/2025/05/2025-HC-Newsletter_Workforce-Strategy_05152025.pdf">Their newsletter</a></p></section>
+
+<section><span class="k">The part people trip on</span><h2>Is it a license or a franchise?</h2><p>Calling it a license does not make it one. The federal rule looks at three things. Check the ones that would be true.</p>
+<div class="test"><div><label class="chk"><input type="checkbox">They use your company’s name</label><label class="chk"><input type="checkbox">You tell them how to run it, or help them a lot</label><label class="chk"><input type="checkbox">They pay you to get started</label></div><div class="sign" id="sign" aria-live="polite"></div></div>
+<p class="src" style="margin-top:12px">This is the short version of <a href="https://www.law.cornell.edu/cfr/text/16/436.1">the federal definition</a>. States have their own rules, and some are stricter. A lawyer decides this, not us.</p></section>
+
+<section><span class="k">We read the licensing man</span><h2>What Dan Kennedy would tell you</h2><p>Dan Kennedy has taught marketing for decades and has sold licenses to his own work. Jimmy has his library, so all three of us went through it. Here is what fits you.</p>
+<div class="dk">
+<div class="sheet"><h3>Do the arithmetic on ten</h3><p>He uses ten licenses at $50,000 each, plus at least $25,000 a year from each one. In three years that is $1,250,000.</p><p class="us"><b>For you:</b> it’s an example, not a promise. Ten good owners is a lot of people to find.</p></div>
+<div class="sheet"><h3>Use it or lose it</h3><p>Set a yearly minimum. If an owner doesn’t meet it, the territory comes back to you and you can sell it again.</p><p class="us"><b>For you:</b> nobody gets to buy Ohio and sit on it.</p></div>
+<div class="sheet"><h3>Give them things that plug in</h3><p>He describes about 20 plugs in the wall. Tools, websites, leads. If they leave, all of it turns off, so they think twice.</p><p class="us"><b>For you:</b> the map and the morning list are plugs. A binder isn’t.</p></div>
+<div class="sheet"><h3>Let them use their own name</h3><p>He has let other companies put their own label on his work and sell it.</p><p class="us"><b>For you:</b> a trusted Michigan name may do better in Michigan than a Brookston one. It may help with the franchise test too.</p></div>
+</div>
+<p class="later">Some of his advice doesn’t belong near a school board, like fake deadlines and hard selling. We left that out.</p></section>
+
+<section><span class="k">They don’t fully agree</span><h2>Two AIs, two opinions</h2><div class="think">
+<div class="sheet" style="border-left:7px solid var(--red)"><h3>Claude</h3><p style="margin:0">Big prize, wrong year. Do it after Indiana can run a week without you.</p></div>
+<div class="sheet" style="border-left:7px solid var(--gold)"><h3>Gemini</h3><p style="margin:0">Don’t open with $100,000. A retired superintendent won’t risk that much without proof. Prove one 50/50 partner in Michigan first.</p></div></div>
+<p class="later">Astra spent its trip on Indiana and left licensing off its list.</p></section>
+
+<section class="cta"><h2>This one starts with a name</h2><p>Is there a retired superintendent in another state you would trust with your phone? Tell us about them. It’s question ten.</p><a class="btn" href="../questions/#q-q10">🎙️ Answer question ten</a></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),usd=n=>'$'+Math.round(n).toLocaleString('en-US');let J=100000,Y=10000;
+function calc(){const n=+$('st').value;$('stl').textContent=n+(n>1?' states':' state');$('you').textContent=usd(n*(J+3*Y));$('youp').textContent=usd(n*J)+' to join, then '+usd(n*Y)+' every year.';const f=J+Y,s=f/.3;$('buy').textContent=usd(Math.round(s/1000)*1000);$('buyp').textContent='in sales, just to earn back the '+usd(f)+' they paid you. That is about '+Math.round(s/12500)+' searches.'}
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));J=+b.dataset.j;Y=+b.dataset.y;calc()});$('st').oninput=calc;calc();
+const cs=[...document.querySelectorAll('.chk input')];function test(){const n=cs.filter(c=>c.checked).length,s=$('sign');s.className='sign'+(n==3?' no':'');s.innerHTML=n==3?'<b>Probably a franchise</b><p>Now there is a long legal document to hand over before anyone pays you. Doable, but it takes time and money.</p>':n?'<b>'+n+' of 3</b><p>The federal rule needs all three. Still ask the lawyer.</p>':'<b>Check a box</b><p>See what happens at three.</p>'}cs.forEach(c=>c.onchange=test);test();
+</script>
+</body>
+</html>

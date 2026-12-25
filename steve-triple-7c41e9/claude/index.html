@@ -673,7 +673,7 @@ open(`Idea ${n+1} of ${IDEAS.length}`,`<div class="${d.c}"><span class="pill">${
 <div class="box ${d.c}"><b>Why we think so</b><ul>${i[5].map(f=>`<li>${esc(f[0])} ${src(f[1])}</li>`).join('')}</ul></div>
 <div class="kv">${i[6].length?`<div class="box ${d.c}"><b>Who first</b><ul>${i[6].map(w=>`<li><b>${esc(w[0])}</b>${w[1]?'. '+esc(w[1]):''}</li>`).join('')}</ul></div>`:''}<div class="box green"><b>What it could be worth</b>${esc(i[7])}</div></div>
 <div class="kv"><div class="box ink"><b>🤖 AI does</b>${esc(i[8])}</div><div class="box red"><b>🧑 A person does</b>${esc(i[9])}</div><div class="box gold"><b>⏱️ Your time</b>${esc(i[10])}</div></div>
-<div class="note"><b>First step</b>${esc(i[11])}</div>
+<div class="note"><b>First step</b>${esc(i[11])}</div>${id=='E6'?`<p><a href="https://ineedjimmy.com/steve-triple-7c41e9/licensing/" style="display:inline-block;background:#1B2740;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 20px">See the whole licensing plan →</a></p>`:''}
 <div class="box red"><b>What could go wrong</b>${esc(i[12])}</div>
 <p class="small">How much it helps: <b>${i[13]} of 10</b>. How hard it is: <b>${i[14]} of 10</b>. Both are our judgment.</p>
 <div class="row">${act}<button class="btn alt" data-swap="${pv[0]}">← Last idea</button><button class="btn alt" data-swap="${nx[0]}">Next idea →</button></div>`)}
